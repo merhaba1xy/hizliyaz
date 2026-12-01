@@ -318,6 +318,7 @@ kbd { padding: 2px 7px; border-radius: 5px; background: rgba(255,255,255,0.09); 
 .stats-actions .btn-small { margin-top: 16px; }
 .current-name { margin-top: 16px; color: var(--muted); font-size: 13px; }
 .current-name strong { color: var(--accent-2); }
+.change-name-note { color: #78829f; font-size: 12px; text-align: center; margin: 8px 0 0; max-width: 420px; margin-left: auto; margin-right: auto; }
 
 .admin-panel { padding: 28px 32px 32px; border-top: 1px solid var(--card-border); }
 .admin-panel h3 { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 20px; margin: 0 0 4px; }

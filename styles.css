@@ -336,6 +336,21 @@ kbd { padding: 2px 7px; border-radius: 5px; background: rgba(255,255,255,0.09); 
 }
 .admin-trigger { cursor: pointer; user-select: none; opacity: 0.35; }
 .admin-trigger:hover { opacity: 1; }
+
+.ad-slot-section { padding: 0 clamp(20px, 5vw, 72px) 20px; max-width: 1180px; margin: 0 auto; }
+.ad-slot {
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--card-border);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.03);
+  color: #78829f;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
 .btn-mini { padding: 4px 10px; font-size: 11px; border-radius: 8px; border: 1px solid var(--card-border); background: rgba(255,255,255,0.06); color: var(--text); cursor: pointer; }
 .btn-mini:hover { background: rgba(255,255,255,0.12); }
 .visitors-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; max-height: 260px; overflow: auto; }

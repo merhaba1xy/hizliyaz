@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klavye Testi — Tuşlar Çalışıyor mu? (Ücretsiz) | Hızlı Yaz</title>
+  <meta name="description" content="Klavye testi: tuşlara bas, hangi tuşun hangi karakteri ürettiğini canlı gör. Çalışmayan, takılan veya yanlış karakter yazan tuşları hemen tespit et." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://merhaba1xy.github.io/hizliyaz/klavye-testi.html" />
+  <meta name="google-adsense-account" content="ca-pub-2577478671380595" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2577478671380595" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .kt-status {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 12px;
+      margin: 20px 0 16px;
+    }
+    .kt-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .kt-box span { display: block; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+    .kt-box strong { display: block; font-size: 24px; color: #fff; margin-top: 4px; word-break: break-word; }
+    .kt-box.big strong { font-size: 38px; color: var(--accent-2); }
+    .kt-wrap { overflow-x: auto; padding-bottom: 6px; }
+    .kt-keyboard {
+      display: grid;
+      gap: 6px;
+      padding: 14px;
+      min-width: 660px;
+      background: rgba(0,0,0,0.22);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+    }
+    .kt-row { display: flex; gap: 6px; }
+    .kt-key {
+      flex: 1 1 0;
+      min-width: 34px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      font-size: 12px;
+      color: #c2cbe6;
+      user-select: none;
+      transition: background 0.1s ease, border-color 0.1s ease, transform 0.1s ease;
+    }
+    .kt-key.wide { flex: 1.7; }
+    .kt-key.wide2 { flex: 2.2; }
+    .kt-key.space { flex: 6; }
+    .kt-key.pressed { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(1px); }
+    .kt-key.tested { border-color: rgba(39,211,162,0.55); color: #fff; }
+    .kt-key.tested.pressed { background: var(--accent); }
+    .kt-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; min-height: 30px; }
+    .kt-chip {
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(39,211,162,0.1);
+      border: 1px solid rgba(39,211,162,0.3);
+      color: #bff3e3;
+    }
+    .kt-chip b { color: #fff; }
+    .kt-note { color: var(--muted); font-size: 13px; }
+    @media (max-width: 640px) {
+      .kt-status { grid-template-columns: 1fr 1fr; }
+      .kt-box.big { grid-column: span 2; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Hızlı <span>Yaz</span><i>.</i></a>
+    <nav class="nav" aria-label="Ana menü">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="index.html#oyun">Oyun</a>
+      <a href="rehberler.html">Rehberler</a>
+      <a href="araclar.html">Araçlar</a>
+      <a href="hakkinda.html">Hakkında</a>
+    </nav>
+  </header>
+
+  <main class="legal-main">
+    <article class="legal-card">
+      <p class="guide-crumb"><a href="index.html">Ana Sayfa</a> › <a href="araclar.html">Araçlar</a> › Klavye testi</p>
+      <h1>Klavye Testi</h1>
+      <p class="legal-updated">Tuşlarına bas, ekranda canlı olarak gör</p>
+
+      <p>Aşağıdaki alana tıklamana gerek yok; sayfa açıkken herhangi bir tuşa bastığında test çalışır. Basılan tuş, ürettiği karakter ve klavye kodu anında görünür. Çalışmayan tuşları ve yanlış karakter üreten tuşları bu şekilde tespit edebilirsin.</p>
+
+      <div class="kt-status">
+        <div class="kt-box big">
+          <span>Basılan tuş</span>
+          <strong id="ktKey">—</strong>
+        </div>
+        <div class="kt-box">
+          <span>Üretilen karakter</span>
+          <strong id="ktChar">—</strong>
+        </div>
+        <div class="kt-box">
+          <span>Tuş kodu</span>
+          <strong id="ktCode" style="font-size:18px;">—</strong>
+        </div>
+      </div>
+      <p class="kt-note">Test edilen tuş: <strong id="ktCount">0</strong> · Farklı tuş: <strong id="ktUnique">0</strong></p>
+
+      <div class="kt-wrap">
+        <div class="kt-keyboard" id="ktKeyboard" aria-hidden="true">
+          <div class="kt-row">
+            <div class="kt-key wide" data-code="Backquote">"</div>
+            <div class="kt-key" data-code="Digit1">1</div>
+            <div class="kt-key" data-code="Digit2">2</div>
+            <div class="kt-key" data-code="Digit3">3</div>
+            <div class="kt-key" data-code="Digit4">4</div>
+            <div class="kt-key" data-code="Digit5">5</div>
+            <div class="kt-key" data-code="Digit6">6</div>
+            <div class="kt-key" data-code="Digit7">7</div>
+            <div class="kt-key" data-code="Digit8">8</div>
+            <div class="kt-key" data-code="Digit9">9</div>
+            <div class="kt-key" data-code="Digit0">0</div>
+            <div class="kt-key" data-code="Minus">-</div>
+            <div class="kt-key" data-code="Equal">=</div>
+            <div class="kt-key wide2" data-code="Backspace">⌫</div>
+          </div>
+          <div class="kt-row">
+            <div class="kt-key wide2" data-code="Tab">Tab</div>
+            <div class="kt-key" data-code="KeyQ">q</div>
+            <div class="kt-key" data-code="KeyW">w</div>
+            <div class="kt-key" data-code="KeyE">e</div>
+            <div class="kt-key" data-code="KeyR">r</div>
+            <div class="kt-key" data-code="KeyT">t</div>
+            <div class="kt-key" data-code="KeyY">y</div>
+            <div class="kt-key" data-code="KeyU">u</div>
+            <div class="kt-key" data-code="KeyI">ı</div>
+            <div class="kt-key" data-code="KeyO">o</div>
+            <div class="kt-key" data-code="KeyP">p</div>
+            <div class="kt-key" data-code="BracketLeft">ğ</div>
+            <div class="kt-key" data-code="BracketRight">ü</div>
+            <div class="kt-key wide" data-code="Backslash">?</div>
+          </div>
+          <div class="kt-row">
+            <div class="kt-key wide2" data-code="CapsLock">Caps</div>
+            <div class="kt-key" data-code="KeyA">a</div>
+            <div class="kt-key" data-code="KeyS">s</div>
+            <div class="kt-key" data-code="KeyD">d</div>
+            <div class="kt-key" data-code="KeyF">f</div>
+            <div class="kt-key" data-code="KeyG">g</div>
+            <div class="kt-key" data-code="KeyH">h</div>
+            <div class="kt-key" data-code="KeyJ">j</div>
+            <div class="kt-key" data-code="KeyK">k</div>
+            <div class="kt-key" data-code="KeyL">l</div>
+            <div class="kt-key" data-code="Semicolon">ş</div>
+            <div class="kt-key" data-code="Quote">i</div>
+            <div class="kt-key wide2" data-code="Enter">Enter</div>
+          </div>
+          <div class="kt-row">
+            <div class="kt-key wide2" data-code="ShiftLeft">Shift</div>
+            <div class="kt-key" data-code="KeyZ">z</div>
+            <div class="kt-key" data-code="KeyX">x</div>
+            <div class="kt-key" data-code="KeyC">c</div>
+            <div class="kt-key" data-code="KeyV">v</div>
+            <div class="kt-key" data-code="KeyB">b</div>
+            <div class="kt-key" data-code="KeyN">n</div>
+            <div class="kt-key" data-code="KeyM">m</div>
+            <div class="kt-key" data-code="Comma">ö</div>
+            <div class="kt-key" data-code="Period">ç</div>
+            <div class="kt-key" data-code="Slash">.</div>
+            <div class="kt-key wide2" data-code="ShiftRight">Shift</div>
+          </div>
+          <div class="kt-row">
+            <div class="kt-key wide" data-code="ControlLeft">Ctrl</div>
+            <div class="kt-key wide" data-code="AltLeft">Alt</div>
+            <div class="kt-key space" data-code="Space">Boşluk</div>
+            <div class="kt-key wide" data-code="AltRight">AltGr</div>
+            <div class="kt-key wide" data-code="ControlRight">Ctrl</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="kt-note" style="margin-top:12px;">Görsel klavye Türkçe Q düzenine göredir. Farklı bir düzen kullanıyorsan harflerin yerleri değişebilir; üstteki "üretilen karakter" alanı gerçek çıktıyı gösterir. Test sırasında <kbd>Tab</kbd>, <kbd>Boşluk</kbd> ve ok tuşları sayfada gezinmek yerine test edilir.</p>
+
+      <p>
+        <button type="button" class="btn btn-ghost btn-small" id="ktReset" style="margin-top:0;">Testi sıfırla</button>
+      </p>
+
+      <h2>Test edilen tuşlar</h2>
+      <div class="kt-chips" id="ktChips"><span class="kt-note">Henüz tuşa basılmadı.</span></div>
+
+      <h2>Bu test neyi gösterir?</h2>
+      <ul>
+        <li><strong>Çalışmayan tuş:</strong> Basıyorsun ama ekranda hiçbir şey değişmiyorsa tuş veya sürücü sorunlu olabilir.</li>
+        <li><strong>Yanlış karakter:</strong> Tuşun üstünde "ş" yazıyor ama ekranda "s" çıkıyorsa klavye düzeni yanlış seçilmiş olabilir.</li>
+        <li><strong>Takılan tuş:</strong> Tek basışta birden fazla karakter çıkıyorsa tuş mekanizması takılıyor olabilir.</li>
+        <li><strong>Modifier tuşları:</strong> Shift, Ctrl, Alt gibi tuşlar tek başına karakter üretmez; ama basıldıklarında burada görünürler.</li>
+      </ul>
+
+      <h2>Türkçe karakterleri kontrol et</h2>
+      <p>Sırayla şu tuşlara bas ve ekranda doğru harfin çıktığını doğrula: <strong>ı, i, ş, ğ, ü, ö, ç</strong>. Yanlış harf çıkıyorsa işletim sisteminde Türkçe Q klavye düzeni seçili değildir. Düzeltme adımları <a href="rehber-turkce-karakterler.html">Türkçe karakterler rehberinde</a> anlatılıyor.</p>
+
+      <h2>Tuş çalışmıyorsa ne yapmalı?</h2>
+      <ol>
+        <li>Kabloyu veya USB alıcısını çıkarıp yeniden tak. Kablosuz klavyede pili kontrol et.</li>
+        <li>Başka bir tuşla aynı sorunu yaşayıp yaşamadığını dene. Tek tuşsa donanım, çok tuşsa yazılım sorunu olabilir.</li>
+        <li>Klavyeyi başka bir bilgisayarda test et. Orada çalışıyorsa sorun sürücü veya ayarlardadır.</li>
+        <li>Windows'ta <strong>Aygıt Yöneticisi → Klavyeler</strong> bölümünden sürücüyü güncelle veya kaldırıp yeniden başlat.</li>
+        <li>Yapışkan Tuşlar veya Filtre Tuşları açık mı kontrol et: <strong>Ayarlar → Erişilebilirlik → Klavye</strong>.</li>
+      </ol>
+
+      <div class="guide-note">
+        <p><strong>Not:</strong> Bu sayfa yalnızca tarayıcıya ulaşan tuşları gösterir. <kbd>Fn</kbd> katmanı, bazı medya tuşları ve sürücü düzeyindeki sorunlar burada görünmeyebilir. Tuş hiç tepki vermiyorsa donanım arızası ihtimali için klavyeyi başka bir cihazda da dene.</p>
+      </div>
+
+      <div class="guide-related">
+        <h2>İlgili sayfalar</h2>
+        <ul>
+          <li><a href="rehber-turkce-karakterler.html">Türkçe karakterler nasıl yazılır?</a></li>
+          <li><a href="klavye-kisayollari.html">Klavye kısayolları listesi</a></li>
+          <li><a href="wpm-hesaplayici.html">WPM hesaplayıcı</a></li>
+          <li><a href="index.html#oyun">Hızlı Yaz oyunu</a></li>
+        </ul>
+      </div>
+
+      <p class="legal-back"><a class="btn btn-ghost btn-small" href="araclar.html">← Tüm araçlar</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Hızlı Yaz · Türkçe hızlı yazma oyunu</span>
+    <span><a href="gizlilik.html">Gizlilik</a> · <a href="sss.html">SSS</a> · <a href="hakkinda.html">Hakkında</a> · <a href="https://github.com/merhaba1xy/hizliyaz/issues" target="_blank" rel="noopener">İletişim</a></span>
+  </footer>
+
+  <script>
+    (function () {
+      var keyEl = document.getElementById('ktKey');
+      var charEl = document.getElementById('ktChar');
+      var codeEl = document.getElementById('ktCode');
+      var countEl = document.getElementById('ktCount');
+      var uniqueEl = document.getElementById('ktUnique');
+      var chipsEl = document.getElementById('ktChips');
+      var keyboard = document.getElementById('ktKeyboard');
+      var resetBtn = document.getElementById('ktReset');
+
+      var pressCount = 0;
+      var testedCodes = new Set();
+      var testedLabels = new Set();
+
+      function prettyKey(event) {
+        if (event.key === ' ') return 'Boşluk';
+        if (event.key === 'Control') return 'Ctrl';
+        if (event.key === 'Shift') return 'Shift';
+        if (event.key === 'Alt') return 'Alt';
+        if (event.key === 'AltGraph') return 'AltGr';
+        if (event.key === 'CapsLock') return 'Caps Lock';
+        if (event.key === 'Enter') return 'Enter';
+        if (event.key === 'Tab') return 'Tab';
+        if (event.key === 'Backspace') return 'Backspace';
+        if (event.key === 'Escape') return 'Esc';
+        return event.key;
+      }
+
+      function prettyChar(event) {
+        if (event.key === ' ') return 'boşluk';
+        if (['Control', 'Shift', 'Alt', 'AltGraph', 'CapsLock', 'Meta'].indexOf(event.key) !== -1) {
+          return 'karakter yok';
+        }
+        return event.key;
+      }
+
+      function markKey(code) {
+        var el = keyboard.querySelector('[data-code="' + code + '"]');
+        if (!el) return;
+        el.classList.add('pressed', 'tested');
+        setTimeout(function () { el.classList.remove('pressed'); }, 140);
+      }
+
+      function addChip(label, code) {
+        var chip = document.createElement('span');
+        chip.className = 'kt-chip';
+        chip.innerHTML = '<b></b> ';
+        chip.querySelector('b').textContent = label;
+        chip.appendChild(document.createTextNode('(' + code + ')'));
+        chipsEl.appendChild(chip);
+      }
+
+      window.addEventListener('keydown', function (event) {
+        // Tarayıcı kısayollarını engelleme
+        if (event.key === 'F5' || event.key === 'F11' || event.key === 'F12') return;
+        if (event.ctrlKey && ['r', 'w', 't', 'n', 'l', 'p', 's', 'd'].indexOf(event.key.toLowerCase()) !== -1) return;
+
+        if (event.code === 'Space' || event.key === 'Tab' || event.key === 'Backspace' ||
+            event.key === 'ArrowUp' || event.key === 'ArrowDown' ||
+            event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+        }
+
+        pressCount += 1;
+        keyEl.textContent = prettyKey(event);
+        charEl.textContent = prettyChar(event);
+        codeEl.textContent = event.code || '—';
+        countEl.textContent = String(pressCount);
+        markKey(event.code);
+
+        var label = prettyChar(event);
+        if (label === 'karakter yok') label = prettyKey(event);
+
+        var id = event.code + '|' + label;
+        if (!testedLabels.has(id)) {
+          var placeholder = chipsEl.querySelector('.kt-note');
+          if (placeholder) chipsEl.removeChild(placeholder);
+          testedLabels.add(id);
+          addChip(label, event.code);
+        }
+        testedCodes.add(event.code);
+        uniqueEl.textContent = String(testedCodes.size);
+      });
+
+      resetBtn.addEventListener('click', function () {
+        pressCount = 0;
+        testedCodes.clear();
+        testedLabels.clear();
+        keyEl.textContent = '—';
+        charEl.textContent = '—';
+        codeEl.textContent = '—';
+        countEl.textContent = '0';
+        uniqueEl.textContent = '0';
+        chipsEl.innerHTML = '<span class="kt-note">Henüz tuşa basılmadı.</span>';
+        Array.prototype.forEach.call(keyboard.querySelectorAll('.kt-key'), function (el) {
+          el.classList.remove('pressed', 'tested');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

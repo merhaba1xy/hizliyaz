@@ -85,4 +85,29 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://merhaba1xy.github.io/hizliyaz/rehber-klavye-duzenleri.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://merhaba1xy.github.io/hizliyaz/rehber-noktalama-isaretleri.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://merhaba1xy.github.io/hizliyaz/rehber-metin-ornekleri.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://merhaba1xy.github.io/hizliyaz/rehber-mobil-klavye.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://merhaba1xy.github.io/hizliyaz/sozluk.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

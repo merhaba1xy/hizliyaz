@@ -31,10 +31,18 @@ const DIFFICULTY_NOTES = {
 };
 
 const MODE_NOTES = {
-  normal: 'Normal: sabit süre, uzun metin. Mevcut oyun.',
-  reflex: 'Reflex: tek kelime, tüm kelimeler farklı, 60 saniye.',
-  zaman: 'Zaman: 5 saniye ile başla, doğru yazdıkça +3 sn, zaman hızlanır.'
+  normal: () => 'Normal: sabit süre, uzun metin. Mevcut oyun.',
+  reflex: (duration) => `Reflex: tek kelime, tüm kelimeler farklı, ${duration} saniye.`,
+  zaman: () => 'Zaman: 5 saniye ile başla, doğru yazdıkça +3 sn, zaman hızlanır.'
 };
+
+function getModeNote(mode) {
+  const note = MODE_NOTES[mode];
+  if (typeof note === 'function') {
+    return mode === 'reflex' ? note(state.duration) : note();
+  }
+  return note;
+}
 
 const MODE_LABELS = { normal: 'Normal', reflex: 'Reflex', zaman: 'Zaman' };
 const SCORE_KEY = 'hizliyaz.scores';
@@ -232,7 +240,7 @@ function updateStats() {
   if (state.mode === 'zaman') {
     remaining = state.started ? Math.max(0, Math.ceil(state.timerRemaining)) : 5;
   } else {
-    const duration = state.mode === 'reflex' ? 60 : state.duration;
+    const duration = state.duration;
     remaining = state.started ? Math.max(0, Math.ceil((state.deadline - Date.now()) / 1000)) : duration;
   }
   els.statTime.textContent = remaining;
@@ -241,7 +249,7 @@ function updateStats() {
   els.statErrors.textContent = stats.errors;
   let progress = 0;
   if (state.mode !== 'zaman' && state.started) {
-    const duration = state.mode === 'reflex' ? 60 : state.duration;
+    const duration = state.duration;
     progress = Math.min(100, ((duration * 1000 - (state.deadline - Date.now())) / (duration * 1000)) * 100);
   } else if (state.mode === 'zaman' && state.started) {
     progress = Math.min(100, ((5 - state.timerRemaining) / 5) * 100);
@@ -325,7 +333,7 @@ function startTimer() {
       }
     }, 100);
   } else {
-    const duration = state.mode === 'reflex' ? 60 : state.duration;
+    const duration = state.duration;
     state.deadline = Date.now() + duration * 1000;
     state.ticker = setInterval(() => {
       updateStats();
@@ -656,8 +664,8 @@ function changeSetting(key, value) {
   els.statTime.textContent = state.duration;
   if (key === 'difficulty') els.difficultyNote.textContent = DIFFICULTY_NOTES[value];
   if (key === 'mode') {
-    els.modeNote.textContent = MODE_NOTES[value];
-    els.durationGroup.style.display = value === 'normal' ? '' : 'none';
+    els.modeNote.textContent = getModeNote(value);
+    els.durationGroup.style.display = (value === 'normal' || value === 'reflex') ? '' : 'none';
     updateStats();
   }
 }
@@ -1036,9 +1044,9 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden && state.active && state.started) endGame('focus');
 });
 
-els.modeNote.textContent = MODE_NOTES[state.mode];
+els.modeNote.textContent = getModeNote(state.mode);
 els.difficultyNote.textContent = DIFFICULTY_NOTES[state.difficulty];
-els.durationGroup.style.display = state.mode === 'normal' ? '' : 'none';
+els.durationGroup.style.display = (state.mode === 'normal' || state.mode === 'reflex') ? '' : 'none';
 updateNameLabel();
 renderAccounts();
 renderVisitors();

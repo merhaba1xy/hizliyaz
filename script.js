@@ -713,7 +713,7 @@ function updateNameLabel() {
   els.currentNameLabel.replaceChildren();
   const strong = document.createElement('strong');
   strong.textContent = playerName || 'Oyuncu';
-  els.currentNameLabel.append('Oyuncu: ', strong);
+  els.currentNameLabel.append('İsim: ', strong);
 }
 
 function renderVisitors() {

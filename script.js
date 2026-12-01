@@ -886,7 +886,10 @@ els.clearVisitors.addEventListener('click', () => {
   renderVisitors();
 });
 
-els.changeName.addEventListener('click', showNewNameModal);
+els.changeName.addEventListener('click', () => {
+  if (playerName) renameAccount(playerName);
+  else showNewNameModal();
+});
 els.closePlayerModal.addEventListener('click', () => { els.playerModal.hidden = true; });
 
 let adminClicks = 0;

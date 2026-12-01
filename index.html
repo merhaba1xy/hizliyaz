@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hızlı Yaz — Türkçe Hızlı Yazma Testi ve Oyunu</title>
+  <meta name="description" content="Hızlı Yaz: Türkçe hızlı yazma oyunu ve yazma hızı testi. Kelimeleri doğru ve hızlı yaz, WPM (kelime/dakika) skorunu gör, rekorunu kır. Kolay, orta ve zor seviyeler." />
+  <meta name="keywords" content="hızlı yaz, hızlı yazma, yazma testi, yazma hızı, klavye hızı, WPM, Türkçe yazma oyunu, typing test" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="google-site-verification" content="deMS-MnkMhuUXz4v5H-pqy8t_SLWBi7InV8E0ZnaLzc" />
+  <link rel="canonical" href="https://hizliyaz.netlify.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hızlı Yaz" />
+  <meta property="og:title" content="Hızlı Yaz — Türkçe Hızlı Yazma Testi" />
+  <meta property="og:description" content="Türkçe kelimelerle yazma hızını test et. WPM, doğruluk ve hata sayını gör, rekorunu kır." />
+  <meta property="og:url" content="https://hizliyaz.netlify.app/" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Hızlı Yaz — Türkçe Hızlı Yazma Testi" />
+  <meta name="twitter:description" content="Türkçe kelimelerle yazma hızını test et. WPM, doğruluk ve hata sayını gör." />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Hızlı Yaz",
+      "url": "https://hizliyaz.netlify.app/",
+      "description": "Türkçe hızlı yazma oyunu ve yazma hızı testi. WPM, doğruluk ve hata sayısını ölçer.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "inLanguage": "tr-TR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" }
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#anasayfa">Hızlı <span>Yaz</span><i>.</i></a>
+    <nav class="nav" aria-label="Ana menü">
+      <a href="#anasayfa">Ana Sayfa</a>
+      <a href="#oyun">Oyun</a>
+      <a href="#istatistikler">İstatistikler</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="anasayfa">
+      <div class="hero-content">
+        <span class="badge">⌨ Türkçe hızlı yazma oyunu</span>
+        <h1>Parmaklarını <em>hızlandır</em>,<span>rekorunu kır.</span></h1>
+        <p>Rastgele seçilmiş kelimeleri mümkün olduğunca hızlı ve doğru yaz. Süre bitmeden kaç kelime yazabildiğini gör.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#oyun">Hemen Oyna →</a>
+          <a class="btn btn-ghost" href="#istatistikler">Rekorları Gör</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="heroBest">—</strong><span>En iyi WPM</span></div>
+          <div><strong id="heroGames">0</strong><span>Oynanan oyun</span></div>
+          <div><strong id="heroAccuracy">—</strong><span>Ort. doğruluk</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="keyboard">
+          <div class="key-row"><span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span><span>Y</span><span>U</span><span>I</span><span>O</span><span>P</span><span>Ğ</span><span>Ü</span></div>
+          <div class="key-row"><span>A</span><span>S</span><span>D</span><span>F</span><span>G</span><span>H</span><span>J</span><span>K</span><span>L</span><span>Ş</span><span>İ</span></div>
+          <div class="key-row"><span>Z</span><span>X</span><span>C</span><span>V</span><span>B</span><span>N</span><span>M</span><span>Ö</span><span>Ç</span></div>
+          <div class="key-row key-row-space"><span class="space-key">BOŞLUK</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="game-section" id="oyun">
+      <div class="section-heading">
+        <span class="eyebrow">OYUN ALANI</span>
+        <h2>Hızını test et</h2>
+        <p>Ayarları seç, "Başla"ya bas ve yazmaya başla. İlk tuşa bastığında süre başlar.</p>
+      </div>
+
+      <div class="game-card">
+        <div class="scoreboard" aria-live="polite">
+          <div class="score-item"><span>SÜRE</span><strong id="statTime">30</strong><small>sn</small></div>
+          <div class="score-item"><span>WPM</span><strong id="statWpm">0</strong><small>kelime/dk</small></div>
+          <div class="score-item"><span>DOĞRULUK</span><strong id="statAccuracy">100</strong><small>%</small></div>
+          <div class="score-item"><span>HATA</span><strong id="statErrors">0</strong><small>tuş</small></div>
+        </div>
+
+        <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+        <div class="settings">
+          <div class="setting-group">
+            <label>Mod</label>
+            <div class="segmented" id="mode">
+              <button type="button" class="active" data-value="normal" title="Sabit süre, uzun metin">Normal</button>
+              <button type="button" data-value="reflex" title="Tek kelime, farklı kelimeler, 60 saniye">Reflex</button>
+              <button type="button" data-value="zaman" title="5 saniye ile başla, doğru yazdıkça +3 sn, zaman hızlanır">Zaman</button>
+            </div>
+            <p class="setting-note" id="modeNote">Normal: sabit süre, uzun metin. Mevcut oyun.</p>
+          </div>
+          <div class="setting-group" id="difficultyGroup">
+            <label>Zorluk</label>
+            <div class="segmented" id="difficulty">
+              <button type="button" class="active" data-value="kolay" title="Kısa ve günlük kelimeler · yaklaşık 90 karakter">Kolay</button>
+              <button type="button" data-value="orta" title="Uzun kelimeler ve daha fazla metin · yaklaşık 140 karakter">Orta</button>
+              <button type="button" data-value="zor" title="Karmaşık, uzun kelimeler · yaklaşık 190 karakter">Zor</button>
+            </div>
+            <p class="setting-note" id="difficultyNote">Kolay: kısa ve günlük kelimeler · yaklaşık 90 karakter</p>
+          </div>
+          <div class="setting-group" id="durationGroup">
+            <label>Süre</label>
+            <div class="segmented" id="duration">
+              <button type="button" class="active" data-value="30">30 sn</button>
+              <button type="button" data-value="60">60 sn</button>
+              <button type="button" data-value="120">120 sn</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" id="startBtn">Başla</button>
+          <button type="button" class="btn btn-ghost" id="resetBtn">Sıfırla</button>
+        </div>
+
+        <div class="typing-area" id="typingArea" tabindex="0" aria-label="Yazma alanı">
+          <p class="placeholder" id="placeholder">Oynamak için <strong>Başla</strong> düğmesine bas, sonra metni yazmaya başla...</p>
+          <div class="words" id="words" hidden></div>
+        </div>
+        <input id="mobileInput" class="mobile-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Mobil yazma girişi" />
+
+        <p class="hint">İpucu: Yanlış yazdığın tuşu <kbd>Backspace</kbd> ile silip düzeltebilirsin. Oyunu durdurmak için <kbd>Esc</kbd> tuşuna bas.</p>
+
+        <div class="result" id="result" hidden aria-live="assertive">
+          <div class="result-icon" id="resultIcon">🏆</div>
+          <h3 id="resultTitle">Süre bitti!</h3>
+          <div class="result-grid">
+            <div><span>Hız</span><strong id="resWpm">0</strong><small>WPM</small></div>
+            <div><span>Doğruluk</span><strong id="resAccuracy">0</strong><small>%</small></div>
+            <div><span>Doğru tuş</span><strong id="resCorrect">0</strong><small>karakter</small></div>
+            <div><span>Hata</span><strong id="resErrors">0</strong><small>tuş</small></div>
+          </div>
+          <p class="result-words" id="resWords"></p>
+          <p class="result-message" id="resultMessage"></p>
+          <button type="button" class="btn btn-primary" id="againBtn">Tekrar Oyna</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-section" id="istatistikler">
+      <div class="section-heading">
+        <span class="eyebrow">KALICI REKORLAR</span>
+        <h2>En iyi sonuçlar</h2>
+        <p>Kayıtlar bu tarayıcıda saklanır. Kişisel en iyiler ve site sıralaması aşağıdadır.</p>
+      </div>
+      <div class="personal-best" id="personalBest">
+        <h3>Kişisel en iyiler</h3>
+        <p class="visitors-note" id="personalBestNote">İsim girerek rekorlarını gör.</p>
+        <p class="personal-summary" id="personalSummary"></p>
+        <div class="overview" id="personalOverview">
+          <div class="overview-card"><span>Normal</span><strong id="pbNormal">—</strong><small>WPM</small></div>
+          <div class="overview-card"><span>Reflex</span><strong id="pbReflex">—</strong><small>kelime</small></div>
+          <div class="overview-card"><span>Zaman</span><strong id="pbZaman">—</strong><small>kelime</small></div>
+          <div class="overview-card"><span>Toplam oyun</span><strong id="pbGames">0</strong><small>oynanmış</small></div>
+        </div>
+      </div>
+
+      <h3 class="subsection-title">Site sıralaması</h3>
+      <div class="overview" id="overview">
+        <div class="overview-card"><span>Normal en iyi</span><strong id="ovNormal">—</strong><small>WPM</small></div>
+        <div class="overview-card"><span>Reflex en iyi</span><strong id="ovReflex">—</strong><small>kelime</small></div>
+        <div class="overview-card"><span>Zaman en iyi</span><strong id="ovZaman">—</strong><small>kelime</small></div>
+        <div class="overview-card"><span>Toplam oyun</span><strong id="ovGames">0</strong><small>oynanmış</small></div>
+      </div>
+
+      <div class="filter-tabs" id="leaderboardFilter">
+        <button type="button" class="active" data-mode="all">Genel</button>
+        <button type="button" data-mode="normal">Normal</button>
+        <button type="button" data-mode="reflex">Reflex</button>
+        <button type="button" data-mode="zaman">Zaman</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="leaderboard">
+          <thead><tr><th>#</th><th>İsim</th><th>Mod</th><th>Skor</th><th>Tarih</th><th>Detay</th></tr></thead>
+          <tbody id="leaderboardBody"><tr><td colspan="6" class="empty">Henüz oyun oynanmadı. İlk rekoru sen kır! 🏁</td></tr></tbody>
+        </table>
+      </div>
+      <div class="stats-actions">
+        <span class="current-name" id="currentNameLabel"></span>
+        <button type="button" class="btn btn-ghost btn-small" id="changeName">İsim değiştir</button>
+      </div>
+
+      <div class="admin-panel" id="adminPanel" hidden>
+        <h3>Yönetici paneli</h3>
+        <p class="visitors-note">Giriş logları ve hesaplar yalnızca bu tarayıcıda saklanır. Açmak için Ctrl+Shift+L veya alttaki noktaya 3 kez tıkla.</p>
+
+        <h4>Hesaplar</h4>
+        <ul class="accounts-list" id="accountsList"></ul>
+
+        <h4>Son girişler</h4>
+        <ul class="visitors-list" id="visitorsList"></ul>
+        <div class="admin-actions">
+          <input id="webhookInput" type="url" placeholder="Webhook URL (isteğe bağlı, tüm girişleri sana gönderir)" />
+          <button type="button" class="btn btn-ghost btn-small" id="saveWebhook">Webhook kaydet</button>
+          <button type="button" class="btn btn-ghost btn-small" id="clearScores">Rekorları temizle</button>
+          <button type="button" class="btn btn-ghost btn-small" id="clearVisitors">Logları temizle</button>
+          <button type="button" class="btn btn-ghost btn-small" id="closeAdmin">Kapat</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Hızlı Yaz · Türkçe hızlı yazma oyunu</span>
+    <span>Yerel olarak çalışır, internet gerektirmez. <span class="admin-trigger" id="adminTrigger" title="Yönetici">•</span></span>
+  </footer>
+
+  <div class="modal" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nameModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-icon">⌨️</div>
+      <h2 id="nameModalTitle">Oyuncu adın ne?</h2>
+      <p id="nameModalMessage">Bu isim rekorlarında görünecek. Sonra değiştirebilirsin.</p>
+      <form id="nameForm">
+        <input id="nameInput" type="text" maxlength="16" placeholder="Örn. Deniz" autocomplete="nickname" spellcheck="false" />
+        <p class="name-hint">İsmi yazıp Enter'a bas veya kutunun dışına tıkla; otomatik kaydedilir.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="switchName" hidden>Farklı İsim Gir</button>
+          <button type="button" class="btn btn-danger" id="deleteAccount" hidden>Hesabı Sil</button>
+          <button type="button" class="btn btn-primary" id="continueAccount" hidden>Devam Et</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="playerModal" hidden>
+    <div class="modal-card modal-wide">
+      <h2 id="playerModalTitle">Oyuncu detayı</h2>
+      <p id="playerModalSummary"></p>
+      <ul class="player-games" id="playerGames"></ul>
+      <button type="button" class="btn btn-ghost" id="closePlayerModal">Kapat</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

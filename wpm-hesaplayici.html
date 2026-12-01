@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WPM Hesaplayıcı — Dakikada Kelime Sayısı Hesapla | Hızlı Yaz</title>
+  <meta name="description" content="Yazdığın karakter sayısı ve süreyi gir, dakikada kelime (WPM) hızını ve hatalı yazımda net hızını anında hesapla." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://merhaba1xy.github.io/hizliyaz/wpm-hesaplayici.html" />
+  <meta name="google-adsense-account" content="ca-pub-2577478671380595" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2577478671380595" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 18px 0; }
+    .calc-field { display: flex; flex-direction: column; gap: 6px; }
+    .calc-field label { font-size: 13px; color: var(--muted); }
+    .calc-field input {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 16px;
+      padding: 10px 12px;
+      outline: none;
+    }
+    .calc-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124,92,255,0.2); }
+    .calc-result {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin: 20px 0 6px;
+    }
+    .calc-box {
+      background: rgba(39,211,162,0.08);
+      border: 1px solid rgba(39,211,162,0.25);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .calc-box span { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .calc-box strong { display: block; font-size: 26px; color: #fff; margin-top: 4px; }
+    .calc-note { color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Hızlı <span>Yaz</span><i>.</i></a>
+    <nav class="nav" aria-label="Ana menü">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="index.html#oyun">Oyun</a>
+      <a href="rehberler.html">Rehberler</a>
+      <a href="index.html#istatistikler">İstatistikler</a>
+    </nav>
+  </header>
+
+  <main class="legal-main">
+    <article class="legal-card">
+      <p class="guide-crumb"><a href="index.html">Ana Sayfa</a> › <a href="rehberler.html">Rehberler</a> › WPM hesaplayıcı</p>
+      <h1>WPM Hesaplayıcı</h1>
+      <p class="legal-updated">Dakikada kelime sayısını anında hesapla</p>
+
+      <p>WPM (words per minute), dakikada yazılan kelime sayısıdır. Standart kabulde <strong>1 kelime = 5 karakter</strong> sayılır. Aşağıdaki alanları doldurarak brüt ve net hızını görebilirsin.</p>
+
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="chars">Doğru yazılan karakter sayısı</label>
+          <input id="chars" type="number" inputmode="numeric" min="0" step="1" placeholder="Örn. 250" value="250" />
+        </div>
+        <div class="calc-field">
+          <label for="seconds">Süre (saniye)</label>
+          <input id="seconds" type="number" inputmode="numeric" min="1" step="1" placeholder="Örn. 60" value="60" />
+        </div>
+        <div class="calc-field">
+          <label for="errors">Hatalı karakter (isteğe bağlı)</label>
+          <input id="errors" type="number" inputmode="numeric" min="0" step="1" placeholder="0" value="0" />
+        </div>
+      </div>
+
+      <div class="calc-result">
+        <div class="calc-box"><span>Brüt WPM</span><strong id="gross">50</strong></div>
+        <div class="calc-box"><span>Net WPM</span><strong id="net">50</strong></div>
+        <div class="calc-box"><span>Tuş/dakika</span><strong id="kpm">250</strong></div>
+      </div>
+      <p class="calc-note">Net WPM, hatalı karakterler düşülerek hesaplanır. KPM, dakikada basılan tuş sayısıdır (karakter/dakika).</p>
+
+      <h2>Nasıl hesaplanıyor?</h2>
+      <ul>
+        <li><strong>Brüt WPM</strong> = (karakter ÷ 5) ÷ (saniye ÷ 60)</li>
+        <li><strong>Net WPM</strong> = ((karakter − hata) ÷ 5) ÷ (saniye ÷ 60)</li>
+        <li><strong>KPM</strong> = karakter ÷ (saniye ÷ 60)</li>
+      </ul>
+
+      <h2>Hızın hangi seviyede?</h2>
+      <table class="guide-table">
+        <thead><tr><th>Seviye</th><th>WPM</th></tr></thead>
+        <tbody>
+          <tr><td>Yeni başlayan</td><td>20-30</td></tr>
+          <tr><td>Ortalama</td><td>40-50</td></tr>
+          <tr><td>İyi</td><td>60-70</td></tr>
+          <tr><td>Çok iyi</td><td>80-90</td></tr>
+          <tr><td>Profesyonel</td><td>100+</td></tr>
+        </tbody>
+      </table>
+
+      <div class="ad-slot" aria-label="Reklam alanı">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-2577478671380595"
+             data-ad-slot="5408948074"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+
+      <div class="guide-note">
+        <p><strong>Daha doğru ölçüm:</strong> <a href="index.html#oyun">Hızlı Yaz</a> oyunu süreyi ve doğruluğu kendisi hesaplar; rekorlarını da kaydeder. Hesap makinesini farklı metinlerde yaptığın denemeler için kullanabilirsin.</p>
+      </div>
+
+      <div class="guide-related">
+        <h2>İlgili rehberler</h2>
+        <ul>
+          <li><a href="rehber-hiz-artirma.html">Klavye hızın nasıl artar? (WPM rehberi)</a></li>
+          <li><a href="rehber-dogruluk.html">Doğruluk mu hız mı?</a></li>
+          <li><a href="rehber-10-parmak.html">10 parmak yazma nasıl öğrenilir?</a></li>
+        </ul>
+      </div>
+
+      <p class="legal-back"><a class="btn btn-ghost btn-small" href="rehberler.html">← Tüm rehberler</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Hızlı Yaz · Türkçe hızlı yazma oyunu</span>
+    <span><a href="gizlilik.html">Gizlilik</a> · <a href="https://github.com/merhaba1xy/hizliyaz/issues" target="_blank" rel="noopener">İletişim</a></span>
+  </footer>
+
+  <script>
+    (function () {
+      var chars = document.getElementById('chars');
+      var seconds = document.getElementById('seconds');
+      var errors = document.getElementById('errors');
+      var grossEl = document.getElementById('gross');
+      var netEl = document.getElementById('net');
+      var kpmEl = document.getElementById('kpm');
+
+      function num(el) {
+        var v = parseFloat(el.value);
+        return isNaN(v) ? 0 : Math.max(0, v);
+      }
+
+      function calc() {
+        var c = num(chars);
+        var s = num(seconds);
+        var e = Math.min(num(errors), c);
+        if (s <= 0) {
+          grossEl.textContent = '—';
+          netEl.textContent = '—';
+          kpmEl.textContent = '—';
+          return;
+        }
+        var minutes = s / 60;
+        var gross = (c / 5) / minutes;
+        var net = ((c - e) / 5) / minutes;
+        var kpm = c / minutes;
+        grossEl.textContent = Math.round(gross);
+        netEl.textContent = Math.round(net);
+        kpmEl.textContent = Math.round(kpm);
+      }
+
+      [chars, seconds, errors].forEach(function (el) {
+        el.addEventListener('input', calc);
+      });
+      calc();
+    })();
+  </script>
+</body>
+</html>

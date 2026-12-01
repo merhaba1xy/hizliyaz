@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hizliyaz.netlify.app/sitemap.xml
+Sitemap: https://merhaba1xy.github.io/hizliyaz/sitemap.xml

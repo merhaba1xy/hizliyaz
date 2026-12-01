@@ -538,7 +538,7 @@ function renderLeaderboard() {
   rows = rows.slice(0, 20);
 
   if (!rows.length) {
-    els.leaderboardBody.innerHTML = '<tr><td colspan="6" class="empty">Bu modda henüz oyun oynanmadı. İlk rekoru sen kır! 🏁</td></tr>';
+    els.leaderboardBody.innerHTML = '<tr><td colspan="4" class="empty">Bu modda henüz oyun oynanmadı. İlk rekoru sen kır! 🏁</td></tr>';
     return;
   }
 
@@ -547,8 +547,6 @@ function renderLeaderboard() {
     const cells = [
       i + 1,
       row.name,
-      leaderboardFilterMode === 'all' ? 'Genel' : (MODE_LABELS[row.mode] || row.mode),
-      row.score,
       row.date
     ];
     cells.forEach((value) => {

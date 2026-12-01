@@ -93,7 +93,6 @@ const els = {
   saveWebhook: document.getElementById('saveWebhook'),
   webhookInput: document.getElementById('webhookInput'),
   adminPanel: document.getElementById('adminPanel'),
-  adminTrigger: document.getElementById('adminTrigger'),
   personalBestNote: document.getElementById('personalBestNote'),
   personalSummary: document.getElementById('personalSummary'),
   pbNormal: document.getElementById('pbNormal'),
@@ -991,16 +990,6 @@ els.closeAdmin.addEventListener('click', closeAdminPanel);
 els.saveWebhook.addEventListener('click', () => {
   writeStorage(WEBHOOK_KEY, els.webhookInput.value.trim());
   alert('Webhook kaydedildi. Girişler bu adrese de gönderilecek.');
-});
-
-els.adminTrigger.addEventListener('click', () => {
-  adminClicks += 1;
-  clearTimeout(adminClickTimer);
-  adminClickTimer = setTimeout(() => { adminClicks = 0; }, 1200);
-  if (adminClicks >= 3) {
-    adminClicks = 0;
-    openAdminPanel();
-  }
 });
 
 document.addEventListener('keydown', (event) => {

@@ -454,14 +454,7 @@ function saveScore(stats, primaryScore) {
 
 function openPlayerDetail(name) {
   const games = readStorage(GAMELOG_KEY, []).filter((game) => game.name === name);
-  els.playerModalTitle.textContent = `${name} - oyun detayı`;
-  const best = games.length ? Math.max(...games.map((game) => game.score || game.wpm || 0)) : 0;
-  const modeCounts = bestGames.reduce((acc, game) => {
-    acc[game.mode] = (acc[game.mode] || 0) + 1;
-    return acc;
-  }, {});
-  const modeText = Object.entries(modeCounts).map(([mode, count]) => `${MODE_LABELS[mode] || mode}: ${count}`).join(' · ');
-  els.playerModalSummary.textContent = `En iyi kayıtlar: ${bestGames.length}${modeText ? ' · ' + modeText : ''} · En iyi ${best}`;
+
   const bestByKey = new Map();
   games.forEach((game) => {
     const key = `${game.mode || 'normal'}::${game.difficulty || 'kolay'}`;
@@ -472,6 +465,14 @@ function openPlayerDetail(name) {
   });
   const bestGames = Array.from(bestByKey.values()).sort((a, b) => (a.mode || '').localeCompare(b.mode || '') || (a.difficulty || '').localeCompare(b.difficulty || ''));
 
+  els.playerModalTitle.textContent = `${name} - oyun detayı`;
+  const best = bestGames.length ? Math.max(...bestGames.map((game) => game.score || game.wpm || 0)) : 0;
+  const modeCounts = bestGames.reduce((acc, game) => {
+    acc[game.mode] = (acc[game.mode] || 0) + 1;
+    return acc;
+  }, {});
+  const modeText = Object.entries(modeCounts).map(([mode, count]) => `${MODE_LABELS[mode] || mode}: ${count}`).join(' · ');
+  els.playerModalSummary.textContent = `En iyi kayıtlar: ${bestGames.length}${modeText ? ' · ' + modeText : ''} · En iyi ${best}`;
   els.playerGames.replaceChildren();
   if (!bestGames.length) {
     const li = document.createElement('li');

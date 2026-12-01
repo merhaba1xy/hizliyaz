@@ -98,6 +98,7 @@ const els = {
   pbReflex: document.getElementById('pbReflex'),
   pbZaman: document.getElementById('pbZaman'),
   pbGames: document.getElementById('pbGames'),
+  personalGames: document.getElementById('personalGames'),
   playerModal: document.getElementById('playerModal'),
   playerModalTitle: document.getElementById('playerModalTitle'),
   playerModalSummary: document.getElementById('playerModalSummary'),
@@ -582,6 +583,7 @@ function updatePersonalBest() {
   if (!playerName) {
     els.personalBestNote.textContent = 'İsim girerek rekorlarını gör.';
     els.personalSummary.textContent = '';
+    els.personalGames.replaceChildren();
     els.pbNormal.textContent = '—';
     els.pbReflex.textContent = '—';
     els.pbZaman.textContent = '—';
@@ -600,6 +602,28 @@ function updatePersonalBest() {
   els.personalSummary.textContent = games.length
     ? `Toplam ${games.length} oyun · En iyi ${best} · Son oyun: ${lastGame ? lastGame.mode + ' ' + (lastGame.score || lastGame.wpm || 0) + ' (' + lastGame.date + ')' : '—'}`
     : 'Henüz oyun oynamadın.';
+
+  els.personalGames.replaceChildren();
+  if (!games.length) {
+    const li = document.createElement('li');
+    li.textContent = 'Henüz oyun yok.';
+    els.personalGames.appendChild(li);
+  } else {
+    games.forEach((game) => {
+      const li = document.createElement('li');
+      const mode = document.createElement('span');
+      mode.className = 'game-mode';
+      mode.textContent = `${MODE_LABELS[game.mode] || game.mode || 'Normal'} · ${{ kolay: 'Kolay', orta: 'Orta', zor: 'Zor' }[game.difficulty] || game.difficulty}`;
+      const score = document.createElement('span');
+      score.className = 'game-score';
+      score.textContent = game.score ?? game.wpm ?? 0;
+      const meta = document.createElement('span');
+      meta.className = 'game-meta';
+      meta.textContent = game.date || '';
+      li.append(mode, score, meta);
+      els.personalGames.appendChild(li);
+    });
+  }
 }
 
 function setupSegmented(element, onSelect) {

@@ -474,13 +474,43 @@ kbd { padding: 2px 7px; border-radius: 5px; background: rgba(255,255,255,0.09); 
 .guide-related ul { list-style: none; margin-left: 0; }
 .guide-related li { margin-bottom: 8px; }
 
+.promo-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.legal-card .word-list {
+  list-style: none;
+  counter-reset: word;
+  margin: 18px 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 8px;
+}
+.word-list li {
+  counter-increment: word;
+  margin-bottom: 0;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 14px;
+  color: var(--text);
+}
+.word-list li::before {
+  content: counter(word) ". ";
+  color: var(--muted);
+  font-size: 11px;
+}
+.copy-feedback { color: var(--accent-2); font-size: 13px; margin-left: 8px; }
+
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; padding-top: 50px; }
   .hero-art { display: none; }
 }
 
 @media (max-width: 640px) {
-  .nav { gap: 14px; font-size: 13px; }
+  .site-header { flex-wrap: wrap; gap: 8px 12px; padding: 12px 16px; }
+  .nav { width: 100%; overflow-x: auto; gap: 14px; font-size: 13px; white-space: nowrap; padding-bottom: 2px; }
+  .nav::-webkit-scrollbar { display: none; }
   .brand { font-size: 20px; }
   .scoreboard { grid-template-columns: repeat(2, 1fr); }
   .score-item:nth-child(2) { border-right: none; }

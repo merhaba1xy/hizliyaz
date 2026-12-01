@@ -155,8 +155,10 @@ button { font-family: inherit; }
   margin: 0 auto;
 }
 .stats-section { padding-top: 0; }
-.stats-split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.stats-split { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: start; }
 .split-left, .split-right { min-width: 0; }
+.split-divider { border-left: 2px solid var(--card-border); align-self: stretch; }
+@media (max-width: 900px) { .stats-split { grid-template-columns: 1fr; } .split-divider { display: none; } }
 @media (max-width: 900px) {
   .stats-split { grid-template-columns: 1fr; }
 }

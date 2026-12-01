@@ -71,6 +71,7 @@ const els = {
   },
   leaderboardFilter: document.getElementById('leaderboardFilter'),
   personalTabs: document.getElementById('personalTabs'),
+  personalDiffTabs: document.getElementById('personalDiffTabs'),
   statTime: document.getElementById('statTime'),
   statWpm: document.getElementById('statWpm'),
   statAccuracy: document.getElementById('statAccuracy'),
@@ -144,6 +145,7 @@ const state = {
 let playerName = readStorage(NAME_KEY, '') || '';
 let leaderboardFilterMode = 'all';
 let personalTabMode = 'all';
+let personalTabDifficulty = 'all';
 
 function readStorage(key, fallback) {
   try {
@@ -575,7 +577,8 @@ function updateOverview() {
 
 function renderPersonalGames() {
   const games = readStorage(GAMELOG_KEY, []).filter((game) => game.name === playerName);
-  const filtered = personalTabMode === 'all' ? games : games.filter((game) => game.mode === personalTabMode);
+  let filtered = personalTabMode === 'all' ? games : games.filter((game) => game.mode === personalTabMode);
+  if (personalTabDifficulty !== 'all') filtered = filtered.filter((game) => game.difficulty === personalTabDifficulty);
   els.personalGames.replaceChildren();
   if (!filtered.length) {
     const li = document.createElement('li');
@@ -666,6 +669,17 @@ els.personalTabs.addEventListener('click', (event) => {
   if (!button) return;
   els.personalTabs.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === button));
   personalTabMode = button.dataset.mode;
+  personalTabDifficulty = 'all';
+  els.personalDiffTabs.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.diff === 'all'));
+  els.personalDiffTabs.hidden = personalTabMode === 'all';
+  renderPersonalGames();
+});
+
+els.personalDiffTabs.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-diff]');
+  if (!button) return;
+  els.personalDiffTabs.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === button));
+  personalTabDifficulty = button.dataset.diff;
   renderPersonalGames();
 });
 

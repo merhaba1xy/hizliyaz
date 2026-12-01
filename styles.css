@@ -258,6 +258,18 @@ kbd { padding: 2px 7px; border-radius: 5px; background: rgba(255,255,255,0.09); 
 .overview-card small { color: var(--muted); font-size: 11px; }
 
 .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; justify-content: center; }
+.personal-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 10px; justify-content: center; }
+.personal-tabs button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: rgba(255,255,255,0.05);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.personal-tabs button.active { background: var(--accent); color: white; border-color: var(--accent); }
 .filter-tabs button {
   padding: 8px 16px;
   border-radius: 999px;

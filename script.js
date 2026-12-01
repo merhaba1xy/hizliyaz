@@ -70,6 +70,7 @@ const els = {
     games: document.getElementById('ovGames')
   },
   leaderboardFilter: document.getElementById('leaderboardFilter'),
+  personalTabs: document.getElementById('personalTabs'),
   statTime: document.getElementById('statTime'),
   statWpm: document.getElementById('statWpm'),
   statAccuracy: document.getElementById('statAccuracy'),
@@ -142,6 +143,7 @@ const state = {
 
 let playerName = readStorage(NAME_KEY, '') || '';
 let leaderboardFilterMode = 'all';
+let personalTabMode = 'all';
 
 function readStorage(key, fallback) {
   try {
@@ -501,32 +503,24 @@ function openPlayerDetail(name) {
 function renderLeaderboard() {
   let rows = [];
 
+  const log = readStorage(GAMELOG_KEY, []);
   if (leaderboardFilterMode === 'all') {
-    const scores = readStorage(SCORE_KEY, []);
-    const byPlayer = new Map();
-    scores.forEach((score) => {
-      if (!byPlayer.has(score.name)) byPlayer.set(score.name, []);
-      byPlayer.get(score.name).push(score);
-    });
-    rows = Array.from(byPlayer.entries()).map(([name, entries]) => ({
-      name,
-      mode: 'all',
-      score: Math.round(entries.reduce((sum, entry) => sum + (entry.score || entry.wpm || 0), 0) / entries.length),
-      games: entries.length,
-      date: entries[0]?.date || '—'
+    rows = log.map((game) => ({
+      name: game.name || '—',
+      mode: game.mode || 'normal',
+      score: game.score ?? game.wpm ?? 0,
+      date: game.date || '—'
     }));
-    rows.sort((a, b) => b.score - a.score);
   } else {
-    const scores = readStorage(SCORE_KEY, []).filter((score) => score.mode === leaderboardFilterMode);
-    rows = scores.map((score) => ({
-      name: score.name || '—',
-      mode: score.mode,
-      score: score.score ?? score.wpm ?? 0,
-      games: 1,
-      date: score.date || '—'
+    rows = log.filter((game) => game.mode === leaderboardFilterMode).map((game) => ({
+      name: game.name || '—',
+      mode: game.mode,
+      score: game.score ?? game.wpm ?? 0,
+      date: game.date || '—'
     }));
-    rows.sort((a, b) => b.score - a.score);
   }
+  rows.sort((a, b) => b.score - a.score);
+  rows = rows.slice(0, 20);
 
   if (!rows.length) {
     els.leaderboardBody.innerHTML = '<tr><td colspan="6" class="empty">Bu modda henüz oyun oynanmadı. İlk rekoru sen kır! 🏁</td></tr>';
@@ -579,6 +573,33 @@ function updateOverview() {
   els.overview.games.textContent = readStorage(META_KEY, { games: 0 }).games;
 }
 
+function renderPersonalGames() {
+  const games = readStorage(GAMELOG_KEY, []).filter((game) => game.name === playerName);
+  const filtered = personalTabMode === 'all' ? games : games.filter((game) => game.mode === personalTabMode);
+  els.personalGames.replaceChildren();
+  if (!filtered.length) {
+    const li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = 'Henüz oyun yok.';
+    els.personalGames.appendChild(li);
+    return;
+  }
+  filtered.slice(0, 5).forEach((game) => {
+    const li = document.createElement('li');
+    const mode = document.createElement('span');
+    mode.className = 'game-mode';
+    mode.textContent = `${MODE_LABELS[game.mode] || game.mode || 'Normal'} · ${{ kolay: 'Kolay', orta: 'Orta', zor: 'Zor' }[game.difficulty] || game.difficulty}`;
+    const score = document.createElement('span');
+    score.className = 'game-score';
+    score.textContent = game.score ?? game.wpm ?? 0;
+    const meta = document.createElement('span');
+    meta.className = 'game-meta';
+    meta.textContent = game.date || '';
+    li.append(mode, score, meta);
+    els.personalGames.appendChild(li);
+  });
+}
+
 function updatePersonalBest() {
   if (!playerName) {
     els.personalBestNote.textContent = 'İsim girerek rekorlarını gör.';
@@ -603,27 +624,7 @@ function updatePersonalBest() {
     ? `Toplam ${games.length} oyun · En iyi ${best} · Son oyun: ${lastGame ? lastGame.mode + ' ' + (lastGame.score || lastGame.wpm || 0) + ' (' + lastGame.date + ')' : '—'}`
     : 'Henüz oyun oynamadın.';
 
-  els.personalGames.replaceChildren();
-  if (!games.length) {
-    const li = document.createElement('li');
-    li.textContent = 'Henüz oyun yok.';
-    els.personalGames.appendChild(li);
-  } else {
-    games.forEach((game) => {
-      const li = document.createElement('li');
-      const mode = document.createElement('span');
-      mode.className = 'game-mode';
-      mode.textContent = `${MODE_LABELS[game.mode] || game.mode || 'Normal'} · ${{ kolay: 'Kolay', orta: 'Orta', zor: 'Zor' }[game.difficulty] || game.difficulty}`;
-      const score = document.createElement('span');
-      score.className = 'game-score';
-      score.textContent = game.score ?? game.wpm ?? 0;
-      const meta = document.createElement('span');
-      meta.className = 'game-meta';
-      meta.textContent = game.date || '';
-      li.append(mode, score, meta);
-      els.personalGames.appendChild(li);
-    });
-  }
+  renderPersonalGames();
 }
 
 function setupSegmented(element, onSelect) {
@@ -658,6 +659,14 @@ els.leaderboardFilter.addEventListener('click', (event) => {
   els.leaderboardFilter.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === button));
   leaderboardFilterMode = button.dataset.mode;
   renderLeaderboard();
+});
+
+els.personalTabs.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-mode]');
+  if (!button) return;
+  els.personalTabs.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === button));
+  personalTabMode = button.dataset.mode;
+  renderPersonalGames();
 });
 
 els.startBtn.addEventListener('click', startGame);

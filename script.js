@@ -1,0 +1,989 @@
+/* Hızlı Yaz - hızlı yazma oyunu mantığı */
+
+const WORDS = {
+  kolay: [
+    'masa', 'kalem', 'kitap', 'su', 'güneş', 'kedi', 'köpek', 'ev', 'okul', 'arkadaş',
+    'yazı', 'hız', 'kelime', 'parmak', 'klavye', 'oyun', 'rekor', 'zaman', 'doğru', 'yanlış',
+    'güzel', 'iyi', 'yeni', 'büyük', 'küçük', 'bugün', 'yarın', 'şimdi', 'hep', 'birlikte',
+    'çiçek', 'ağaç', 'deniz', 'gökyüzü', 'yol', 'şehir', 'köy', 'aile', 'sevgi', 'mutluluk'
+  ],
+  orta: [
+    'bilgisayar', 'programlama', 'uygulama', 'tarayıcı', 'hızlı', 'doğruluk', 'alıştırma',
+    'geliştirmek', 'başarı', 'çalışkan', 'dikkat', 'yoğunluk', 'ritim', 'akıcı', 'yetenek',
+    'yarışma', 'puan', 'sıralama', 'kayıt', 'istatistik', 'performans', 'hedef', 'gelişim',
+    'tecrübe', 'algoritma', 'veri', 'ağ', 'sistem', 'kullanıcı', 'arayüz', 'tasarım',
+    'renk', 'görsel', 'ses', 'görüntü', 'dosya', 'klasör', 'geçmiş', 'gelecek'
+  ],
+  zor: [
+    'karmaşıklık', 'uyarlanabilirlik', 'güvenilirlik', 'optimizasyon', 'senkronizasyon',
+    'entegrasyon', 'mimari', 'soyutlama', 'kalıtım', 'polimorfizm', 'şifreleme', 'doğrulama',
+    'aritmetik', 'geometrik', 'istatistiksel', 'hesaplama', 'kavramsallaştırma', 'çözümleme',
+    'belgeleme', 'sürdürülebilirlik', 'verimlilik', 'etkileşim', 'duyarlılık', 'esneklik',
+    'uyumluluk', 'yenilikçilik', 'rekabetçilik', 'öngörülebilirlik', 'kararlılık', ' hareketlilik'
+  ]
+};
+
+const TARGET_LENGTH = { kolay: 320, orta: 520, zor: 800 };
+const DIFFICULTY_NOTES = {
+  kolay: 'Kolay: kısa ve günlük kelimeler · yaklaşık 90 karakter',
+  orta: 'Orta: uzun kelimeler ve daha fazla metin · yaklaşık 140 karakter',
+  zor: 'Zor: karmaşık, uzun kelimeler · yaklaşık 190 karakter'
+};
+
+const MODE_NOTES = {
+  normal: 'Normal: sabit süre, uzun metin. Mevcut oyun.',
+  reflex: 'Reflex: tek kelime, tüm kelimeler farklı, 60 saniye.',
+  zaman: 'Zaman: 5 saniye ile başla, doğru yazdıkça +3 sn, zaman hızlanır.'
+};
+
+const MODE_LABELS = { normal: 'Normal', reflex: 'Reflex', zaman: 'Zaman' };
+const SCORE_KEY = 'hizliyaz.scores';
+const META_KEY = 'hizliyaz.meta';
+const NAME_KEY = 'hizliyaz.playerName';
+const VISITORS_KEY = 'hizliyaz.visitors';
+const ADMIN_KEY = 'hizliyaz.adminPassword';
+const WEBHOOK_KEY = 'hizliyaz.webhook';
+const ACCOUNTS_KEY = 'hizliyaz.accounts';
+const GAMELOG_KEY = 'hizliyaz.gamelog';
+
+const els = {
+  words: document.getElementById('words'),
+  placeholder: document.getElementById('placeholder'),
+  typingArea: document.getElementById('typingArea'),
+  mobileInput: document.getElementById('mobileInput'),
+  startBtn: document.getElementById('startBtn'),
+  resetBtn: document.getElementById('resetBtn'),
+  againBtn: document.getElementById('againBtn'),
+  clearScores: document.getElementById('clearScores'),
+  mode: document.getElementById('mode'),
+  modeNote: document.getElementById('modeNote'),
+  difficulty: document.getElementById('difficulty'),
+  difficultyNote: document.getElementById('difficultyNote'),
+  duration: document.getElementById('duration'),
+  durationGroup: document.getElementById('durationGroup'),
+  difficultyGroup: document.getElementById('difficultyGroup'),
+  resWords: document.getElementById('resWords'),
+  overview: {
+    normal: document.getElementById('ovNormal'),
+    reflex: document.getElementById('ovReflex'),
+    zaman: document.getElementById('ovZaman'),
+    games: document.getElementById('ovGames')
+  },
+  leaderboardFilter: document.getElementById('leaderboardFilter'),
+  statTime: document.getElementById('statTime'),
+  statWpm: document.getElementById('statWpm'),
+  statAccuracy: document.getElementById('statAccuracy'),
+  statErrors: document.getElementById('statErrors'),
+  progressBar: document.getElementById('progressBar'),
+  result: document.getElementById('result'),
+  resultIcon: document.getElementById('resultIcon'),
+  resultTitle: document.getElementById('resultTitle'),
+  resultMessage: document.getElementById('resultMessage'),
+  resWpm: document.getElementById('resWpm'),
+  resAccuracy: document.getElementById('resAccuracy'),
+  resCorrect: document.getElementById('resCorrect'),
+  resErrors: document.getElementById('resErrors'),
+  leaderboardBody: document.getElementById('leaderboardBody'),
+  changeName: document.getElementById('changeName'),
+  clearVisitors: document.getElementById('clearVisitors'),
+  accountsList: document.getElementById('accountsList'),
+  closeAdmin: document.getElementById('closeAdmin'),
+  saveWebhook: document.getElementById('saveWebhook'),
+  webhookInput: document.getElementById('webhookInput'),
+  adminPanel: document.getElementById('adminPanel'),
+  adminTrigger: document.getElementById('adminTrigger'),
+  personalBestNote: document.getElementById('personalBestNote'),
+  personalSummary: document.getElementById('personalSummary'),
+  pbNormal: document.getElementById('pbNormal'),
+  pbReflex: document.getElementById('pbReflex'),
+  pbZaman: document.getElementById('pbZaman'),
+  pbGames: document.getElementById('pbGames'),
+  playerModal: document.getElementById('playerModal'),
+  playerModalTitle: document.getElementById('playerModalTitle'),
+  playerModalSummary: document.getElementById('playerModalSummary'),
+  playerGames: document.getElementById('playerGames'),
+  closePlayerModal: document.getElementById('closePlayerModal'),
+  visitorsList: document.getElementById('visitorsList'),
+  currentNameLabel: document.getElementById('currentNameLabel'),
+  nameModal: document.getElementById('nameModal'),
+  nameModalTitle: document.getElementById('nameModalTitle'),
+  nameForm: document.getElementById('nameForm'),
+  nameInput: document.getElementById('nameInput'),
+  switchName: document.getElementById('switchName'),
+  deleteAccount: document.getElementById('deleteAccount'),
+  continueAccount: document.getElementById('continueAccount'),
+  nameModalMessage: document.getElementById('nameModalMessage'),
+  heroBest: document.getElementById('heroBest'),
+  heroGames: document.getElementById('heroGames'),
+  heroAccuracy: document.getElementById('heroAccuracy')
+};
+
+const state = {
+  active: false,
+  started: false,
+  finished: false,
+  mode: 'normal',
+  difficulty: 'kolay',
+  duration: 30,
+  text: '',
+  chars: [],
+  typed: [],
+  index: 0,
+  startTime: 0,
+  deadline: 0,
+  timerRemaining: 0,
+  lastTick: 0,
+  wordsCompleted: 0,
+  usedWords: new Set(),
+  ticker: null,
+  lastKeyTime: 0
+};
+
+let playerName = readStorage(NAME_KEY, '') || '';
+let leaderboardFilterMode = 'all';
+
+function readStorage(key, fallback) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return value ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeStorage(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* Gizli mod gibi durumlarda kayıt atlanır, oyun yine çalışır. */
+  }
+}
+
+function pickWord(difficulty, used) {
+  const pool = WORDS[difficulty].map((word) => word.trim());
+  let attempts = 0;
+  while (attempts < 200) {
+    const word = pool[Math.floor(Math.random() * pool.length)];
+    if (!used.has(word)) return word;
+    attempts += 1;
+  }
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function buildText(difficulty) {
+  const used = new Set();
+  let text = '';
+  while (text.length < TARGET_LENGTH[difficulty]) {
+    const word = pickWord(difficulty, used);
+    used.add(word);
+    text += (text ? ' ' : '') + word;
+    if (used.size >= WORDS[difficulty].length) used.clear();
+  }
+  return text;
+}
+
+function renderText() {
+  els.words.replaceChildren();
+  state.chars = Array.from(state.text, (char) => {
+    const span = document.createElement('span');
+    span.className = 'char' + (char === ' ' ? ' space' : '');
+    span.textContent = char;
+    els.words.appendChild(span);
+    return span;
+  });
+}
+
+function counts() {
+  const correct = state.typed.filter((value) => value === true).length;
+  const errors = state.typed.filter((value) => value === false).length;
+  return { correct, errors, attempts: state.typed.length };
+}
+
+function elapsedMinutes() {
+  return state.started ? Math.max((Date.now() - state.startTime) / 60000, 1 / 60000) : 0;
+}
+
+function currentStats() {
+  const { correct, errors, attempts } = counts();
+  const minutes = elapsedMinutes();
+  return {
+    wpm: minutes ? Math.round(correct / 5 / minutes) : 0,
+    accuracy: attempts ? Math.round((correct / attempts) * 100) : 100,
+    correct,
+    errors
+  };
+}
+
+function updateHighlight() {
+  state.chars.forEach((span, i) => {
+    span.classList.toggle('correct', i < state.index && state.typed[i] === true);
+    span.classList.toggle('wrong', i < state.index && state.typed[i] === false);
+    span.classList.toggle('current', i === state.index && state.active);
+  });
+}
+
+function updateStats() {
+  const stats = currentStats();
+  let remaining = 0;
+  if (state.mode === 'zaman') {
+    remaining = state.started ? Math.max(0, Math.ceil(state.timerRemaining)) : 5;
+  } else {
+    const duration = state.mode === 'reflex' ? 60 : state.duration;
+    remaining = state.started ? Math.max(0, Math.ceil((state.deadline - Date.now()) / 1000)) : duration;
+  }
+  els.statTime.textContent = remaining;
+  els.statWpm.textContent = stats.wpm;
+  els.statAccuracy.textContent = stats.accuracy;
+  els.statErrors.textContent = stats.errors;
+  let progress = 0;
+  if (state.mode !== 'zaman' && state.started) {
+    const duration = state.mode === 'reflex' ? 60 : state.duration;
+    progress = Math.min(100, ((duration * 1000 - (state.deadline - Date.now())) / (duration * 1000)) * 100);
+  } else if (state.mode === 'zaman' && state.started) {
+    progress = Math.min(100, ((5 - state.timerRemaining) / 5) * 100);
+  }
+  els.progressBar.style.width = Math.max(0, progress) + '%';
+}
+
+function focusInput() {
+  if (window.matchMedia('(pointer: coarse)').matches) {
+    els.mobileInput.focus();
+  } else {
+    els.typingArea.focus();
+  }
+}
+
+function startGame() {
+  clearInterval(state.ticker);
+  state.active = true;
+  state.started = false;
+  state.finished = false;
+  state.usedWords = new Set();
+  state.wordsCompleted = 0;
+  state.typed = [];
+  state.index = 0;
+  state.startTime = 0;
+  state.deadline = 0;
+  state.timerRemaining = 0;
+  state.lastTick = 0;
+  state.lastKeyTime = 0;
+
+  if (state.mode === 'normal') {
+    state.text = buildText(state.difficulty);
+  } else {
+    state.text = pickWord(state.difficulty, state.usedWords);
+    state.usedWords.add(state.text);
+  }
+
+  els.result.hidden = true;
+  els.placeholder.hidden = true;
+  els.words.hidden = false;
+  renderText();
+  updateHighlight();
+  updateStats();
+  els.startBtn.textContent = 'Yeniden Başla';
+  focusInput();
+}
+
+function resetGame() {
+  clearInterval(state.ticker);
+  Object.assign(state, {
+    active: false, started: false, finished: false, text: '', chars: [], typed: [],
+    index: 0, startTime: 0, deadline: 0, timerRemaining: 0, lastTick: 0, wordsCompleted: 0
+  });
+  state.usedWords = new Set();
+  els.words.replaceChildren();
+  els.words.hidden = true;
+  els.placeholder.hidden = false;
+  els.result.hidden = true;
+  els.startBtn.textContent = 'Başla';
+  els.progressBar.style.width = '0%';
+  updateStats();
+}
+
+function startTimer() {
+  state.started = true;
+  state.startTime = Date.now();
+  state.lastTick = Date.now();
+  if (state.mode === 'zaman') {
+    state.timerRemaining = 5;
+    state.ticker = setInterval(() => {
+      const now = Date.now();
+      const delta = (now - state.lastTick) / 1000;
+      state.lastTick = now;
+      const elapsed = (now - state.startTime) / 1000;
+      const multiplier = 1 + Math.floor(elapsed / 20) * 0.5;
+      state.timerRemaining -= delta * multiplier;
+      updateStats();
+      if (state.timerRemaining <= 0) {
+        state.timerRemaining = 0;
+        endGame('time');
+      }
+    }, 100);
+  } else {
+    const duration = state.mode === 'reflex' ? 60 : state.duration;
+    state.deadline = Date.now() + duration * 1000;
+    state.ticker = setInterval(() => {
+      updateStats();
+      if (Date.now() >= state.deadline) endGame('time');
+    }, 120);
+  }
+  updateHighlight();
+}
+
+function typeChar(key) {
+  if (!state.active || state.finished || state.index >= state.text.length) return;
+  if (!state.started) startTimer();
+  state.typed[state.index] = key === state.text[state.index];
+  state.index += 1;
+  updateHighlight();
+  updateStats();
+  if (state.index >= state.text.length) {
+    const { correct } = counts();
+    if (correct === state.text.length) {
+      state.wordsCompleted += 1;
+      if (state.mode === 'zaman') state.timerRemaining += 3;
+      if (state.mode === 'normal') {
+        state.text = buildText(state.difficulty);
+      } else {
+        const next = pickWord(state.difficulty, state.usedWords);
+        state.usedWords.add(next);
+        state.text = next;
+      }
+      state.typed = [];
+      state.index = 0;
+      renderText();
+      updateHighlight();
+      updateStats();
+    } else if (state.mode === 'reflex') {
+      // wrong word ends reflex mode
+      endGame('done');
+    }
+    // zaman mode: wrong word does not end game or grant time; player fixes with Backspace
+  }
+}
+
+function undoChar() {
+  if (!state.active || state.index === 0) return;
+  state.index -= 1;
+  state.typed.pop();
+  updateHighlight();
+  updateStats();
+}
+
+function messageFor(stats, reason, mode, primaryScore) {
+  if (reason === 'focus') return 'Oyun durduruldu.';
+  if (reason === 'done' && mode === 'normal') return 'Metnin tamamını yazdın!';
+  if (mode === 'reflex') return `${primaryScore} kelime yazdın. Hızlı refleks! ⚡`;
+  if (mode === 'zaman') return `${primaryScore} kelime yazdın. Süreyi iyi kullandın! ⏱️`;
+  if (stats.wpm >= 90) return 'İnanılmaz! Parmakların uçuyor 🚀';
+  if (stats.wpm >= 60) return 'Harika bir hız! Rekorunu kaydettik. 🔥';
+  if (stats.wpm >= 35) return 'Fena değil! Daha hızlı olmak için tekrar dene. 💪';
+  return 'Ritim kazanmak için birkaç kez daha dene. 🌱';
+}
+
+function endGame(reason) {
+  if (!state.active) return;
+  clearInterval(state.ticker);
+  state.active = false;
+  state.finished = true;
+  updateHighlight();
+
+  const stats = currentStats();
+  const primaryScore = state.mode === 'normal' ? stats.wpm : state.wordsCompleted;
+  els.resWpm.textContent = stats.wpm;
+  els.resAccuracy.textContent = stats.accuracy;
+  els.resCorrect.textContent = stats.correct;
+  els.resErrors.textContent = stats.errors;
+  els.resWords.textContent = state.mode === 'normal' ? '' : `Yazılan kelime: ${state.wordsCompleted}`;
+  els.resultIcon.textContent = reason === 'focus' ? '⏸️' : primaryScore >= (state.mode === 'normal' ? 60 : 10) ? '🏆' : '⌨️';
+  els.resultTitle.textContent = reason === 'time' ? 'Süre bitti!' : reason === 'done' ? 'Metni bitirdin!' : 'Oyun durdu';
+  els.resultMessage.textContent = messageFor(stats, reason, state.mode, primaryScore);
+  els.result.hidden = false;
+  els.progressBar.style.width = '100%';
+
+  if (state.started) saveScore(stats, primaryScore);
+  renderLeaderboard();
+  updateHeroStats();
+  updateOverview();
+  updatePersonalBest();
+}
+
+function saveScore(stats, primaryScore) {
+  const scores = readStorage(SCORE_KEY, []);
+  const name = playerName || 'Oyuncu';
+  const newEntry = {
+    name,
+    mode: state.mode,
+    score: primaryScore,
+    wpm: stats.wpm,
+    accuracy: stats.accuracy,
+    difficulty: state.difficulty,
+    duration: state.duration,
+    words: state.wordsCompleted,
+    date: new Date().toLocaleDateString('tr-TR')
+  };
+
+  const gameLog = readStorage(GAMELOG_KEY, []);
+  gameLog.unshift({ ...newEntry, ts: Date.now() });
+  writeStorage(GAMELOG_KEY, gameLog.slice(0, 500));
+
+  const existingIndex = scores.findIndex((item) => item.name === name && item.mode === state.mode && item.difficulty === state.difficulty);
+  if (existingIndex !== -1) {
+    const existing = scores[existingIndex];
+    if (primaryScore > (existing.score || existing.wpm || 0)) {
+      scores[existingIndex] = newEntry;
+    } else {
+      // Do not add a worse or equal score; keep the best one.
+      renderLeaderboard();
+      updateOverview();
+      return;
+    }
+  } else {
+    scores.push(newEntry);
+  }
+
+  scores.sort((a, b) => (b.score || b.wpm || 0) - (a.score || a.wpm || 0) || b.accuracy - a.accuracy);
+  writeStorage(SCORE_KEY, scores.slice(0, 10));
+
+  const meta = readStorage(META_KEY, { games: 0, accuracySum: 0 });
+  meta.games += 1;
+  meta.accuracySum += stats.accuracy;
+  writeStorage(META_KEY, meta);
+}
+
+function openPlayerDetail(name) {
+  const games = readStorage(GAMELOG_KEY, []).filter((game) => game.name === name);
+  els.playerModalTitle.textContent = `${name} - oyun detayı`;
+  const best = games.length ? Math.max(...games.map((game) => game.score || game.wpm || 0)) : 0;
+  const modeCounts = games.reduce((acc, game) => {
+    acc[game.mode] = (acc[game.mode] || 0) + 1;
+    return acc;
+  }, {});
+  const modeText = Object.entries(modeCounts).map(([mode, count]) => `${MODE_LABELS[mode] || mode}: ${count}`).join(' · ');
+  els.playerModalSummary.textContent = `Toplam ${games.length} oyun · En iyi ${best}${modeText ? ' · ' + modeText : ''}`;
+  els.playerGames.replaceChildren();
+  if (!games.length) {
+    const li = document.createElement('li');
+    li.textContent = 'Kayıt yok.';
+    els.playerGames.appendChild(li);
+  } else {
+    games.forEach((game) => {
+      const li = document.createElement('li');
+      const mode = document.createElement('span');
+      mode.className = 'game-mode';
+      mode.textContent = `${MODE_LABELS[game.mode] || game.mode || 'Normal'} · ${{ kolay: 'Kolay', orta: 'Orta', zor: 'Zor' }[game.difficulty] || game.difficulty}`;
+      const score = document.createElement('span');
+      score.className = 'game-score';
+      score.textContent = game.score ?? game.wpm ?? 0;
+      const meta = document.createElement('span');
+      meta.className = 'game-meta';
+      meta.textContent = game.date || '';
+      li.append(mode, score, meta);
+      els.playerGames.appendChild(li);
+    });
+  }
+  els.playerModal.hidden = false;
+}
+
+function renderLeaderboard() {
+  let rows = [];
+
+  if (leaderboardFilterMode === 'all') {
+    const log = readStorage(GAMELOG_KEY, []);
+    const byPlayer = new Map();
+    log.forEach((game) => {
+      if (!byPlayer.has(game.name)) byPlayer.set(game.name, []);
+      byPlayer.get(game.name).push(game);
+    });
+    rows = Array.from(byPlayer.entries()).map(([name, games]) => ({
+      name,
+      mode: 'all',
+      score: Math.round(games.reduce((sum, game) => sum + (game.score || game.wpm || 0), 0) / games.length),
+      games: games.length,
+      date: games[0]?.date || '—'
+    }));
+    rows.sort((a, b) => b.score - a.score);
+  } else {
+    const scores = readStorage(SCORE_KEY, []).filter((score) => score.mode === leaderboardFilterMode);
+    rows = scores.map((score) => ({
+      name: score.name || '—',
+      mode: score.mode,
+      score: score.score ?? score.wpm ?? 0,
+      games: 1,
+      date: score.date || '—'
+    }));
+    rows.sort((a, b) => b.score - a.score);
+  }
+
+  if (!rows.length) {
+    els.leaderboardBody.innerHTML = '<tr><td colspan="6" class="empty">Bu modda henüz oyun oynanmadı. İlk rekoru sen kır! 🏁</td></tr>';
+    return;
+  }
+
+  els.leaderboardBody.replaceChildren(...rows.map((row, i) => {
+    const tr = document.createElement('tr');
+    const cells = [
+      i + 1,
+      row.name,
+      leaderboardFilterMode === 'all' ? 'Genel' : (MODE_LABELS[row.mode] || row.mode),
+      row.score,
+      row.date
+    ];
+    cells.forEach((value) => {
+      const td = document.createElement('td');
+      td.textContent = value;
+      tr.appendChild(td);
+    });
+    const detailTd = document.createElement('td');
+    const detailBtn = document.createElement('button');
+    detailBtn.className = 'btn-mini';
+    detailBtn.textContent = 'Detay';
+    detailBtn.addEventListener('click', () => openPlayerDetail(row.name));
+    detailTd.appendChild(detailBtn);
+    tr.appendChild(detailTd);
+    return tr;
+  }));
+}
+
+function bestScoreForMode(mode) {
+  const scores = readStorage(SCORE_KEY, []).filter((score) => score.mode === mode);
+  if (!scores.length) return '—';
+  return Math.max(...scores.map((score) => score.score || score.wpm || 0));
+}
+
+function updateHeroStats() {
+  const scores = readStorage(SCORE_KEY, []);
+  const meta = readStorage(META_KEY, { games: 0, accuracySum: 0 });
+  els.heroBest.textContent = scores.length ? (scores[0].score ?? scores[0].wpm ?? '—') : '—';
+  els.heroGames.textContent = meta.games;
+  els.heroAccuracy.textContent = meta.games ? Math.round(meta.accuracySum / meta.games) + '%' : '—';
+}
+
+function updateOverview() {
+  els.overview.normal.textContent = bestScoreForMode('normal');
+  els.overview.reflex.textContent = bestScoreForMode('reflex');
+  els.overview.zaman.textContent = bestScoreForMode('zaman');
+  els.overview.games.textContent = readStorage(META_KEY, { games: 0 }).games;
+}
+
+function updatePersonalBest() {
+  if (!playerName) {
+    els.personalBestNote.textContent = 'İsim girerek rekorlarını gör.';
+    els.personalSummary.textContent = '';
+    els.pbNormal.textContent = '—';
+    els.pbReflex.textContent = '—';
+    els.pbZaman.textContent = '—';
+    els.pbGames.textContent = '0';
+    return;
+  }
+  els.personalBestNote.textContent = `Oyuncu: ${playerName}`;
+  const scores = readStorage(SCORE_KEY, []).filter((score) => score.name === playerName);
+  const games = readStorage(GAMELOG_KEY, []).filter((game) => game.name === playerName);
+  els.pbNormal.textContent = scores.filter((s) => s.mode === 'normal').length ? Math.max(...scores.filter((s) => s.mode === 'normal').map((s) => s.score || s.wpm || 0)) : '—';
+  els.pbReflex.textContent = scores.filter((s) => s.mode === 'reflex').length ? Math.max(...scores.filter((s) => s.mode === 'reflex').map((s) => s.score || s.wpm || 0)) : '—';
+  els.pbZaman.textContent = scores.filter((s) => s.mode === 'zaman').length ? Math.max(...scores.filter((s) => s.mode === 'zaman').map((s) => s.score || s.wpm || 0)) : '—';
+  els.pbGames.textContent = games.length;
+  const best = games.length ? Math.max(...games.map((game) => game.score || game.wpm || 0)) : 0;
+  const lastGame = games[0];
+  els.personalSummary.textContent = games.length
+    ? `Toplam ${games.length} oyun · En iyi ${best} · Son oyun: ${lastGame ? lastGame.mode + ' ' + (lastGame.score || lastGame.wpm || 0) + ' (' + lastGame.date + ')' : '—'}`
+    : 'Henüz oyun oynamadın.';
+}
+
+function setupSegmented(element, onSelect) {
+  element.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-value]');
+    if (!button) return;
+    element.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === button));
+    onSelect(button.dataset.value);
+  });
+}
+
+function changeSetting(key, value) {
+  /* Oyun sürerken ayar değiştirilirse mevcut tur iptal edilir. */
+  resetGame();
+  state[key] = value;
+  els.statTime.textContent = state.duration;
+  if (key === 'difficulty') els.difficultyNote.textContent = DIFFICULTY_NOTES[value];
+  if (key === 'mode') {
+    els.modeNote.textContent = MODE_NOTES[value];
+    els.durationGroup.style.display = value === 'normal' ? '' : 'none';
+    updateStats();
+  }
+}
+
+setupSegmented(els.mode, (value) => changeSetting('mode', value));
+setupSegmented(els.difficulty, (value) => changeSetting('difficulty', value));
+setupSegmented(els.duration, (value) => changeSetting('duration', Number(value)));
+
+els.leaderboardFilter.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-mode]');
+  if (!button) return;
+  els.leaderboardFilter.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === button));
+  leaderboardFilterMode = button.dataset.mode;
+  renderLeaderboard();
+});
+
+els.startBtn.addEventListener('click', startGame);
+els.againBtn.addEventListener('click', startGame);
+els.resetBtn.addEventListener('click', resetGame);
+els.typingArea.addEventListener('click', focusInput);
+
+els.clearScores.addEventListener('click', () => {
+  if (!confirm('Tüm rekorlar silinsin mi? Bu işlem geri alınamaz.')) return;
+  writeStorage(SCORE_KEY, []);
+  writeStorage(META_KEY, { games: 0, accuracySum: 0 });
+  renderLeaderboard();
+  updateHeroStats();
+});
+
+function updateNameLabel() {
+  els.currentNameLabel.replaceChildren();
+  const strong = document.createElement('strong');
+  strong.textContent = playerName || 'Oyuncu';
+  els.currentNameLabel.append('Oyuncu: ', strong);
+}
+
+function renderVisitors() {
+  const visits = readStorage(VISITORS_KEY, []);
+  els.visitorsList.replaceChildren();
+  if (!visits.length) {
+    const li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = 'Henüz giriş kaydı yok.';
+    els.visitorsList.appendChild(li);
+    return;
+  }
+  visits.forEach((visit) => {
+    const li = document.createElement('li');
+    const name = document.createElement('span');
+    name.className = 'visitor-name';
+    name.textContent = visit.name || 'Oyuncu';
+    const time = document.createElement('span');
+    time.className = 'visitor-time';
+    time.textContent = visit.time;
+    li.append(name, time);
+    els.visitorsList.appendChild(li);
+  });
+}
+
+function logVisitor(name) {
+  const entry = { name: name || 'Oyuncu', time: new Date().toLocaleString('tr-TR') };
+  const visits = readStorage(VISITORS_KEY, []);
+  visits.unshift(entry);
+  writeStorage(VISITORS_KEY, visits.slice(0, 20));
+  renderVisitors();
+
+  const webhook = readStorage(WEBHOOK_KEY, '');
+  if (webhook) {
+    try {
+      fetch(webhook, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: entry.name, time: entry.time, userAgent: navigator.userAgent })
+      }).catch(() => {});
+    } catch (error) {
+      /* Webhook başarısız olursa oyun etkilenmez. */
+    }
+  }
+}
+
+function showNewNameModal() {
+  els.nameModalTitle.textContent = 'Oyuncu adın ne?';
+  els.nameModalMessage.textContent = 'Bu isim rekorlarında görünecek. Enter veya Devam Et ile kaydedilir.';
+  els.nameInput.hidden = false;
+  els.nameInput.value = '';
+  els.switchName.hidden = true;
+  els.deleteAccount.hidden = true;
+  els.continueAccount.hidden = false;
+  els.continueAccount.textContent = 'Devam Et';
+  els.continueAccount.onclick = commitName;
+  els.nameModal.hidden = false;
+  els.nameInput.focus();
+}
+
+function showReturningModal() {
+  els.nameModalTitle.textContent = 'Hesabın bulundu';
+  els.nameModalMessage.textContent = `Daha önce "${playerName}" olarak girdin. Bu hesapla devam etmek ister misin?`;
+  els.nameInput.hidden = true;
+  els.switchName.hidden = false;
+  els.deleteAccount.hidden = false;
+  els.continueAccount.hidden = false;
+  els.continueAccount.textContent = 'Devam Et';
+  els.continueAccount.onclick = () => {
+    registerAccount(playerName);
+    updateNameLabel();
+    updatePersonalBest();
+    logVisitor(playerName);
+    closeNameModal();
+  };
+  els.nameModal.hidden = false;
+}
+
+function openNameModal() {
+  if (playerName) showReturningModal();
+  else showNewNameModal();
+}
+
+function closeNameModal() {
+  els.nameModal.hidden = true;
+}
+
+function accountExists(name) {
+  const accounts = readStorage(ACCOUNTS_KEY, []);
+  return accounts.some((account) => (account.name || '').toLowerCase() === (name || '').toLowerCase());
+}
+
+function registerAccount(name) {
+  const accounts = readStorage(ACCOUNTS_KEY, []);
+  if (!accounts.some((account) => (account.name || '').toLowerCase() === name.toLowerCase())) {
+    accounts.push({ name, createdAt: new Date().toLocaleString('tr-TR') });
+    writeStorage(ACCOUNTS_KEY, accounts);
+  }
+  renderAccounts();
+}
+
+function commitName() {
+  const value = els.nameInput.value.trim().slice(0, 16);
+  if (!value) {
+    alert('Devam etmek için bir isim yazmalısın.');
+    els.nameInput.focus();
+    return;
+  }
+  if (value.toLowerCase() !== (playerName || '').toLowerCase() && accountExists(value)) {
+    alert('Bu isim zaten kullanılıyor. Farklı bir isim seç.');
+    els.nameInput.focus();
+    return;
+  }
+  playerName = value;
+  writeStorage(NAME_KEY, playerName);
+  registerAccount(playerName);
+  updateNameLabel();
+  updatePersonalBest();
+  logVisitor(playerName);
+  closeNameModal();
+}
+
+function deleteAccount() {
+  const ok = confirm(`"${playerName}" hesabı silinecek ve bu isme ait tüm sıralama kayıtları sıfırlanacak. Devam edilsin mi?`);
+  if (!ok) return;
+  const scores = readStorage(SCORE_KEY, []).filter((item) => item.name !== playerName);
+  writeStorage(SCORE_KEY, scores);
+  const accounts = readStorage(ACCOUNTS_KEY, []).filter((account) => account.name !== playerName);
+  writeStorage(ACCOUNTS_KEY, accounts);
+  playerName = '';
+  writeStorage(NAME_KEY, '');
+  updateNameLabel();
+  updatePersonalBest();
+  renderAccounts();
+  renderLeaderboard();
+  updateHeroStats();
+  updateOverview();
+  showNewNameModal();
+}
+
+els.nameForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (els.nameInput.hidden) return;
+  commitName();
+});
+
+els.nameModal.addEventListener('click', (event) => {
+  if (event.target === els.nameModal && !els.nameInput.hidden) commitName();
+});
+
+els.nameInput.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    if (!els.nameInput.hidden) commitName();
+  }
+});
+
+els.switchName.addEventListener('click', deleteAccount);
+
+els.continueAccount.addEventListener('click', () => {
+  registerAccount(playerName);
+  updateNameLabel();
+  logVisitor(playerName);
+  closeNameModal();
+});
+
+els.deleteAccount.addEventListener('click', deleteAccount);
+
+els.clearVisitors.addEventListener('click', () => {
+  if (!confirm('Giriş logları temizlensin mi?')) return;
+  writeStorage(VISITORS_KEY, []);
+  renderVisitors();
+});
+
+els.changeName.addEventListener('click', showNewNameModal);
+els.closePlayerModal.addEventListener('click', () => { els.playerModal.hidden = true; });
+
+let adminClicks = 0;
+let adminClickTimer = null;
+
+function renderAccounts() {
+  const accounts = readStorage(ACCOUNTS_KEY, []);
+  els.accountsList.replaceChildren();
+  if (!accounts.length) {
+    const li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = 'Henüz hesap yok.';
+    els.accountsList.appendChild(li);
+    return;
+  }
+  accounts.forEach((account) => {
+    const li = document.createElement('li');
+    const name = document.createElement('span');
+    name.className = 'account-name';
+    name.textContent = account.name;
+    const meta = document.createElement('span');
+    meta.className = 'account-meta';
+    meta.textContent = account.createdAt || '';
+    const actions = document.createElement('div');
+    actions.className = 'account-actions';
+    const renameBtn = document.createElement('button');
+    renameBtn.className = 'btn-mini';
+    renameBtn.textContent = 'Değiştir';
+    renameBtn.addEventListener('click', () => renameAccount(account.name));
+    actions.appendChild(renameBtn);
+    li.append(name, meta, actions);
+    els.accountsList.appendChild(li);
+  });
+}
+
+function renameAccount(oldName) {
+  const newName = prompt(`"${oldName}" için yeni isim:`, oldName);
+  if (!newName) return;
+  const trimmed = newName.trim().slice(0, 16);
+  if (!trimmed) {
+    alert('İsim boş olamaz.');
+    return;
+  }
+  if (trimmed.toLowerCase() !== oldName.toLowerCase() && accountExists(trimmed)) {
+    alert('Bu isim zaten kullanılıyor.');
+    return;
+  }
+  const accounts = readStorage(ACCOUNTS_KEY, []);
+  const account = accounts.find((item) => item.name === oldName);
+  if (account) account.name = trimmed;
+  writeStorage(ACCOUNTS_KEY, accounts);
+
+  const scores = readStorage(SCORE_KEY, []);
+  scores.forEach((score) => {
+    if (score.name === oldName) score.name = trimmed;
+  });
+  writeStorage(SCORE_KEY, scores);
+
+  if (playerName === oldName) {
+    playerName = trimmed;
+    writeStorage(NAME_KEY, playerName);
+    updateNameLabel();
+  }
+  renderAccounts();
+  renderLeaderboard();
+  updateHeroStats();
+  updateOverview();
+}
+
+function openAdminPanel() {
+  const savedPassword = readStorage(ADMIN_KEY, '');
+  if (!savedPassword) {
+    const first = prompt('Yönetici şifresi belirle:');
+    if (!first) return;
+    const second = prompt('Şifreyi tekrar yaz:');
+    if (first !== second) {
+      alert('Şifreler eşleşmedi.');
+      return;
+    }
+    writeStorage(ADMIN_KEY, first);
+  }
+  const entered = prompt('Yönetici şifresi:');
+  if (entered !== readStorage(ADMIN_KEY, '')) {
+    alert('Hatalı şifre.');
+    return;
+  }
+  els.webhookInput.value = readStorage(WEBHOOK_KEY, '');
+  els.adminPanel.hidden = false;
+  renderAccounts();
+  renderVisitors();
+  els.adminPanel.scrollIntoView({ behavior: 'smooth' });
+}
+
+function closeAdminPanel() {
+  els.adminPanel.hidden = true;
+}
+
+els.closeAdmin.addEventListener('click', closeAdminPanel);
+els.saveWebhook.addEventListener('click', () => {
+  writeStorage(WEBHOOK_KEY, els.webhookInput.value.trim());
+  alert('Webhook kaydedildi. Girişler bu adrese de gönderilecek.');
+});
+
+els.adminTrigger.addEventListener('click', () => {
+  adminClicks += 1;
+  clearTimeout(adminClickTimer);
+  adminClickTimer = setTimeout(() => { adminClicks = 0; }, 1200);
+  if (adminClicks >= 3) {
+    adminClicks = 0;
+    openAdminPanel();
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.ctrlKey && event.shiftKey && (event.key === 'L' || event.key === 'l')) {
+    event.preventDefault();
+    openAdminPanel();
+    return;
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (!els.nameModal.hidden || !els.adminPanel.hidden || event.target === els.nameInput || event.target === els.webhookInput) return;
+  if (!state.active || state.finished) return;
+  if (event.ctrlKey || event.altKey || event.metaKey) return;
+  if (event.target instanceof HTMLButtonElement) return;
+  if (event.key === 'Escape') {
+    endGame('focus');
+    return;
+  }
+  if (event.key === 'Backspace') {
+    event.preventDefault();
+    undoChar();
+    return;
+  }
+  if (event.key.length === 1) {
+    event.preventDefault();
+    state.lastKeyTime = Date.now();
+    typeChar(event.key);
+  }
+});
+
+/* Dokunmatik klavyelerde keydown gelmediğinde giriş olayını kullan. */
+els.mobileInput.addEventListener('input', () => {
+  if (!els.nameModal.hidden) return;
+  const value = els.mobileInput.value;
+  els.mobileInput.value = '';
+  if (!state.active || !value) return;
+  if (Date.now() - state.lastKeyTime < 80) return;
+  state.lastKeyTime = Date.now();
+  typeChar(value.slice(-1));
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && state.active && state.started) endGame('focus');
+});
+
+els.modeNote.textContent = MODE_NOTES[state.mode];
+els.difficultyNote.textContent = DIFFICULTY_NOTES[state.difficulty];
+els.durationGroup.style.display = state.mode === 'normal' ? '' : 'none';
+updateNameLabel();
+renderAccounts();
+renderVisitors();
+renderLeaderboard();
+updateHeroStats();
+updateOverview();
+updatePersonalBest();
+updateStats();
+openNameModal();

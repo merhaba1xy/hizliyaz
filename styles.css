@@ -270,6 +270,18 @@ kbd { padding: 2px 7px; border-radius: 5px; background: rgba(255,255,255,0.09); 
   cursor: pointer;
 }
 .personal-tabs button.active { background: var(--accent); color: white; border-color: var(--accent); }
+.personal-diff-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; justify-content: center; }
+.personal-diff-tabs button {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: rgba(255,255,255,0.04);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.personal-diff-tabs button.active { background: var(--accent-2); color: #0b1020; border-color: var(--accent-2); }
 .filter-tabs button {
   padding: 8px 16px;
   border-radius: 999px;

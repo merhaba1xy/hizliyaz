@@ -456,19 +456,29 @@ function openPlayerDetail(name) {
   const games = readStorage(GAMELOG_KEY, []).filter((game) => game.name === name);
   els.playerModalTitle.textContent = `${name} - oyun detayı`;
   const best = games.length ? Math.max(...games.map((game) => game.score || game.wpm || 0)) : 0;
-  const modeCounts = games.reduce((acc, game) => {
+  const modeCounts = bestGames.reduce((acc, game) => {
     acc[game.mode] = (acc[game.mode] || 0) + 1;
     return acc;
   }, {});
   const modeText = Object.entries(modeCounts).map(([mode, count]) => `${MODE_LABELS[mode] || mode}: ${count}`).join(' · ');
-  els.playerModalSummary.textContent = `Toplam ${games.length} oyun · En iyi ${best}${modeText ? ' · ' + modeText : ''}`;
+  els.playerModalSummary.textContent = `En iyi kayıtlar: ${bestGames.length}${modeText ? ' · ' + modeText : ''} · En iyi ${best}`;
+  const bestByKey = new Map();
+  games.forEach((game) => {
+    const key = `${game.mode || 'normal'}::${game.difficulty || 'kolay'}`;
+    const current = bestByKey.get(key);
+    if (!current || (game.score || game.wpm || 0) > (current.score || current.wpm || 0)) {
+      bestByKey.set(key, game);
+    }
+  });
+  const bestGames = Array.from(bestByKey.values()).sort((a, b) => (a.mode || '').localeCompare(b.mode || '') || (a.difficulty || '').localeCompare(b.difficulty || ''));
+
   els.playerGames.replaceChildren();
-  if (!games.length) {
+  if (!bestGames.length) {
     const li = document.createElement('li');
     li.textContent = 'Kayıt yok.';
     els.playerGames.appendChild(li);
   } else {
-    games.forEach((game) => {
+    bestGames.forEach((game) => {
       const li = document.createElement('li');
       const mode = document.createElement('span');
       mode.className = 'game-mode';
@@ -490,18 +500,18 @@ function renderLeaderboard() {
   let rows = [];
 
   if (leaderboardFilterMode === 'all') {
-    const log = readStorage(GAMELOG_KEY, []);
+    const scores = readStorage(SCORE_KEY, []);
     const byPlayer = new Map();
-    log.forEach((game) => {
-      if (!byPlayer.has(game.name)) byPlayer.set(game.name, []);
-      byPlayer.get(game.name).push(game);
+    scores.forEach((score) => {
+      if (!byPlayer.has(score.name)) byPlayer.set(score.name, []);
+      byPlayer.get(score.name).push(score);
     });
-    rows = Array.from(byPlayer.entries()).map(([name, games]) => ({
+    rows = Array.from(byPlayer.entries()).map(([name, entries]) => ({
       name,
       mode: 'all',
-      score: Math.round(games.reduce((sum, game) => sum + (game.score || game.wpm || 0), 0) / games.length),
-      games: games.length,
-      date: games[0]?.date || '—'
+      score: Math.round(entries.reduce((sum, entry) => sum + (entry.score || entry.wpm || 0), 0) / entries.length),
+      games: entries.length,
+      date: entries[0]?.date || '—'
     }));
     rows.sort((a, b) => b.score - a.score);
   } else {

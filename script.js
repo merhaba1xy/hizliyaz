@@ -505,20 +505,33 @@ function openPlayerDetail(name) {
 function renderLeaderboard() {
   let rows = [];
 
-  const log = readStorage(GAMELOG_KEY, []);
+  const scores = readStorage(SCORE_KEY, []);
   if (leaderboardFilterMode === 'all') {
-    rows = log.map((game) => ({
-      name: game.name || '—',
-      mode: game.mode || 'normal',
-      score: game.score ?? game.wpm ?? 0,
-      date: game.date || '—'
+    const byPlayer = new Map();
+    scores.forEach((score) => {
+      if (!byPlayer.has(score.name)) byPlayer.set(score.name, []);
+      byPlayer.get(score.name).push(score);
+    });
+    rows = Array.from(byPlayer.entries()).map(([name, entries]) => ({
+      name,
+      mode: 'all',
+      score: Math.max(...entries.map((entry) => entry.score || entry.wpm || 0)),
+      date: entries[0]?.date || '—'
     }));
   } else {
-    rows = log.filter((game) => game.mode === leaderboardFilterMode).map((game) => ({
-      name: game.name || '—',
-      mode: game.mode,
-      score: game.score ?? game.wpm ?? 0,
-      date: game.date || '—'
+    const filtered = scores.filter((score) => score.mode === leaderboardFilterMode);
+    const byPlayer = new Map();
+    filtered.forEach((score) => {
+      const current = byPlayer.get(score.name);
+      if (!current || (score.score || score.wpm || 0) > (current.score || current.wpm || 0)) {
+        byPlayer.set(score.name, score);
+      }
+    });
+    rows = Array.from(byPlayer.values()).map((score) => ({
+      name: score.name || '—',
+      mode: score.mode,
+      score: score.score ?? score.wpm ?? 0,
+      date: score.date || '—'
     }));
   }
   rows.sort((a, b) => b.score - a.score);

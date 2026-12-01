@@ -147,7 +147,9 @@
         <h2>En iyi sonuçlar</h2>
         <p>Kayıtlar bu tarayıcıda saklanır. Kişisel en iyiler ve site sıralaması aşağıdadır.</p>
       </div>
-      <div class="personal-best" id="personalBest">
+      <div class="stats-split">
+        <div class="split-left">
+          <div class="personal-best" id="personalBest">
         <h3>Kişisel en iyiler</h3>
         <p class="visitors-note" id="personalBestNote">İsim girerek rekorlarını gör.</p>
         <p class="personal-summary" id="personalSummary"></p>
@@ -172,7 +174,9 @@
         <ul class="player-games" id="personalGames"></ul>
       </div>
 
-      <h3 class="subsection-title">Site sıralaması</h3>
+        </div>
+        <div class="split-right">
+          <h3 class="subsection-title">Site sıralaması</h3>
       <div class="overview" id="overview">
         <div class="overview-card"><span>Normal en iyi</span><strong id="ovNormal">—</strong><small>WPM</small></div>
         <div class="overview-card"><span>Reflex en iyi</span><strong id="ovReflex">—</strong><small>kelime</small></div>
@@ -214,6 +218,7 @@
           <button type="button" class="btn btn-ghost btn-small" id="clearVisitors">Logları temizle</button>
           <button type="button" class="btn btn-ghost btn-small" id="closeAdmin">Kapat</button>
         </div>
+      </div>
       </div>
     </section>
   </main>

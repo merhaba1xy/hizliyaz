@@ -519,12 +519,19 @@ function renderLeaderboard() {
       if (!byPlayer.has(score.name)) byPlayer.set(score.name, []);
       byPlayer.get(score.name).push(score);
     });
-    rows = Array.from(byPlayer.entries()).map(([name, entries]) => ({
-      name,
-      mode: 'all',
-      score: Math.max(...entries.map((entry) => entry.score || entry.wpm || 0)),
-      date: entries[0]?.date || '—'
-    }));
+    rows = Array.from(byPlayer.entries()).map(([name, entries]) => {
+      let best = entries[0];
+      entries.forEach((entry) => {
+        if ((entry.score || entry.wpm || 0) > (best.score || best.wpm || 0)) best = entry;
+      });
+      return {
+        name,
+        mode: 'all',
+        score: best.score || best.wpm || 0,
+        date: best.date || entries[0]?.date || '—',
+        premium: !!best.premium
+      };
+    });
   } else {
     const filtered = scores.filter((score) => score.mode === leaderboardFilterMode);
     const byPlayer = new Map();
@@ -538,7 +545,8 @@ function renderLeaderboard() {
       name: score.name || '—',
       mode: score.mode,
       score: score.score ?? score.wpm ?? 0,
-      date: score.date || '—'
+      date: score.date || '—',
+      premium: !!score.premium
     }));
   }
   rows.sort((a, b) => b.score - a.score);
@@ -551,16 +559,21 @@ function renderLeaderboard() {
 
   els.leaderboardBody.replaceChildren(...rows.map((row, i) => {
     const tr = document.createElement('tr');
-    const cells = [
-      i + 1,
-      row.name,
-      row.date
-    ];
-    cells.forEach((value) => {
-      const td = document.createElement('td');
-      td.textContent = value;
-      tr.appendChild(td);
-    });
+    const rankTd = document.createElement('td');
+    rankTd.textContent = String(i + 1);
+    const nameTd = document.createElement('td');
+    nameTd.appendChild(document.createTextNode(row.name));
+    if (row.premium) {
+      const badge = document.createElement('span');
+      badge.className = 'premium-badge';
+      badge.textContent = '⭐ Premium';
+      nameTd.appendChild(badge);
+    }
+    const dateTd = document.createElement('td');
+    dateTd.textContent = String(row.date || '');
+    tr.appendChild(rankTd);
+    tr.appendChild(nameTd);
+    tr.appendChild(dateTd);
     const detailTd = document.createElement('td');
     const detailBtn = document.createElement('button');
     detailBtn.className = 'btn-mini';

@@ -502,6 +502,23 @@ kbd { padding: 2px 7px; border-radius: 5px; background: rgba(255,255,255,0.09); 
 }
 .copy-feedback { color: var(--accent-2); font-size: 13px; margin-left: 8px; }
 
+.practice-item {
+  margin: 18px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.03);
+}
+.practice-item h3 { margin: 0 0 6px; font-size: 17px; }
+.practice-item .practice-meta { margin: 0 0 10px; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--muted); }
+.practice-item .practice-body { margin: 0 0 12px; color: var(--text); line-height: 1.75; }
+.practice-item .btn { margin: 0; }
+
+.glossary { margin: 18px 0 0; }
+.glossary dt { margin-top: 16px; font-weight: 700; color: #fff; }
+.glossary dt:first-child { margin-top: 0; }
+.glossary dd { margin: 4px 0 0; color: var(--muted); line-height: 1.7; }
+
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; padding-top: 50px; }
   .hero-art { display: none; }

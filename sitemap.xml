@@ -36,9 +36,49 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://merhaba1xy.github.io/hizliyaz/rehber-turkce-karakterler.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://merhaba1xy.github.io/hizliyaz/rehber-100-kelime.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://merhaba1xy.github.io/hizliyaz/klavye-kisayollari.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://merhaba1xy.github.io/hizliyaz/rehber-oyun-modlari.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://merhaba1xy.github.io/hizliyaz/wpm-hesaplayici.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://merhaba1xy.github.io/hizliyaz/klavye-testi.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://merhaba1xy.github.io/hizliyaz/araclar.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://merhaba1xy.github.io/hizliyaz/sss.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://merhaba1xy.github.io/hizliyaz/hakkinda.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://merhaba1xy.github.io/hizliyaz/gizlilik.html</loc>

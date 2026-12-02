@@ -555,3 +555,13 @@ kbd { padding: 2px 7px; border-radius: 5px; background: rgba(255,255,255,0.09); 
   .hint { padding: 0 20px 24px; }
   .result-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+
+/* Consent banner */
+.consent-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 1200; display: flex; justify-content: center; }
+.consent-inner { max-width: 980px; width: 100%; background: rgba(15, 20, 40, 0.96); border: 1px solid var(--card-border); border-radius: 14px; padding: 14px 16px; display: flex; gap: 14px; align-items: center; justify-content: space-between; box-shadow: 0 10px 40px rgba(0,0,0,0.35); }
+.consent-inner p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.consent-inner p strong { color: #fff; }
+.consent-inner a { color: var(--accent-2); }
+.consent-actions { display: flex; gap: 8px; flex-shrink: 0; }
+@media (max-width: 640px) { .consent-inner { flex-direction: column; align-items: stretch; } .consent-actions { justify-content: flex-end; } }

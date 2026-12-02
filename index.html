@@ -18,13 +18,6 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Hızlı Yaz — Türkçe Hızlı Yazma Testi" />
   <meta name="twitter:description" content="Türkçe kelimelerle yazma hızını test et. WPM, doğruluk ve hata sayını gör." />
-  <script>
-    // Yerel dosya/sunucu adresini herkese açık siteye yönlendirir.
-    // Yayındaki kopyada (htmlto.link) çalışmaz, böylece döngü olmaz.
-    if (location.protocol === 'file:' || ['hizliyaz.localhost', 'localhost', '127.0.0.1'].includes(location.hostname)) {
-      location.replace('https://merhaba1xy.github.io/hizliyaz/');
-    }
-  </script>
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
     {
@@ -40,6 +33,18 @@
     }
   </script>
   <meta name="google-adsense-account" content="ca-pub-2577478671380595" />
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'wait_for_update': 500
+    });
+    gtag('js', new Date());
+  </script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2577478671380595" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -293,5 +298,6 @@
   </div>
 
   <script src="script.js"></script>
+  <script src="consent.js" defer></script>
 </body>
 </html>

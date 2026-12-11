@@ -21,6 +21,7 @@
     apply(existing);
     return;
   }
+  var privacyHref = location.pathname.indexOf('/hizliyaz/') === 0 ? 'gizlilik.html' : '/hizliyaz/gizlilik.html';
   var banner = document.createElement('div');
   banner.className = 'consent-banner';
   banner.setAttribute('role', 'dialog');
@@ -31,7 +32,7 @@
     + '<p><strong>Çerez ve reklam onayı</strong><br>'
     + 'Hızlı Yaz, oyun verilerini tarayıcında saklar. Google AdSense reklamları için çerez kullanılabilir. '
     + 'EEA/UK/CH ziyaretçileri için onay tercihini seçebilirsin. '
-    + '<a href="gizlilik.html">Gizlilik Politikası</a></p>'
+    + '<a href="' + privacyHref + '">Gizlilik Politikası</a></p>'
     + '<div class="consent-actions">'
     + '<button type="button" class="btn btn-ghost btn-small" id="consentReject">Reddet</button>'
     + '<button type="button" class="btn btn-primary btn-small" id="consentAccept">Kabul et</button>'

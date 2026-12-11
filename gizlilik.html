@@ -62,6 +62,7 @@
         <li>AdSense onayı ve bölgesel gerekliliklere göre sitede bir çerez/onay bildirimi (CMP) gösterilebilir; bu sayfa güncellendiğinde bilgilendirme burada yer alır.</li>
       </ul>
       <p>Google'ın politikaları: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Reklam teknolojileri</a>, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Gizlilik politikası</a>.</p>
+      <p><button type="button" class="btn btn-ghost btn-small" id="consentReset">Çerez tercihimi değiştir</button></p>
 
       <h2>3. Üçüncü taraf hizmetler</h2>
       <p>Site GitHub Pages üzerinde barındırılır. GitHub, sayfa isteklerine ilişkin teknik günlükler tutabilir. Ayrıntı için <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub gizlilik bildirimi</a>ne bakabilirsin.</p>
@@ -86,6 +87,12 @@
     <span>Hızlı Yaz · Türkçe hızlı yazma oyunu</span>
     <span><a href="gizlilik.html">Gizlilik</a> · <a href="sss.html">SSS</a> · <a href="hakkinda.html">Hakkında</a> · <a href="https://github.com/merhaba1xy/hizliyaz/issues" target="_blank" rel="noopener">İletişim</a></span>
   </footer>
+  <script>
+    document.getElementById('consentReset').addEventListener('click', function () {
+      try { localStorage.removeItem('hy_consent_v1'); } catch (e) {}
+      location.reload();
+    });
+  </script>
   <script src="consent.js" defer></script>
 </body>
 </html>

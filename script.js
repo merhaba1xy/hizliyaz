@@ -46,7 +46,6 @@ function getModeNote(mode) {
 
 const MODE_LABELS = { normal: 'Normal', reflex: 'Reflex', zaman: 'Zaman' };
 const SCORE_KEY = 'hizliyaz.scores';
-const META_KEY = 'hizliyaz.meta';
 const NAME_KEY = 'hizliyaz.playerName';
 const VISITORS_KEY = 'hizliyaz.visitors';
 const ADMIN_KEY = 'hizliyaz.adminPassword';
@@ -497,11 +496,6 @@ function saveScore(stats, primaryScore) {
 
   scores.sort((a, b) => (b.score || b.wpm || 0) - (a.score || a.wpm || 0) || b.accuracy - a.accuracy);
   writeStorage(SCORE_KEY, scores.slice(0, 10));
-
-  const meta = readStorage(META_KEY, { games: 0, accuracySum: 0 });
-  meta.games += 1;
-  meta.accuracySum += stats.accuracy;
-  writeStorage(META_KEY, meta);
 }
 
 function openPlayerDetail(name) {
@@ -626,25 +620,40 @@ function renderLeaderboard() {
   }));
 }
 
-function bestScoreForMode(mode) {
-  const scores = readStorage(SCORE_KEY, []).filter((score) => score.mode === mode);
-  if (!scores.length) return '—';
-  return Math.max(...scores.map((score) => score.score || score.wpm || 0));
+function bestForMode(games, mode) {
+  const list = games.filter((game) => game.mode === mode);
+  if (!list.length) return '—';
+  let best = 0;
+  list.forEach((game) => {
+    const value = mode === 'normal'
+      ? (game.wpm ?? game.score ?? 0)
+      : (game.score ?? game.words ?? 0);
+    if (Number(value) > best) best = Number(value);
+  });
+  return best;
 }
 
 function updateHeroStats() {
-  const scores = readStorage(SCORE_KEY, []);
-  const meta = readStorage(META_KEY, { games: 0, accuracySum: 0 });
-  els.heroBest.textContent = scores.length ? (scores[0].score ?? scores[0].wpm ?? '—') : '—';
-  els.heroGames.textContent = meta.games;
-  els.heroAccuracy.textContent = meta.games ? Math.round(meta.accuracySum / meta.games) + '%' : '—';
+  const games = readStorage(GAMELOG_KEY, []).filter((game) => game.name === playerName);
+  if (!playerName || !games.length) {
+    els.heroBest.textContent = '—';
+    els.heroGames.textContent = '0';
+    els.heroAccuracy.textContent = '—';
+    return;
+  }
+  const bestWpm = Math.max(...games.map((game) => Number(game.wpm) || 0));
+  const accuracySum = games.reduce((sum, game) => sum + (Number(game.accuracy) || 0), 0);
+  els.heroBest.textContent = bestWpm || '—';
+  els.heroGames.textContent = games.length;
+  els.heroAccuracy.textContent = Math.round(accuracySum / games.length) + '%';
 }
 
 function updateOverview() {
-  els.overview.normal.textContent = bestScoreForMode('normal');
-  els.overview.reflex.textContent = bestScoreForMode('reflex');
-  els.overview.zaman.textContent = bestScoreForMode('zaman');
-  els.overview.games.textContent = readStorage(META_KEY, { games: 0 }).games;
+  const games = readStorage(GAMELOG_KEY, []);
+  els.overview.normal.textContent = bestForMode(games, 'normal');
+  els.overview.reflex.textContent = bestForMode(games, 'reflex');
+  els.overview.zaman.textContent = bestForMode(games, 'zaman');
+  els.overview.games.textContent = games.length;
 }
 
 function renderPersonalGames() {
@@ -687,11 +696,10 @@ function updatePersonalBest() {
     return;
   }
   els.personalBestNote.textContent = `Oyuncu: ${playerName}`;
-  const scores = readStorage(SCORE_KEY, []).filter((score) => score.name === playerName);
   const games = readStorage(GAMELOG_KEY, []).filter((game) => game.name === playerName);
-  els.pbNormal.textContent = scores.filter((s) => s.mode === 'normal').length ? Math.max(...scores.filter((s) => s.mode === 'normal').map((s) => s.score || s.wpm || 0)) : '—';
-  els.pbReflex.textContent = scores.filter((s) => s.mode === 'reflex').length ? Math.max(...scores.filter((s) => s.mode === 'reflex').map((s) => s.score || s.wpm || 0)) : '—';
-  els.pbZaman.textContent = scores.filter((s) => s.mode === 'zaman').length ? Math.max(...scores.filter((s) => s.mode === 'zaman').map((s) => s.score || s.wpm || 0)) : '—';
+  els.pbNormal.textContent = bestForMode(games, 'normal');
+  els.pbReflex.textContent = bestForMode(games, 'reflex');
+  els.pbZaman.textContent = bestForMode(games, 'zaman');
   els.pbGames.textContent = games.length;
   const best = games.length ? Math.max(...games.map((game) => game.score || game.wpm || 0)) : 0;
   const lastGame = games[0];
@@ -763,9 +771,11 @@ els.typingArea.addEventListener('click', focusInput);
 els.clearScores.addEventListener('click', () => {
   if (!confirm('Tüm rekorlar silinsin mi? Bu işlem geri alınamaz.')) return;
   writeStorage(SCORE_KEY, []);
-  writeStorage(META_KEY, { games: 0, accuracySum: 0 });
+  writeStorage(GAMELOG_KEY, []);
   renderLeaderboard();
   updateHeroStats();
+  updateOverview();
+  updatePersonalBest();
 });
 
 function updateNameLabel() {
@@ -884,6 +894,21 @@ function registerAccount(name) {
   renderAccounts();
 }
 
+function pruneOrphanRecords() {
+  const accounts = readStorage(ACCOUNTS_KEY, []).filter((account) => account && (account.name || '').trim());
+  if (!accounts.length) return;
+  const names = new Set(accounts.map((account) => account.name.toLowerCase()));
+  const keepKnownNames = (items) => items.filter((item) => item && names.has((item.name || '').toLowerCase()));
+
+  const games = readStorage(GAMELOG_KEY, []);
+  const cleanGames = keepKnownNames(games);
+  if (cleanGames.length !== games.length) writeStorage(GAMELOG_KEY, cleanGames);
+
+  const scores = readStorage(SCORE_KEY, []);
+  const cleanScores = keepKnownNames(scores);
+  if (cleanScores.length !== scores.length) writeStorage(SCORE_KEY, cleanScores);
+}
+
 function commitName() {
   const value = els.nameInput.value.trim().slice(0, 16);
   if (!value) {
@@ -901,6 +926,7 @@ function commitName() {
   writeStorage(NAME_KEY, playerName);
   registerAccount(playerName);
   updateNameLabel();
+  updateHeroStats();
   updatePersonalBest();
   logVisitor(playerName);
   closeNameModal();
@@ -911,6 +937,8 @@ function deleteAccount() {
   if (!ok) return;
   const scores = readStorage(SCORE_KEY, []).filter((item) => item.name !== playerName);
   writeStorage(SCORE_KEY, scores);
+  const gameLog = readStorage(GAMELOG_KEY, []).filter((game) => game.name !== playerName);
+  writeStorage(GAMELOG_KEY, gameLog);
   const accounts = readStorage(ACCOUNTS_KEY, []).filter((account) => account.name !== playerName);
   writeStorage(ACCOUNTS_KEY, accounts);
   playerName = '';
@@ -1019,6 +1047,12 @@ function renameAccount(oldName) {
   });
   writeStorage(SCORE_KEY, scores);
 
+  const gameLog = readStorage(GAMELOG_KEY, []);
+  gameLog.forEach((game) => {
+    if (game.name === oldName) game.name = trimmed;
+  });
+  writeStorage(GAMELOG_KEY, gameLog);
+
   if (playerName === oldName) {
     playerName = trimmed;
     writeStorage(NAME_KEY, playerName);
@@ -1028,6 +1062,7 @@ function renameAccount(oldName) {
   renderLeaderboard();
   updateHeroStats();
   updateOverview();
+  updatePersonalBest();
 }
 
 function openAdminPanel() {
@@ -1111,6 +1146,8 @@ document.addEventListener('visibilitychange', () => {
 els.modeNote.textContent = getModeNote(state.mode);
 els.difficultyNote.textContent = DIFFICULTY_NOTES[state.difficulty];
 els.durationGroup.style.display = (state.mode === 'normal' || state.mode === 'reflex') ? '' : 'none';
+if (playerName) registerAccount(playerName);
+pruneOrphanRecords();
 updateNameLabel();
 renderAccounts();
 renderVisitors();
@@ -1121,7 +1158,6 @@ updatePersonalBest();
 updateStats();
 
 function continueSavedSession() {
-  registerAccount(playerName);
   updateNameLabel();
   updatePersonalBest();
   let alreadyLogged = false;

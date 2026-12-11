@@ -57,10 +57,11 @@
       <div id="heatEmpty" class="heat-empty" hidden>
         <h2>Henüz yeterli veri yok</h2>
         <p>Hata haritanı oluşturmak için <a href="index.html#oyun">oyun sayfasında</a> birkaç tur yaz. Her oyun sonunda tuş bazlı hata verilerin bu tarayıcıya kaydedilir. Birkaç oyun sonra buraya dön.</p>
-        <p><a class="btn btn-primary btn-small" href="index.html#oyun">Oyuna git →</a></p>
+        <p><a class="btn btn-primary btn-small" href="index.html#oyun">Oyuna git →</a> <button type="button" class="btn btn-ghost btn-small" id="heatDemo">Örnek haritayı göster</button></p>
       </div>
 
       <div id="heatContent" hidden>
+        <p id="heatDemoNote" class="heat-help" hidden><strong>Örnek veri:</strong> Aşağıdaki harita, özelliğin nasıl göründüğünü göstermek için hazırlanmış örnek verilerle çizilmiştir. Kendi haritan için oyun oyna.</p>
         <div class="heat-summary" id="heatSummary"></div>
 
         <h2>Klavye ısı haritası</h2>
@@ -136,6 +137,21 @@
         'u': 'Ü/U ayrımında iki noktayı kontrol et.'
       };
 
+      var DEMO = {
+        attempts: {
+          'a': 180, 's': 140, 'd': 150, 'f': 160, 'g': 90, 'h': 100, 'j': 110, 'k': 120, 'l': 130, 'ş': 70, 'i': 160,
+          'q': 20, 'w': 30, 'e': 170, 'r': 120, 't': 140, 'y': 100, 'u': 90, 'ı': 80, 'o': 110, 'p': 60, 'ğ': 40, 'ü': 50,
+          'z': 30, 'x': 15, 'c': 60, 'v': 40, 'b': 50, 'n': 100, 'm': 80, 'ö': 55, 'ç': 65, '.': 70
+        },
+        errors: {
+          'a': 2, 's': 3, 'd': 1, 'f': 2, 'g': 4, 'h': 1, 'j': 2, 'k': 1, 'l': 2, 'ş': 6, 'i': 9,
+          'q': 1, 'w': 2, 'e': 3, 'r': 2, 't': 1, 'y': 2, 'u': 1, 'ı': 7, 'o': 2, 'p': 1, 'ğ': 5, 'ü': 4,
+          'z': 1, 'x': 0, 'c': 3, 'v': 1, 'b': 2, 'n': 2, 'm': 1, 'ö': 3, 'ç': 4, '.': 1
+        },
+        totalAttempts: 2985,
+        totalErrors: 82
+      };
+
       function load() {
         try {
           var raw = localStorage.getItem(KEY);
@@ -159,17 +175,21 @@
         return 'rgba(255, 92, 92, 0.44)';
       }
 
-      function render() {
-        var data = load();
+      function render(dataOverride) {
+        var data = dataOverride || load();
         var empty = document.getElementById('heatEmpty');
         var content = document.getElementById('heatContent');
+        var demoNote = document.getElementById('heatDemoNote');
         if (!data || !data.totalAttempts) {
           empty.hidden = false;
           content.hidden = true;
+          var demoBtn = document.getElementById('heatDemo');
+          if (demoBtn) demoBtn.onclick = function () { render(DEMO); };
           return;
         }
         empty.hidden = true;
         content.hidden = false;
+        if (demoNote) demoNote.hidden = !dataOverride;
 
         var totalAttempts = data.totalAttempts || 0;
         var totalErrors = data.totalErrors || 0;
@@ -256,11 +276,11 @@
           drillEl.appendChild(block);
         });
 
-        document.getElementById('heatReset').addEventListener('click', function () {
+        document.getElementById('heatReset').onclick = function () {
           if (!confirm('Bu tarayıcıdaki tuş hata verileri silinsin mi?')) return;
           try { localStorage.removeItem(KEY); } catch (e) {}
           render();
-        });
+        };
       }
 
       render();

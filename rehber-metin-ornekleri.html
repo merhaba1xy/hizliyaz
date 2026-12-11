@@ -260,6 +260,27 @@
       var input = document.getElementById('premiumCode');
       var btn = document.getElementById('premiumApply');
       var status = document.getElementById('premiumStatus');
+      function upgradeOwnScores() {
+        var player = '';
+        try {
+          var raw = localStorage.getItem('hizliyaz.playerName');
+          player = raw ? JSON.parse(raw) : '';
+        } catch (e) { player = ''; }
+        if (!player) return false;
+        try {
+          var scores = JSON.parse(localStorage.getItem('hizliyaz.scores') || '[]');
+          if (!Array.isArray(scores)) return false;
+          var changed = false;
+          scores.forEach(function (score) {
+            if (score && score.name === player && !score.premium) {
+              score.premium = true;
+              changed = true;
+            }
+          });
+          if (changed) localStorage.setItem('hizliyaz.scores', JSON.stringify(scores));
+          return changed;
+        } catch (e) { return false; }
+      }
       function refresh() {
         var active = false;
         try { active = localStorage.getItem(KEY) === 'true'; } catch (e) {}
@@ -271,15 +292,23 @@
           status.classList.remove('is-active');
         }
       }
-      btn.addEventListener('click', function () {
+      function apply() {
         var value = (input.value || '').trim().toUpperCase();
         if (value === CODE) {
           try { localStorage.setItem(KEY, 'true'); } catch (e) {}
+          var upgraded = upgradeOwnScores();
           refresh();
+          if (upgraded) {
+            status.textContent += ' Mevcut rekorların da premium olarak işaretlendi.';
+          }
         } else {
           status.textContent = 'Kod geçersiz. Ödeme sonrası iletilen kodu kontrol et.';
           status.classList.remove('is-active');
         }
+      }
+      btn.addEventListener('click', apply);
+      input.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') apply();
       });
       refresh();
     })();

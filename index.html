@@ -18,13 +18,6 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Hızlı Yaz — Türkçe Hızlı Yazma Testi" />
   <meta name="twitter:description" content="Türkçe kelimelerle yazma hızını test et. WPM, doğruluk ve hata sayını gör." />
-  <script>
-    // Yerel dosya/sunucu adresini herkese açık siteye yönlendirir.
-    // Yayındaki kopyada (htmlto.link) çalışmaz, böylece döngü olmaz.
-    if (location.protocol === 'file:' || ['hizliyaz.localhost', 'localhost', '127.0.0.1'].includes(location.hostname)) {
-      location.replace('https://merhaba1xy.github.io/hizliyaz/');
-    }
-  </script>
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
     {
@@ -287,7 +280,8 @@
       <p id="nameModalMessage">Bu isim rekorlarında görünecek. Sonra değiştirebilirsin.</p>
       <form id="nameForm">
         <input id="nameInput" type="text" maxlength="16" placeholder="Örn. Deniz" autocomplete="nickname" spellcheck="false" />
-        <p class="name-hint">İsmi yazıp Enter'a bas veya kutunun dışına tıkla; otomatik kaydedilir.</p>
+        <p class="name-error" id="nameError" role="alert" hidden></p>
+        <p class="name-hint">İsmi yazıp Enter'a bas veya Devam Et ile kaydet. İsim girmeden oyuna başlanmaz.</p>
         <div class="modal-actions">
           <button type="button" class="btn btn-ghost" id="switchName" hidden>Farklı İsim Gir</button>
           <button type="button" class="btn btn-danger" id="deleteAccount" hidden>Hesabı Sil</button>

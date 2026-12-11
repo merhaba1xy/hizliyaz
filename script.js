@@ -97,6 +97,7 @@ const els = {
   resErrors: document.getElementById('resErrors'),
   leaderboardBody: document.getElementById('leaderboardBody'),
   changeName: document.getElementById('changeName'),
+  deleteAccountTop: document.getElementById('deleteAccountTop'),
   clearVisitors: document.getElementById('clearVisitors'),
   accountsList: document.getElementById('accountsList'),
   closeAdmin: document.getElementById('closeAdmin'),
@@ -772,6 +773,7 @@ function updateNameLabel() {
   const strong = document.createElement('strong');
   strong.textContent = playerName || 'Oyuncu';
   els.currentNameLabel.append('İsim: ', strong);
+  if (els.deleteAccountTop) els.deleteAccountTop.hidden = !playerName;
 }
 
 function renderVisitors() {
@@ -827,14 +829,14 @@ function setNameError(message) {
 
 function showNewNameModal() {
   els.nameModalTitle.textContent = 'Oyuncu adın ne?';
-  els.nameModalMessage.textContent = 'Bu isim rekorlarında görünecek. Enter veya Devam Et ile kaydedilir.';
+  els.nameModalMessage.textContent = 'Bu isim rekorlarında görünecek. Enter veya Kaydet ve Başla ile devam edebilirsin.';
   setNameError('');
   els.nameInput.hidden = false;
   els.nameInput.value = '';
   els.switchName.hidden = true;
   els.deleteAccount.hidden = true;
   els.continueAccount.hidden = false;
-  els.continueAccount.textContent = 'Devam Et';
+  els.continueAccount.textContent = 'Kaydet ve Başla';
   els.continueAccount.onclick = commitName;
   els.nameModal.hidden = false;
   els.nameInput.focus();
@@ -955,6 +957,10 @@ els.changeName.addEventListener('click', () => {
   if (playerName) renameAccount(playerName);
   else showNewNameModal();
 });
+
+if (els.deleteAccountTop) {
+  els.deleteAccountTop.addEventListener('click', deleteAccount);
+}
 els.closePlayerModal.addEventListener('click', () => { els.playerModal.hidden = true; });
 
 let adminClicks = 0;

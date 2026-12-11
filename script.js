@@ -54,6 +54,7 @@ const WEBHOOK_KEY = 'hizliyaz.webhook';
 const ACCOUNTS_KEY = 'hizliyaz.accounts';
 const GAMELOG_KEY = 'hizliyaz.gamelog';
 const KEYERR_KEY = 'hizliyaz.keyErrors';
+const PREMIUM_KEY = 'hizliyaz.premium';
 
 const els = {
   words: document.getElementById('words'),
@@ -469,7 +470,8 @@ function saveScore(stats, primaryScore) {
     difficulty: state.difficulty,
     duration: state.duration,
     words: state.wordsCompleted,
-    date: new Date().toLocaleDateString('tr-TR')
+    date: new Date().toLocaleDateString('tr-TR'),
+    premium: readStorage(PREMIUM_KEY, false) === true
   };
 
   const gameLog = readStorage(GAMELOG_KEY, []);

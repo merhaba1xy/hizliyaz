@@ -243,6 +243,7 @@
       <div class="stats-actions">
         <span class="current-name" id="currentNameLabel"></span>
         <button type="button" class="btn btn-ghost btn-small" id="changeName">İsim değiştir</button>
+        <button type="button" class="btn btn-ghost btn-small" id="deleteAccountTop" hidden>Hesabı sil</button>
       </div>
       <p class="change-name-note">İsim değiştirince eski isim sıralamadan kaldırılır, skorlar ve oyun kayıtları yeni isme aktarılır. Bir sonraki girişte yeni isimle devam edilir.</p>
 
@@ -281,7 +282,7 @@
       <form id="nameForm">
         <input id="nameInput" type="text" maxlength="16" placeholder="Örn. Deniz" autocomplete="nickname" spellcheck="false" />
         <p class="name-error" id="nameError" role="alert" hidden></p>
-        <p class="name-hint">İsmi yazıp Enter'a bas veya Devam Et ile kaydet. İsim girmeden oyuna başlanmaz.</p>
+        <p class="name-hint">İsmi yazıp Enter'a bas veya Kaydet ve Başla ile devam et. İsim girmeden oyuna başlanmaz.</p>
         <div class="modal-actions">
           <button type="button" class="btn btn-ghost" id="switchName" hidden>Farklı İsim Gir</button>
           <button type="button" class="btn btn-danger" id="deleteAccount" hidden>Hesabı Sil</button>

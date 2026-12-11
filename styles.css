@@ -534,6 +534,30 @@ kbd { padding: 2px 7px; border-radius: 5px; background: rgba(255,255,255,0.09); 
 .premium-price { margin: 0; font-size: 26px; font-weight: 700; color: var(--accent-2); }
 .premium-price span { font-size: 13px; font-weight: 400; color: var(--muted); }
 .premium-note { margin: 10px 0 14px; color: var(--muted); font-size: 13px; }
+.premium-note.is-active { color: var(--accent-2); }
+.premium-unlock {
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px dashed var(--card-border);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.03);
+}
+.premium-unlock h3 { margin: 0 0 6px; font-size: 17px; }
+.premium-unlock p { margin: 0 0 10px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.premium-unlock-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.premium-unlock-row input {
+  flex: 1;
+  min-width: 180px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: rgba(0,0,0,0.25);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+}
+.premium-unlock-row input:focus { outline: none; border-color: var(--accent); }
+.premium-unlock .premium-note { margin: 10px 0 0; }
 
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; padding-top: 50px; }

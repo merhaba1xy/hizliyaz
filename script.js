@@ -121,6 +121,7 @@ const els = {
   nameModalTitle: document.getElementById('nameModalTitle'),
   nameForm: document.getElementById('nameForm'),
   nameInput: document.getElementById('nameInput'),
+  nameError: document.getElementById('nameError'),
   switchName: document.getElementById('switchName'),
   deleteAccount: document.getElementById('deleteAccount'),
   continueAccount: document.getElementById('continueAccount'),
@@ -817,9 +818,17 @@ function logVisitor(name) {
   }
 }
 
+function setNameError(message) {
+  if (!els.nameError) return;
+  els.nameError.textContent = message || '';
+  els.nameError.hidden = !message;
+  els.nameInput.classList.toggle('has-error', !!message);
+}
+
 function showNewNameModal() {
   els.nameModalTitle.textContent = 'Oyuncu adın ne?';
   els.nameModalMessage.textContent = 'Bu isim rekorlarında görünecek. Enter veya Devam Et ile kaydedilir.';
+  setNameError('');
   els.nameInput.hidden = false;
   els.nameInput.value = '';
   els.switchName.hidden = true;
@@ -834,6 +843,7 @@ function showNewNameModal() {
 function showReturningModal() {
   els.nameModalTitle.textContent = 'Hesabın bulundu';
   els.nameModalMessage.textContent = `Daha önce "${playerName}" olarak girdin. Bu hesapla devam etmek ister misin?`;
+  setNameError('');
   els.nameInput.hidden = true;
   els.switchName.hidden = false;
   els.deleteAccount.hidden = false;
@@ -875,15 +885,16 @@ function registerAccount(name) {
 function commitName() {
   const value = els.nameInput.value.trim().slice(0, 16);
   if (!value) {
-    alert('Devam etmek için bir isim yazmalısın.');
+    setNameError('Devam etmek için bir isim yazmalısın.');
     els.nameInput.focus();
     return;
   }
   if (value.toLowerCase() !== (playerName || '').toLowerCase() && accountExists(value)) {
-    alert('Bu isim zaten kullanılıyor. Farklı bir isim seç.');
+    setNameError('Bu isim zaten kullanılıyor. Farklı bir isim seç.');
     els.nameInput.focus();
     return;
   }
+  setNameError('');
   playerName = value;
   writeStorage(NAME_KEY, playerName);
   registerAccount(playerName);
@@ -928,14 +939,9 @@ els.nameInput.addEventListener('keydown', (event) => {
   }
 });
 
-els.switchName.addEventListener('click', deleteAccount);
+els.nameInput.addEventListener('input', () => setNameError(''));
 
-els.continueAccount.addEventListener('click', () => {
-  registerAccount(playerName);
-  updateNameLabel();
-  logVisitor(playerName);
-  closeNameModal();
-});
+els.switchName.addEventListener('click', deleteAccount);
 
 els.deleteAccount.addEventListener('click', deleteAccount);
 
@@ -1107,4 +1113,23 @@ updateHeroStats();
 updateOverview();
 updatePersonalBest();
 updateStats();
-openNameModal();
+
+function continueSavedSession() {
+  registerAccount(playerName);
+  updateNameLabel();
+  updatePersonalBest();
+  let alreadyLogged = false;
+  try {
+    alreadyLogged = sessionStorage.getItem('hizliyaz.visitLogged') === playerName;
+    sessionStorage.setItem('hizliyaz.visitLogged', playerName);
+  } catch {
+    alreadyLogged = false;
+  }
+  if (!alreadyLogged) logVisitor(playerName);
+}
+
+if (playerName) {
+  continueSavedSession();
+} else {
+  openNameModal();
+}

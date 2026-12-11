@@ -602,6 +602,7 @@ function renderLeaderboard() {
     const nameTd = document.createElement('td');
     nameTd.appendChild(document.createTextNode(row.name));
     if (row.premium) {
+      tr.classList.add('is-premium');
       const badge = document.createElement('span');
       badge.className = 'premium-badge';
       badge.textContent = '⭐ Premium';

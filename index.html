@@ -18,6 +18,13 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Hızlı Yaz — Türkçe Hızlı Yazma Testi" />
   <meta name="twitter:description" content="Türkçe kelimelerle yazma hızını test et. WPM, doğruluk ve hata sayını gör." />
+  <script>
+    // Yerel dosya/sunucu adresini herkese açık siteye yönlendirir.
+    // Yayındaki kopyada (htmlto.link) çalışmaz, böylece döngü olmaz.
+    if (location.protocol === 'file:' || ['hizliyaz.localhost', 'localhost', '127.0.0.1'].includes(location.hostname)) {
+      location.replace('https://merhaba1xy.github.io/hizliyaz/');
+    }
+  </script>
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
     {

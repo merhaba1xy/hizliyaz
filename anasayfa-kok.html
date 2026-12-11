@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hızlı Yaz — Türkçe Hızlı Yazma Oyunu ve Yazma Testi</title>
+  <meta name="description" content="Hızlı Yaz, Türkçe yazma hızını ölçen ücretsiz bir oyundur. Normal, Reflex ve Zaman modlarıyla WPM skorunu gör, doğruluğunu artır ve rekorunu kır." />
+  <meta name="keywords" content="hızlı yaz, hızlı yazma oyunu, yazma testi, klavye hızı, WPM, Türkçe typing test" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://merhaba1xy.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hızlı Yaz" />
+  <meta property="og:title" content="Hızlı Yaz — Türkçe Hızlı Yazma Oyunu" />
+  <meta property="og:description" content="Türkçe kelimelerle yazma hızını test et. WPM, doğruluk ve hata sayını gör, rekorunu kır." />
+  <meta property="og:url" content="https://merhaba1xy.github.io/" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-2577478671380595" />
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'wait_for_update': 500
+    });
+    gtag('js', new Date());
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2577478671380595" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Hızlı Yaz",
+      "url": "https://merhaba1xy.github.io/",
+      "description": "Türkçe hızlı yazma oyunu ve yazma hızı testi. WPM, doğruluk ve hata sayısını ölçer.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "inLanguage": "tr-TR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: rgba(255,255,255,0.055);
+      --card-border: rgba(255,255,255,0.1);
+      --text: #eef2ff;
+      --muted: #a4aecb;
+      --accent: #7c5cff;
+      --accent-2: #27d3a2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(1000px 600px at 85% -10%, rgba(124,92,255,0.22), transparent 60%),
+        radial-gradient(800px 500px at -10% 30%, rgba(39,211,162,0.13), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 56px); }
+    header.top { display: flex; align-items: center; justify-content: space-between; gap: 10px 18px; flex-wrap: wrap; padding: 22px 0; }
+    .brand { font-weight: 800; font-size: 22px; letter-spacing: -0.5px; color: #fff; text-decoration: none; }
+    .brand span { color: var(--accent-2); }
+    .brand i { color: var(--accent); font-style: normal; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 14px; }
+    nav a:hover { color: #fff; }
+    h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; margin: 26px 0 14px; }
+    h1 em { color: var(--accent-2); font-style: normal; }
+    .lead { color: var(--muted); font-size: 17px; max-width: 640px; margin: 0 0 26px; }
+    .cta { display: inline-block; background: linear-gradient(135deg, var(--accent), #5a3ff0); color: #fff; text-decoration: none; padding: 14px 26px; border-radius: 12px; font-weight: 700; }
+    .cta:hover { filter: brightness(1.08); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 40px 0; }
+    .ad-slot { min-height: 90px; }
+    .card { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 20px; }
+    a.card { text-decoration: none; color: inherit; transition: transform 0.15s ease, border-color 0.15s ease; }
+    a.card:hover { transform: translateY(-2px); border-color: rgba(39,211,162,0.45); }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    section h2 { font-size: 22px; margin: 38px 0 10px; }
+    section p, section li { color: #c2cbe6; }
+    ol { padding-left: 20px; }
+    ol li { margin-bottom: 6px; }
+    .faq p { margin: 0 0 14px; }
+    .faq strong { color: #fff; }
+    footer { border-top: 1px solid var(--card-border); margin-top: 48px; padding: 22px 0 40px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    footer a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2); }
+    footer a:hover { color: var(--accent-2); }
+    .consent-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 1200; display: flex; justify-content: center; }
+    .consent-inner { max-width: 980px; width: 100%; background: rgba(15, 20, 40, 0.96); border: 1px solid var(--card-border); border-radius: 14px; padding: 14px 16px; display: flex; gap: 14px; align-items: center; justify-content: space-between; box-shadow: 0 10px 40px rgba(0,0,0,0.35); }
+    .consent-inner p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .consent-inner p strong { color: #fff; }
+    .consent-inner a { color: var(--accent-2); }
+    .consent-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    @media (max-width: 640px) { .consent-inner { flex-direction: column; align-items: stretch; } .consent-actions { justify-content: flex-end; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/">Hızlı <span>Yaz</span><i>.</i></a>
+      <nav aria-label="Ana menü">
+        <a href="/hizliyaz/">Oyun</a>
+        <a href="/hizliyaz/rehberler.html">Rehberler</a>
+        <a href="/hizliyaz/araclar.html">Araçlar</a>
+        <a href="/hizliyaz/hata-haritasi.html">Hata Haritası</a>
+        <a href="/hizliyaz/sss.html">SSS</a>
+        <a href="/hizliyaz/hakkinda.html">Hakkında</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Türkçe <em>hızlı yazma</em> oyunu ve yazma testi</h1>
+      <p class="lead">Hızlı Yaz, Türkçe klavye hızını ölçen ücretsiz bir tarayıcı oyunudur. Ekrandaki kelimeleri doğru ve hızlı yaz; dakikada kaç kelime (WPM) yazdığını, doğruluk oranını ve hata sayını anında gör.</p>
+      <a class="cta" href="/hizliyaz/">Oynamaya başla →</a>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Normal mod</h3>
+          <p>Uzun bir Türkçe metni süre bitene kadar yaz. Bitirdiğinde yeni metin gelir; süre dolunca oyun biter.</p>
+        </div>
+        <div class="card">
+          <h3>Reflex mod</h3>
+          <p>Seçili süre (30, 60 veya 120 sn) içinde tek tek gelen kelimeleri yaz. Yanlış kelime yazarsan oyun anında biter.</p>
+        </div>
+        <div class="card">
+          <h3>Zaman mod</h3>
+          <p>5 saniyeyle başla, her doğru kelimede +3 saniye kazan. Süre dolar ya da hızlanan tempoya yetişemezsen oyun biter.</p>
+        </div>
+        <a class="card" href="/hizliyaz/hata-haritasi.html">
+          <h3>Kişisel hata haritası</h3>
+          <p>Oynadıkça hangi tuşlarda zorlandığını renkli bir klavye ısı haritasında gör; kişisel egzersizlerle zayıf tuşlarını güçlendir.</p>
+        </a>
+      </div>
+
+      <div class="ad-slot" aria-label="Reklam alanı">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-2577478671380595"
+             data-ad-slot="5408948074"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+
+      <section>
+        <h2>Nasıl oynanır?</h2>
+        <ol>
+          <li>Oyun sayfasını aç ve bir oyuncu adı gir. Aynı ad başka bir hesapta kullanılamaz.</li>
+          <li>Modu (Normal, Reflex, Zaman) ve zorluk seviyesini (Kolay, Orta, Zor) seç.</li>
+          <li>Ekranda beliren kelimeleri yazmaya başla; oyun ilk tuşa bastığında başlar.</li>
+          <li>Oyunu bitirmek istersen <strong>Esc</strong> tuşuna bas. Tab tuşu oyunu durdurmaz.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Skorlar nasıl hesaplanır?</h2>
+        <p>WPM (kelime/dakika), doğru yazdığın kelime sayısının geçen süreye oranıyla hesaplanır. Doğruluk oranı, doğru tuş vuruşlarının toplam vuruşlara oranıdır. Her mod ve zorluk seviyesi için ayrı rekor tutulur; sıralamada yalnızca en iyi skorun görünür.</p>
+      </section>
+
+      <section>
+        <h2>Yazma rehberleri</h2>
+        <p>Daha hızlı ve hatasız yazmak için hazırladığımız rehberler:</p>
+        <div class="grid">
+          <a class="card" href="/hizliyaz/rehber-10-parmak.html">
+            <h3>10 parmak yazma nasıl öğrenilir?</h3>
+            <p>Temel sıra, parmak dağılımı ve klavyeye bakmadan yazmaya geçiş.</p>
+          </a>
+          <a class="card" href="/hizliyaz/rehber-hiz-artirma.html">
+            <h3>Klavye hızı nasıl artırılır?</h3>
+            <p>WPM nedir, ortalama hızlar ve hızı artıran 8 teknik.</p>
+          </a>
+          <a class="card" href="/hizliyaz/rehber-oturus-pozisyon.html">
+            <h3>Doğru oturuş ve el pozisyonu</h3>
+            <p>Yorulmadan uzun süre yazmak için masa, sandalye ve bilek ayarları.</p>
+          </a>
+          <a class="card" href="/hizliyaz/rehber-dogruluk.html">
+            <h3>Doğruluk mu hız mı?</h3>
+            <p>Hata maliyeti, doğruluk hedefi ve Türkçede karışan harfler.</p>
+          </a>
+          <a class="card" href="/hizliyaz/rehber-pratik-programi.html">
+            <h3>4 haftalık pratik programı</h3>
+            <p>Günde 15-20 dakikayla ölçülebilir gelişim sağlayan plan.</p>
+          </a>
+          <a class="card" href="/hizliyaz/rehber-turkce-karakterler.html">
+            <h3>Türkçe karakterler nasıl yazılır?</h3>
+            <p>ş, ğ, ı, i, ç, ö, ü tuşları, klavye düzeni ekleme ve Alt kodları.</p>
+          </a>
+          <a class="card" href="/hizliyaz/rehber-100-kelime.html">
+            <h3>En sık kullanılan 100 kelime</h3>
+            <p>Günlük Türkçenin temel kelimeleri ve seviyeye göre pratik listeleri.</p>
+          </a>
+          <a class="card" href="/hizliyaz/klavye-kisayollari.html">
+            <h3>Klavye kısayolları</h3>
+            <p>Metin düzenleme, Windows ve tarayıcı için en kullanışlı kısayollar.</p>
+          </a>
+          <a class="card" href="/hizliyaz/rehber-oyun-modlari.html">
+            <h3>Oyun modları rehberi</h3>
+            <p>Normal, Reflex ve Zaman modlarının kuralları ve stratejileri.</p>
+          </a>
+          <a class="card" href="/hizliyaz/wpm-hesaplayici.html">
+            <h3>WPM hesaplayıcı</h3>
+            <p>Karakter sayısı ve süreden brüt/net dakikada kelime hızını hesapla.</p>
+          </a>
+          <a class="card" href="/hizliyaz/klavye-testi.html">
+            <h3>Klavye testi</h3>
+            <p>Tuşların doğru karakteri üretip üretmediğini canlı kontrol et.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="faq">
+        <h2>Sık sorulan sorular</h2>
+        <p><strong>Kayıt olmam gerekiyor mu?</strong> Hayır. Sadece bir oyuncu adı yeterli. Skorlar tarayıcında saklanır.</p>
+        <p><strong>Skorlarım başka cihazda görünür mü?</strong> Hayır. Veriler tarayıcının yerel depolamasında tutulduğu için cihaz ve tarayıcıya özeldir.</p>
+        <p><strong>Oyun ücretli mi?</strong> Hayır, tamamen ücretsizdir.</p>
+        <p><strong>Klavye hızımı nasıl artırırım?</strong> Günde 10-15 dakika düzenli pratik yap, doğruluğu hızdan önce hedefle ve on parmak yazmayı öğren.</p>
+        <p><strong>Mobilde oynanır mı?</strong> Evet, dokunmatik klavyeyle de oynanabilir; ancak en iyi deneyim fiziksel klavyededir.</p>
+        <p><a href="/hizliyaz/sss.html">Tüm soruları ve yanıtlarını gör →</a></p>
+      </section>
+
+      <section>
+        <h2>Site hakkında</h2>
+        <p>Hızlı Yaz, Türkçe klavye hızını ölçmek ve geliştirmek için hazırlanmış ücretsiz bir tarayıcı oyunudur. Oyun verileri yalnızca senin tarayıcında saklanır; üyelik ve kişisel bilgi gerekmez. Ayrıntılar için <a href="/hizliyaz/hakkinda.html">Hakkında</a> ve <a href="/hizliyaz/gizlilik.html">Gizlilik Politikası</a> sayfalarına bakabilirsin.</p>
+      </section>
+    </main>
+
+    <footer>
+      <span>Hızlı Yaz · Türkçe hızlı yazma oyunu</span>
+      <span><a href="/hizliyaz/gizlilik.html">Gizlilik</a> · <a href="/hizliyaz/sss.html">SSS</a> · <a href="/hizliyaz/hakkinda.html">Hakkında</a> · <a href="https://github.com/merhaba1xy/hizliyaz/issues">İletişim</a></span>
+    </footer>
+  </div>
+  <script src="consent.js" defer></script>
+</body>
+</html>

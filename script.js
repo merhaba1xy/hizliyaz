@@ -874,11 +874,11 @@ function accountExists(name) {
 }
 
 function registerAccount(name) {
-  const accounts = readStorage(ACCOUNTS_KEY, []);
+  const accounts = readStorage(ACCOUNTS_KEY, []).filter((account) => account && (account.name || '').trim());
   if (!accounts.some((account) => (account.name || '').toLowerCase() === name.toLowerCase())) {
     accounts.push({ name, createdAt: new Date().toLocaleString('tr-TR') });
-    writeStorage(ACCOUNTS_KEY, accounts);
   }
+  writeStorage(ACCOUNTS_KEY, accounts);
   renderAccounts();
 }
 
@@ -961,7 +961,7 @@ let adminClicks = 0;
 let adminClickTimer = null;
 
 function renderAccounts() {
-  const accounts = readStorage(ACCOUNTS_KEY, []);
+  const accounts = readStorage(ACCOUNTS_KEY, []).filter((account) => account && (account.name || '').trim());
   els.accountsList.replaceChildren();
   if (!accounts.length) {
     const li = document.createElement('li');

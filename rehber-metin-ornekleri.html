@@ -158,6 +158,16 @@
         <p><a class="btn btn-primary" href="https://github.com/merhaba1xy/hizliyaz/issues" target="_blank" rel="noopener">Premium Metinleri Satın Al →</a></p>
       </div>
 
+      <div class="premium-unlock">
+        <h3>Premium erişim kodun var mı?</h3>
+        <p>Ödeme sonrası sana iletilen kodu gir. Kod yalnızca bu tarayıcıda premium rozetini ve premium içerik erişimini aktif eder.</p>
+        <div class="premium-unlock-row">
+          <input type="text" id="premiumCode" placeholder="Örn. HY-49-2026" autocomplete="off" />
+          <button type="button" class="btn btn-primary btn-small" id="premiumApply">Kodu uygula</button>
+        </div>
+        <p class="premium-note" id="premiumStatus" role="status"></p>
+      </div>
+
       <h2>Kendi metnini nasıl seçersin?</h2>
       <ul>
         <li><strong>İlgi alanına uygun olsun.</strong> Sevdiğin bir konuyu yazmak, anlamı takip etmeyi kolaylaştırır.</li>
@@ -241,6 +251,37 @@
           copyText(target.textContent.replace(/\s+/g, ' ').trim(), button);
         });
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      var KEY = 'hizliyaz.premium';
+      var CODE = 'HY-49-2026';
+      var input = document.getElementById('premiumCode');
+      var btn = document.getElementById('premiumApply');
+      var status = document.getElementById('premiumStatus');
+      function refresh() {
+        var active = false;
+        try { active = localStorage.getItem(KEY) === 'true'; } catch (e) {}
+        if (active) {
+          status.textContent = 'Premium aktif. Sıralamada ⭐ Premium rozetin görünecek.';
+          status.classList.add('is-active');
+        } else {
+          status.textContent = '';
+          status.classList.remove('is-active');
+        }
+      }
+      btn.addEventListener('click', function () {
+        var value = (input.value || '').trim().toUpperCase();
+        if (value === CODE) {
+          try { localStorage.setItem(KEY, 'true'); } catch (e) {}
+          refresh();
+        } else {
+          status.textContent = 'Kod geçersiz. Ödeme sonrası iletilen kodu kontrol et.';
+          status.classList.remove('is-active');
+        }
+      });
+      refresh();
     })();
   </script>
   <script src="consent.js" defer></script>

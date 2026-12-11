@@ -53,6 +53,7 @@ const ADMIN_KEY = 'hizliyaz.adminPassword';
 const WEBHOOK_KEY = 'hizliyaz.webhook';
 const ACCOUNTS_KEY = 'hizliyaz.accounts';
 const GAMELOG_KEY = 'hizliyaz.gamelog';
+const KEYERR_KEY = 'hizliyaz.keyErrors';
 
 const els = {
   words: document.getElementById('words'),
@@ -279,6 +280,7 @@ function startGame() {
   state.timerRemaining = 0;
   state.lastTick = 0;
   state.lastKeyTime = 0;
+  state.keyStats = null;
 
   if (state.mode === 'normal') {
     state.text = buildText(state.difficulty);
@@ -301,7 +303,8 @@ function resetGame() {
   clearInterval(state.ticker);
   Object.assign(state, {
     active: false, started: false, finished: false, text: '', chars: [], typed: [],
-    index: 0, startTime: 0, deadline: 0, timerRemaining: 0, lastTick: 0, wordsCompleted: 0
+    index: 0, startTime: 0, deadline: 0, timerRemaining: 0, lastTick: 0, wordsCompleted: 0,
+    keyStats: null
   });
   state.usedWords = new Set();
   els.words.replaceChildren();
@@ -343,10 +346,42 @@ function startTimer() {
   updateHighlight();
 }
 
+function recordKeyResult(expected, correct) {
+  if (!expected || expected === ' ') return;
+  if (!state.keyStats) {
+    state.keyStats = { attempts: {}, errors: {}, totalAttempts: 0, totalErrors: 0 };
+  }
+  const key = expected.toLocaleLowerCase('tr-TR');
+  state.keyStats.attempts[key] = (state.keyStats.attempts[key] || 0) + 1;
+  if (!correct) state.keyStats.errors[key] = (state.keyStats.errors[key] || 0) + 1;
+  state.keyStats.totalAttempts += 1;
+  if (!correct) state.keyStats.totalErrors += 1;
+}
+
+function flushKeyStats() {
+  if (!state.keyStats || !state.keyStats.totalAttempts) return;
+  const data = readStorage(KEYERR_KEY, { attempts: {}, errors: {}, totalAttempts: 0, totalErrors: 0 });
+  data.attempts = data.attempts || {};
+  data.errors = data.errors || {};
+  Object.entries(state.keyStats.attempts).forEach(([key, value]) => {
+    data.attempts[key] = (data.attempts[key] || 0) + value;
+  });
+  Object.entries(state.keyStats.errors).forEach(([key, value]) => {
+    data.errors[key] = (data.errors[key] || 0) + value;
+  });
+  data.totalAttempts = (data.totalAttempts || 0) + state.keyStats.totalAttempts;
+  data.totalErrors = (data.totalErrors || 0) + state.keyStats.totalErrors;
+  data.lastUpdated = Date.now();
+  writeStorage(KEYERR_KEY, data);
+  state.keyStats = null;
+}
+
 function typeChar(key) {
   if (!state.active || state.finished || state.index >= state.text.length) return;
   if (!state.started) startTimer();
-  state.typed[state.index] = key === state.text[state.index];
+  const correct = key === state.text[state.index];
+  recordKeyResult(state.text[state.index], correct);
+  state.typed[state.index] = correct;
   state.index += 1;
   updateHighlight();
   updateStats();
@@ -414,6 +449,7 @@ function endGame(reason) {
   els.result.hidden = false;
   els.progressBar.style.width = '100%';
 
+  flushKeyStats();
   if (state.started) saveScore(stats, primaryScore);
   renderLeaderboard();
   updateHeroStats();

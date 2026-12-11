@@ -316,6 +316,16 @@ kbd { padding: 2px 7px; border-radius: 5px; background: rgba(255,255,255,0.09); 
 .leaderboard td { vertical-align: middle; }
 .leaderboard .empty { color: var(--muted); text-align: center; padding: 30px; }
 .leaderboard .premium-badge { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: rgba(255, 209, 102, 0.12); border: 1px solid rgba(255, 209, 102, 0.45); color: #ffd166; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; }
+.leaderboard tbody tr.is-premium { background: linear-gradient(90deg, rgba(255, 209, 102, 0.10), rgba(255, 209, 102, 0.02) 60%, transparent); }
+.leaderboard tbody tr.is-premium td:first-child { color: #ffd166; font-weight: 700; }
+.leaderboard tbody tr.is-premium .premium-badge { animation: premium-glow 2.6s ease-in-out infinite; }
+@keyframes premium-glow {
+  0%, 100% { box-shadow: 0 0 0 rgba(255, 209, 102, 0); }
+  50% { box-shadow: 0 0 12px rgba(255, 209, 102, 0.5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leaderboard tbody tr.is-premium .premium-badge { animation: none; }
+}
 
 .stats-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; }
 .stats-actions .btn-small { margin-top: 16px; }

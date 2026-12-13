@@ -376,7 +376,7 @@
 
       function loop(now) {
         rafId = 0;
-        var dt = Math.min((now - lastFrame) / 1000, 0.05);
+        var dt = Math.min(Math.max((now - lastFrame) / 1000, 0), 0.05);
         lastFrame = now;
 
         if (state === 'countdown') {

@@ -153,6 +153,7 @@ const state = {
   timerRemaining: 0,
   lastTick: 0,
   wordsCompleted: 0,
+  totalErrors: 0,
   usedWords: new Set(),
   ticker: null,
   lastKeyTime: 0
@@ -216,7 +217,8 @@ function renderText() {
 
 function counts() {
   const correct = state.typed.filter((value) => value === true).length;
-  const errors = state.typed.filter((value) => value === false).length;
+  // Hatalar Backspace ile silinse de oyun boyunca sayılmaya devam eder.
+  const errors = state.totalErrors;
   return { correct, errors, attempts: state.typed.length };
 }
 
@@ -285,6 +287,7 @@ function startGame() {
   state.finished = false;
   state.usedWords = new Set();
   state.wordsCompleted = 0;
+  state.totalErrors = 0;
   state.typed = [];
   state.index = 0;
   state.startTime = 0;
@@ -316,7 +319,7 @@ function resetGame() {
   Object.assign(state, {
     active: false, started: false, finished: false, text: '', chars: [], typed: [],
     index: 0, startTime: 0, deadline: 0, timerRemaining: 0, lastTick: 0, wordsCompleted: 0,
-    keyStats: null
+    totalErrors: 0, keyStats: null
   });
   state.usedWords = new Set();
   els.words.replaceChildren();
@@ -393,6 +396,7 @@ function typeChar(key) {
   if (!state.started) startTimer();
   const correct = key === state.text[state.index];
   recordKeyResult(state.text[state.index], correct);
+  if (!correct) state.totalErrors += 1;
   state.typed[state.index] = correct;
   state.index += 1;
   updateHighlight();

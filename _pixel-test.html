@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Yarış — Metin Yazdıran Online Araba Yarışı | Hızlı Yaz</title>
+  <meta name="description" content="Pixel Yarış: 30 derece yan görünümlü, yatay pixel araba yarışı. Akan metni doğru yazdıkça hızlan, hız göstergesini takip et; botlara karşı veya arkadaşlarınla online yarış." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://merhaba1xy.github.io/hizliyaz/pixel-yaris.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hızlı Yaz" />
+  <meta property="og:title" content="Pixel Yarış — Metin Yazdıran Online Araba Yarışı" />
+  <meta property="og:description" content="Akan metni doğru yazdıkça araban hızlanır. 30 derece yan görünüm, hız göstergesi, bot modu ve oda kodlu online yarış." />
+  <meta property="og:url" content="https://merhaba1xy.github.io/hizliyaz/pixel-yaris.html" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta name="google-adsense-account" content="ca-pub-2577478671380595" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Pixel Yarış",
+      "url": "https://merhaba1xy.github.io/hizliyaz/pixel-yaris.html",
+      "description": "Metin yazdırarak hızlanılan, 30 derece yan görünümlü yatay pixel araba yarışı. Bot modu ve oda kodlu online yarış içerir.",
+      "genre": ["Racing", "Educational"],
+      "gamePlatform": "Web browser",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "inLanguage": "tr-TR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" }
+    }
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'wait_for_update': 500
+    });
+    gtag('js', new Date());
+  </script>
+  <script>
+    if (!/[?&]embed=1(?:&|$)/.test(location.search)) {
+      var adScript = document.createElement('script');
+      adScript.async = true;
+      adScript.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2577478671380595';
+      adScript.crossOrigin = 'anonymous';
+      document.head.appendChild(adScript);
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .pixel-main { max-width: 980px; }
+    .race-hud { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 14px; }
+    .race-hud > div { background: rgba(255,255,255,0.05); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px 12px; text-align: center; }
+    .race-hud span { display: block; color: var(--muted); font-size: 11px; letter-spacing: 0.4px; text-transform: uppercase; }
+    .race-hud strong { display: block; margin-top: 2px; color: var(--accent-2); font-size: 19px; line-height: 1.3; }
+    .race-stage {
+      position: relative;
+      margin: 0 0 10px;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0d1220;
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.45);
+    }
+    #raceCanvas { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; }
+    .race-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      text-align: center;
+      background: rgba(7, 10, 22, 0.76);
+      backdrop-filter: blur(2px);
+    }
+    .race-overlay[hidden] { display: none; }
+    .race-kicker { margin: 0; color: var(--accent-2); font-size: 11px; font-weight: 700; letter-spacing: 3px; }
+    .race-big {
+      margin: 0;
+      font-family: 'Lucida Console', 'Courier New', monospace;
+      font-size: clamp(34px, 8vw, 60px);
+      font-weight: 700;
+      line-height: 1.05;
+      color: #fff;
+      text-shadow: 3px 3px 0 rgba(124, 92, 255, 0.65);
+    }
+    .race-note { margin: 0; max-width: 460px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .race-overlay-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+    .race-overlay-actions .btn { margin-top: 0; }
+    .word-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 12px 0 8px;
+      padding: 13px 16px;
+      border: 1px solid var(--card-border);
+      border-radius: 13px;
+      background: rgba(255,255,255,0.045);
+      cursor: text;
+    }
+    .word-main { min-width: 0; flex: 1 1 auto; overflow: hidden; }
+    .word-label { margin: 0 0 3px; color: var(--muted); font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; }
+    .word-line {
+      margin: 0;
+      font-family: 'Lucida Console', 'Courier New', monospace;
+      font-size: clamp(18px, 3.2vw, 24px);
+      letter-spacing: 1px;
+      line-height: 1.25;
+      color: #eef2ff;
+      white-space: nowrap;
+      overflow: hidden;
+      min-height: 1.3em;
+      -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    }
+    .word-line .done { color: var(--accent-2); }
+    .word-line .bad { color: #ff6b7a; text-decoration: underline wavy #ff6b7a; }
+    .word-line .cursor { background: var(--accent-2); color: #071018; border-radius: 3px; }
+    .word-line .rest { color: #8d97b4; }
+    .race-hud-win { position: relative; }
+    .race-hud-win .btn-mini { display: block; margin: 5px auto 0; padding: 2px 9px; font-size: 10px; }
+    .race-history { margin: 0 0 18px; padding: 14px 16px; border: 1px solid var(--card-border); border-radius: 12px; background: rgba(6,9,20,0.65); }
+    .race-history-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .race-history h3 { margin: 0 0 8px; color: var(--accent-2); font-size: 14px; }
+    .race-history ul + h3 { margin-top: 20px; }
+    .race-history ul { list-style: none; margin: 0; padding: 0; }
+    .race-history li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.08); color: #d7deef; font-size: 12px; }
+    .race-history li span:last-child { color: var(--muted); }
+    body.is-embed .site-header, body.is-embed .site-footer, body.is-embed .guide-crumb, body.is-embed .ad-slot, body.is-embed .guide-related, body.is-embed .legal-back { display: none !important; }
+    body.is-embed .legal-main { padding: 0; }
+    body.is-embed .legal-card { padding: 18px; border: 0; box-shadow: none; background: transparent; }
+    body.is-embed h1 { font-size: 22px; margin-top: 0; }
+    body.is-embed .race-hud { margin-top: 0; }
+    .word-panel.is-error { border-color: #ff5d5d; animation: word-shake 0.2s linear; }
+    .word-panel.is-hit { border-color: var(--accent-2); }
+    @keyframes word-shake {
+      0%, 100% { transform: translateX(0); }
+      30% { transform: translateX(-3px); }
+      70% { transform: translateX(3px); }
+    }
+    .word-side { flex: 0 0 auto; text-align: right; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .word-side strong { color: var(--text); font-size: 16px; }
+    .type-field {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      border: 0;
+      opacity: 0.01;
+      font-size: 16px;
+    }
+    .race-modes { display: flex; gap: 6px; margin: 14px 0 10px; flex-wrap: wrap; }
+    .race-mode {
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .race-mode.is-active { background: var(--accent-2); border-color: var(--accent-2); color: #071018; }
+    .race-pane { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--card-border); border-radius: 12px; background: rgba(0,0,0,0.18); }
+    .race-pane p { margin: 0; font-size: 13px; color: var(--muted); }
+    .online-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field span { color: var(--muted); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+    .field input {
+      width: 150px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--card-border);
+      background: rgba(9, 13, 27, 0.8);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .field input#roomCode { width: 108px; letter-spacing: 3px; text-transform: uppercase; font-family: 'Lucida Console', 'Courier New', monospace; }
+    .field input:focus { outline: 2px solid rgba(39, 211, 162, 0.5); outline-offset: 1px; }
+    .online-form .btn { margin-top: 0; }
+    .invite-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+    .online-status { margin: 10px 0 0; min-height: 20px; color: var(--muted); font-size: 12px; }
+    .online-status.is-ok { color: var(--accent-2); }
+    .online-status.is-error { color: #ff7b7b; }
+    .online-room { margin-top: 10px; padding-top: 12px; border-top: 1px dashed var(--card-border); }
+    .room-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 12px; color: var(--muted); }
+    .room-head strong {
+      font-family: 'Lucida Console', 'Courier New', monospace;
+      font-size: 17px;
+      letter-spacing: 3px;
+      color: var(--accent-2);
+    }
+    .room-head .btn { margin: 0; }
+    .online-players { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 5px; }
+    .online-players li { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 8px; background: rgba(255,255,255,0.04); border: 1px solid var(--card-border); font-size: 13px; }
+    .online-players .dot { width: 10px; height: 10px; border-radius: 2px; flex: 0 0 auto; }
+    .online-players .host-tag { margin-left: auto; color: var(--muted); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+    .online-players .me-tag { color: var(--accent-2); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+    .online-hint { margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .online-note { margin: 10px 0 0; padding-left: 10px; border-left: 2px solid rgba(39, 211, 162, 0.4); color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .race-help { color: var(--muted); font-size: 13px; }
+    .race-help kbd { margin: 0 1px; }
+    @media (max-width: 640px) {
+      .race-hud strong { font-size: 16px; }
+      .word-panel { flex-direction: column; align-items: stretch; gap: 4px; padding: 10px 12px; }
+      .word-side { text-align: left; }
+      .race-overlay { gap: 4px; padding: 6px; }
+      .race-kicker { display: none; }
+      .race-big { font-size: clamp(23px, 7.5vw, 36px); }
+      .race-note { display: none; }
+      .race-overlay.is-finished .race-note { display: block; font-size: 10px; line-height: 1.3; }
+      .race-overlay-actions .btn { padding: 8px 14px; font-size: 13px; }
+      .word-line { font-size: clamp(19px, 5.6vw, 24px); }
+      .field input { width: 132px; }
+      .field input#roomCode { width: 96px; }
+    }
+    @media (max-width: 400px) {
+      .race-stage { min-height: 160px; display: flex; align-items: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .word-panel.is-error { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <script>if (/[?&]embed=1(?:&|$)/.test(location.search)) document.body.classList.add('is-embed');</script>
+  <header class="site-header">
+    <a class="brand" href="index.html">Hızlı <span>Yaz</span><i>.</i></a>
+    <nav class="nav" aria-label="Ana menü">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="index.html#oyun">Oyun</a>
+      <a href="rehberler.html">Rehberler</a>
+      <a href="araclar.html">Araçlar</a>
+      <a href="hata-haritasi.html">Hata Haritası</a>
+      <a href="hakkinda.html">Hakkında</a>
+    </nav>
+  </header>
+
+  <main class="legal-main pixel-main">
+    <article class="legal-card">
+      <p class="guide-crumb"><a href="index.html">Ana Sayfa</a> › <a href="araclar.html">Araçlar</a> › Pixel Yarış</p>
+      <h1>Pixel Yarış</h1>
+
+      <p>Pixel Yarış artık bir klavye yarışı: pistte dört araba 30 derecelik yan görünümle doğrudan sağa doğru ilerler. Senin araban turkuaz renkli ve alt şeritte. Ekranda sağdan akan metni <strong>doğru yazdıkça</strong> araban hız kazanır; yanlış harf göstergeden 3 km/s düşürür ve geçilir, <kbd>Backspace</kbd> ile silip düzeltebilirsin. Pist uzundur, finiş çizgisi ancak son düzlükte görünür. Araçların üstünde isimleri, alt taraftaki göstergede anlık hızını görürsün. İstersen üç bota karşı, istersen oda koduyla arkadaşlarına karşı yarış.</p>
+
+      <div class="ad-slot" aria-label="Reklam alanı">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-2577478671380595"
+             data-ad-slot="5408948074"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>if (!document.body.classList.contains('is-embed')) { (adsbygoogle = window.adsbygoogle || []).push({}); }</script>
+      </div>
+
+      <div class="race-hud">
+        <div><span>En iyi süre</span><strong id="raceBest">—</strong></div>
+        <div class="race-hud-win">
+          <span>Galibiyet</span>
+          <strong id="raceWins">0</strong>
+          <button type="button" class="btn btn-ghost btn-mini" id="raceDetailBtn">Detay</button>
+        </div>
+        <div><span>Durum</span><strong id="raceState">Hazır</strong></div>
+      </div>
+
+      <div class="race-history" id="raceHistory" hidden>
+        <div class="race-history-head">
+          <h3>Galibiyetler · sadece 1. olan yarışlar</h3>
+          <button type="button" class="btn btn-ghost btn-mini" id="closeRaceHistory">Kapat</button>
+        </div>
+        <ul id="raceWinList"></ul>
+        <h3>Son 7 yarış</h3>
+        <ul id="raceRecentList"></ul>
+      </div>
+
+      <div class="race-stage">
+        <canvas id="raceCanvas" width="480" height="300" role="img" aria-label="30 derece yan görünümlü, yatay pixel yarış pisti. Dört şeritte arabalar sağa doğru ilerliyor; senin araban turkuaz ve alt şeritte."></canvas>
+        <div class="race-overlay" id="raceOverlay" aria-live="polite">
+          <p class="race-kicker" id="raceKicker">PIXEL YARIŞ</p>
+          <p class="race-big" id="raceBig">Hazır?</p>
+          <p class="race-note" id="raceNote">3 saniyelik geri sayımdan sonra akan metni yazmaya başla. Her doğru harf arabanı hızlandırır.</p>
+          <div class="race-overlay-actions">
+            <button type="button" class="btn btn-primary" id="raceStart">Yarışa Başla</button>
+            <button type="button" class="btn btn-primary" id="raceAgain" hidden>Tekrar Yarış</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="word-panel" id="wordPanel">
+        <div class="word-main">
+          <p class="word-label">Yazılacak metin</p>
+          <p class="word-line" id="wordLine" aria-live="off"><span class="rest">Yarış başlayınca metin burada akacak.</span></p>
+        </div>
+        <div class="word-side">
+          <span><strong id="liveWpm">0</strong> kelime/dk</span><br />
+          <span><strong id="wordsDone">0</strong> kelime · <span id="errorCount">0</span> hata</span>
+        </div>
+      </div>
+      <input id="typeField" class="type-field" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Metni buraya yaz" tabindex="-1" />
+      <output id="speedOut" class="sr-only">0 km/sa</output>
+
+      <div class="race-modes" role="group" aria-label="Yarış modu">
+        <button type="button" class="race-mode is-active" data-mode="bots" aria-pressed="true">Botlara Karşı</button>
+        <button type="button" class="race-mode" data-mode="online" aria-pressed="false">Online Oda</button>
+      </div>
+
+      <div class="race-pane" id="botsPane">
+        <p>Üç botla aynı pistte yarışırsın. Botlar senin yazma hızına uyum sağlar: hızlı yazarsan onları geçebilir, yavaş yazarsan yavaş yavaş geçerler; durduğunda da ilerlemeye devam ederler. Sonuç ve en iyi süren bu tarayıcıda saklanır.</p>
+      </div>
+
+      <div class="race-pane" id="onlinePane" hidden>
+        <div class="online-form" id="onlineForm">
+          <label class="field"><span>Görünen ad</span><input id="onlineName" maxlength="12" autocomplete="off" /></label>
+          <button type="button" class="btn btn-primary btn-small" id="createRoom">Oda Oluştur</button>
+          <div class="invite-row">
+            <label class="field"><span>Oda kodu</span><input id="roomCode" maxlength="4" autocomplete="off" placeholder="ABCD" /></label>
+            <button type="button" class="btn btn-ghost btn-small" id="joinRoom">Odaya Katıl</button>
+          </div>
+        </div>
+        <p class="online-status" id="onlineStatus" role="status" aria-live="polite">Bağlantı hazır değil. Oda oluşturduğunda kurulur.</p>
+        <div class="online-room" id="onlineRoom" hidden>
+          <div class="room-head">
+            <span>Oda kodu</span><strong id="roomCodeView">----</strong>
+            <button type="button" class="btn btn-ghost btn-small" id="copyRoom">Kopyala</button>
+            <button type="button" class="btn btn-ghost btn-small" id="leaveRoom">Ayrıl</button>
+          </div>
+          <ul class="online-players" id="onlinePlayers"></ul>
+          <button type="button" class="btn btn-primary btn-small" id="onlineStart">Yarışı Başlat</button>
+          <p class="online-hint" id="onlineHint">En az 2 oyuncu gerekir. Oda sahibi yarışı başlatır.</p>
+        </div>
+        <p class="online-note">Online mod, ücretsiz bir genel MQTT aktarıcısı üzerinden çalışır. Yalnızca oda kodu, görünen ad ve yarış konumu paylaşılır; bu bilgiler sunucumuzda saklanmaz. Oda kodunu yalnızca yarışmak istediğin kişilerle paylaş. Genel aktarıcıdaki mesajlar uçtan uca şifrelenmez; oda kodunu bilen üçüncü kişiler görebilir.</p>
+      </div>
+
+      <p class="race-help">Yarış sırasında klavyeden yazman yeterli. Metin sağdan yenilenir; doğru harf arabayı hızlandırır, yanlış harf 3 km/s düşürüp geçilir. Backspace ile son harfi silip düzeltebilirsin.</p>
+
+      <h2>Nasıl oynanır?</h2>
+      <ol>
+        <li><strong>Yarışa Başla</strong> düğmesine bas. 3 saniyelik geri sayım başlar.</li>
+        <li>Geri sayım bitince ekrandaki metni yaz. Her doğru harf göstergede 3 km/sa artış sağlar; yanlış harf aynı kadar düşürür.</li>
+        <li>Yanlış harf hızını düşürür. Acele etmek yerine doğru ve düzenli yaz; hız göstergesi anlık durumunu gösterir.</li>
+        <li>Bitiş çizgisine ilk ulaşan ol. Süren, kelime/dk ve doğruluk oranın sonuç ekranında görünür.</li>
+      </ol>
+
+      <h2>Bot modu ve online oda</h2>
+      <ul>
+        <li><strong>Botlara Karşı:</strong> Tek başına çalışmak için idealdir. Üç bot ortalama bir insanın yazma hızında (yaklaşık 40 kelime/dk) ilerler; senden hızlı yazarsan öne geçersin, geride kalırsan seni geçerler.</li>
+        <li><strong>Online Oda:</strong> Oda oluştur, 4 karakterlik kodu arkadaşlarına gönder. En az 2, en fazla 4 oyuncu aynı pistte yarışır.</li>
+        <li>Online odada oda sahibi <strong>Yarışı Başlat</strong> düğmesine basınca herkeste geri sayım başlar. Kopan bağlantıda bot moduna dönüp çalışmaya devam edebilirsin.</li>
+        <li>Araçların üstündeki isimler yarıştığın kişileri gösterir; senin araban turkuazdır ve alt şerittedir.</li>
+      </ul>
+
+      <h2>Küçük ipuçları</h2>
+      <ul>
+        <li>Metni soldan sağa doğru yaz. Yanlış harf geçilir ve göstergeden 3 km/s düşer; hemen <kbd>Backspace</kbd> ile silip doğrusunu tekrar yazabilirsin.</li>
+        <li>Akan metin bir yolculuk hikâyesidir; her yarış rastgele bir bölümden başlar, sonra sırayla devam eder. Noktalama işareti yazmana gerek yok.</li>
+        <li>Kısa kelimelerde ritmi bozmamak, uzun kelimelerde acele etmemek daha iyi sonuç verir.</li>
+        <li>Hız göstergesi düşerken panik yapma; birkaç doğru harf toparlanman için yeterli.</li>
+        <li>Online yarışta oda kodunu yazarken büyük/küçük harf fark etmez.</li>
+      </ul>
+
+      <h2>Neden metinle yarış?</h2>
+      <p>Yazma hızı, doğru tuşlara ritmik biçimde basma alışkanlığıyla gelişir. Pixel Yarış, bu alışkanlığı yarış temposu içinde çalıştırır: doğru harf anında hıza dönüşür, hata ise fren etkisi yapar. Böylece hem eğlenir hem de gerçek yazma hızını besleyen kas hafızasını güçlendirirsin. Ardından <a href="index.html#oyun">yazma oyununa</a> dönüp WPM'ini ölçebilirsin.</p>
+
+      <div class="guide-related">
+        <h2>İlgili sayfalar</h2>
+        <ul>
+          <li><a href="index.html#oyun">Hızlı Yaz oyunu — WPM ve doğruluk ölç</a></li>
+          <li><a href="klavye-testi.html">Klavye testi — tuşların doğru çalışıyor mu?</a></li>
+          <li><a href="hata-haritasi.html">Kişisel hata haritası — zayıf tuşlarını gör</a></li>
+          <li><a href="rehber-oyun-modlari.html">Oyun modları rehberi — Normal, Reflex ve Zaman</a></li>
+        </ul>
+      </div>
+
+      <p class="legal-back"><a class="btn btn-primary btn-small" href="index.html#oyun">Yazma oyununa git →</a> <a class="btn btn-ghost btn-small" href="araclar.html">← Tüm araçlar</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Hızlı Yaz · Türkçe hızlı yazma oyunu</span>
+    <span><a href="gizlilik.html">Gizlilik</a> · <a href="sss.html">SSS</a> · <a href="index.html?mod=yaris#oyun">Pixel Yarış</a> · <a href="hakkinda.html">Hakkında</a> · <a href="https://github.com/merhaba1xy/hizliyaz/issues" target="_blank" rel="noopener">İletişim</a></span>
+  </footer>
+
+  <script>window.requestAnimationFrame = function () { return 0; }; window.cancelAnimationFrame = function () {};</script>
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'hizliyaz.pixelRace';
+      var MAX_SPEED = 0.168;
+      var KMH_MAX = 220;
+      var FRICTION = 0.095;
+      // Her tuş (doğru veya yanlış) göstergede tam 3 km/sa değişim yapar.
+      var KMH_STEP = 3 * MAX_SPEED / KMH_MAX;
+      var CHAR_IMPULSE = KMH_STEP;
+      var WORD_BONUS = 0;
+      var ERROR_PENALTY = KMH_STEP;
+      var RACE_LIMIT = 45;
+      // Ortalama bir insanın yazma hızı (≈40 kelime/dk) bu pistte yaklaşık
+      // 0,062 ilerleme/sn demektir. Botlar oyuncudan bağımsız bu tempoda gider.
+      var BOT_PACE = 0.062;
+      var BOT_FACTOR = [0.94, 1.00, 1.06];
+      var BOT_GRACE = 1.2;
+
+      var W = 480;
+      var H = 300;
+
+      // Yatay pist ve 30° yan görünüm: pist doğrudan sağa bakar, şeritler
+      // ekranda üst üste dizilir. Arabalar yan profilden ama hafif üstten
+      // görünür. Pist ekrandan çok daha uzundur; kamera oyuncuyu takip eder
+      // ve finiş çizgisi yalnızca son düzlükte görünür.
+      var ROAD_TOP = 86;
+      var ROAD_BOTTOM = 240;
+      var LANE_Y = [106, 142, 178, 214];
+      var LANE_SCALE = [0.72, 0.8, 0.88, 0.96];
+      var WORLD_START = 140;
+      var WORLD_FINISH = 1900;
+      var WORLD_LEN = WORLD_FINISH - WORLD_START;
+      var CAM_LEAD = 120;
+      var CAM_DRIFT = 150;
+      var cameraX = WORLD_START - CAM_LEAD;
+
+      var VIEW_CHARS = 34;
+      var TEXT_LEAD = 8;
+      var raceText = '';
+      var textSeed = 1;
+      var textPos = 0;
+      var typedFlags = {};
+
+      var CAR_COLORS = {
+        you: { body: '#33e3c4', dark: '#0c8b76', trim: '#e2fff9' },
+        red: { body: '#ff5d5d', dark: '#9c1f30', trim: '#ffd9c9' },
+        yellow: { body: '#ffc857', dark: '#a87412', trim: '#fff1b8' },
+        purple: { body: '#b388ff', dark: '#5f35c9', trim: '#eadcff' }
+      };
+      var REMOTE_COLORS = ['red', 'yellow', 'purple'];
+
+      var STORY_PARAGRAPHS = [
+        'sabah erkenden yola çıktık. hava serindi ve gökyüzü açıktı. şehir yavaşça arkamızda kaldı. önümüzde uzun bir otoyol vardı. yanımdaki arkadaşım haritayı açtı. ilk durağımız eski bir petrol istasyonuydu. orada çay içip dinlenecektik.',
+        'istasyona vardığımızda motor hâlâ sıcaktı. görevli bize sıcak çay verdi. uzun yolda dikkatli olmamızı söyledi. duvardaki eski tabela Aydın yönünü gösteriyordu. haritayı yeniden kontrol ettik. yola devam etmeye hazırdık.',
+        'öğleye doğru Aydın yakınlarındaydık. trafik biraz yoğundu ama akıcıydı. yanımızdan arabalar hızla geçiyordu. radyoda tanıdık bir şarkı çalıyordu. camı araladık, serin hava içeri doldu. yol boyunca güneş tepedeydi.',
+        'öğleden sonra Denizli\'ye doğru ilerledik. yol kenarındaki küçük restoranda mola verdik. karnımızı doyurduk. masadaki adam ilerideki manzarayı anlattı. haritaya küçük bir not düştük. yeniden yola koyulduk.',
+        'akşama doğru Pamukkale\'ye ulaştık. bembeyaz teraslar güneşin altında parlıyordu. bir süre durup manzarayı izledik. sonra tekrar arabaya bindik. karanlık çökerken son düzlüğe girdik. uzun yolculuğumuz böylece tamamlandı.'
+      ];
+      var TEXT_SENTENCES = STORY_PARAGRAPHS;
+
+      var canvas = document.getElementById('raceCanvas');
+      var ctx = canvas.getContext('2d');
+      var els = {
+        best: document.getElementById('raceBest'),
+        wins: document.getElementById('raceWins'),
+        detailBtn: document.getElementById('raceDetailBtn'),
+        history: document.getElementById('raceHistory'),
+        closeHistory: document.getElementById('closeRaceHistory'),
+        winList: document.getElementById('raceWinList'),
+        recentList: document.getElementById('raceRecentList'),
+        state: document.getElementById('raceState'),
+        overlay: document.getElementById('raceOverlay'),
+        kicker: document.getElementById('raceKicker'),
+        big: document.getElementById('raceBig'),
+        note: document.getElementById('raceNote'),
+        start: document.getElementById('raceStart'),
+        again: document.getElementById('raceAgain'),
+        wordPanel: document.getElementById('wordPanel'),
+        wordLine: document.getElementById('wordLine'),
+        liveWpm: document.getElementById('liveWpm'),
+        wordsDone: document.getElementById('wordsDone'),
+        errorCount: document.getElementById('errorCount'),
+        typeField: document.getElementById('typeField'),
+        speedOut: document.getElementById('speedOut'),
+        botsPane: document.getElementById('botsPane'),
+        onlinePane: document.getElementById('onlinePane'),
+        onlineForm: document.getElementById('onlineForm'),
+        onlineName: document.getElementById('onlineName'),
+        onlineStatus: document.getElementById('onlineStatus'),
+        createRoom: document.getElementById('createRoom'),
+        joinRoom: document.getElementById('joinRoom'),
+        roomCode: document.getElementById('roomCode'),
+        onlineRoom: document.getElementById('onlineRoom'),
+        roomCodeView: document.getElementById('roomCodeView'),
+        copyRoom: document.getElementById('copyRoom'),
+        leaveRoom: document.getElementById('leaveRoom'),
+        onlinePlayers: document.getElementById('onlinePlayers'),
+        onlineStart: document.getElementById('onlineStart'),
+        onlineHint: document.getElementById('onlineHint')
+      };
+      var modeButtons = Array.prototype.slice.call(document.querySelectorAll('.race-mode'));
+
+      var mode = 'bots';
+      var state = 'idle';
+      var cars = [];
+      var player = null;
+      var elapsed = 0;
+      var countdown = 0;
+      var countdownShown = 0;
+      var startFlash = 0;
+      var rafId = 0;
+      var lastFrame = 0;
+      var lastHud = 0;
+      var correctChars = 0;
+      var errors = 0;
+      var wordsCompleted = 0;
+      var speed = 0;
+      var wordFlash = 0;
+      var shakeTimer = 0;
+      var lastKeyAt = 0;
+      var lastLiveWpm = 0;
+
+      var savedName = '';
+      try { savedName = (localStorage.getItem('hizliyaz.playerName') || '').trim(); } catch (error) { savedName = ''; }
+      if (!savedName) savedName = 'Sen';
+      savedName = cleanName(savedName) || 'Sen';
+
+      function cleanName(value) {
+        return String(value || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
+      }
+
+      function colorOf(key) {
+        return CAR_COLORS[key] || CAR_COLORS.red;
+      }
+
+      function getPlayerName() {
+        if (mode === 'online') {
+          var entered = cleanName(els.onlineName.value);
+          if (entered) return entered;
+        }
+        return savedName;
+      }
+
+      function emptyStats() {
+        return { best: 0, wins: 0, races: 0, words: 0, errors: 0, history: [] };
+      }
+
+      function readStats() {
+        try {
+          var raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          return {
+            best: Number(raw.best) || 0,
+            wins: Number(raw.wins) || 0,
+            races: Number(raw.races) || 0,
+            words: Number(raw.words) || 0,
+            errors: Number(raw.errors) || 0,
+            history: Array.isArray(raw.history) ? raw.history.slice(0, 20) : []
+          };
+        } catch (error) {
+          return emptyStats();
+        }
+      }
+
+      function writeStats(stats) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stats)); } catch (error) { /* depolama kapalı */ }
+      }
+
+      function formatSeconds(ms) {
+        if (!ms) return '—';
+        return (ms / 1000).toFixed(1).replace('.', ',') + ' sn';
+      }
+
+      function addHistoryLine(list, text, meta) {
+        var li = document.createElement('li');
+        var label = document.createElement('span');
+        label.textContent = text;
+        var detail = document.createElement('span');
+        detail.textContent = meta;
+        li.append(label, detail);
+        list.appendChild(li);
+      }
+
+      function renderRaceHistory(stats) {
+        [els.winList, els.recentList].forEach(function (list) {
+          while (list.firstChild) list.removeChild(list.firstChild);
+        });
+
+        var wins = stats.history.filter(function (entry) { return entry.rank === 1 && entry.finished; }).slice(0, 7);
+        if (!wins.length) addHistoryLine(els.winList, 'Henüz kazanılan yarış yok.', '1. olunca burada görünür');
+        else wins.forEach(function (entry) {
+          addHistoryLine(els.winList, '1. · ' + formatSeconds(entry.seconds), entry.mode === 'online' ? 'Online' : 'Bot');
+        });
+
+        var recent = stats.history.slice(0, 7);
+        if (!recent.length) addHistoryLine(els.recentList, 'Henüz yarış yok.', '—');
+        else recent.forEach(function (entry) {
+          var place = entry.finished ? entry.rank + '.' : 'Bitiş yok';
+          var time = entry.finished ? formatSeconds(entry.seconds) : 'Süre doldu';
+          addHistoryLine(els.recentList, place, time + ' · ' + (entry.date || ''));
+        });
+      }
+
+      function updateStatsUI() {
+        var stats = readStats();
+        els.best.textContent = formatSeconds(stats.best);
+        els.wins.textContent = String(stats.wins);
+        renderRaceHistory(stats);
+      }
+
+      function seedFrom(text) {
+        var hash = 2166136261;
+        for (var i = 0; i < text.length; i += 1) {
+          hash ^= text.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        return hash >>> 0;
+      }
+
+      function shuffle(list, seed) {
+        var copy = list.slice();
+        var seedState = typeof seed === 'number' ? (seed >>> 0 || 1) : null;
+        function nextRandom() {
+          if (seedState === null) return Math.random();
+          seedState = (Math.imul(seedState, 1664525) + 1013904223) >>> 0;
+          return seedState / 4294967296;
+        }
+        for (var i = copy.length - 1; i > 0; i -= 1) {
+          var j = Math.floor(nextRandom() * (i + 1));
+          var temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function makeCar(options) {
+        var palette = colorOf(options.color);
+        return {
+          id: options.id || '',
+          name: options.name,
+          color: options.color,
+          body: palette.body,
+          dark: palette.dark,
+          trim: palette.trim,
+          lane: options.lane,
+          isPlayer: !!options.isPlayer,
+          base: options.base || 0,
+          offset: options.offset || 0,
+          progress: 0,
+          disp: 0,
+          speed: 0,
+          finish: null
+        };
+      }
+
+      function buildBotCars() {
+        return [
+          makeCar({ name: 'Bot 1', color: 'red', lane: 0, offset: 0.6 }),
+          makeCar({ name: 'Bot 2', color: 'yellow', lane: 1, offset: 2.2 }),
+          makeCar({ name: 'Bot 3', color: 'purple', lane: 2, offset: 3.9 }),
+          makeCar({ name: getPlayerName(), color: 'you', lane: 3, isPlayer: true })
+        ];
+      }
+
+      function onlineEntries() {
+        var list = [];
+        roster.forEach(function (entry, id) {
+          list.push({ id: id, name: entry.name, j: entry.j, progress: entry.progress, finish: entry.finish, last: entry.last });
+        });
+        return list;
+      }
+
+      function buildOnlineCars(fromRoster) {
+        var entries = fromRoster ? fromRoster : onlineEntries();
+        var others = entries.filter(function (entry) { return entry.id !== playerId; });
+        others.sort(function (a, b) { return (a.j - b.j) || (a.id < b.id ? -1 : 1); });
+        others = others.slice(0, 3);
+        var list = [];
+        var lane = 2;
+        others.forEach(function (entry, index) {
+          var car = makeCar({
+            id: entry.id,
+            name: entry.name || 'Oyuncu',
+            color: REMOTE_COLORS[index % REMOTE_COLORS.length],
+            lane: lane
+          });
+          car.progress = Math.min(1, Number(entry.progress) || 0);
+          car.disp = car.progress;
+          car.finish = entry.finish || null;
+          list.push(car);
+          lane -= 1;
+        });
+        var you = makeCar({ name: getPlayerName(), color: 'you', lane: 3, isPlayer: true });
+        list.push(you);
+        return list.sort(function (a, b) { return a.lane - b.lane; });
+      }
+
+      function findPlayerCar() {
+        for (var i = 0; i < cars.length; i += 1) {
+          if (cars[i].isPlayer) return cars[i];
+        }
+        return null;
+      }
+
+      function updateOnlinePreview() {
+        if (roster.size > 0) {
+          cars = buildOnlineCars();
+          player = findPlayerCar();
+        } else {
+          cars = buildBotCars().slice(3);
+          player = findPlayerCar();
+        }
+      }
+
+      function resetRaceCars() {
+        if (mode === 'online') {
+          cars = buildOnlineCars();
+        } else {
+          cars = buildBotCars();
+        }
+        cars.forEach(function (car) {
+          car.progress = 0;
+          car.disp = 0;
+          car.speed = 0;
+          car.finish = null;
+        });
+        player = findPlayerCar();
+      }
+
+      function worldXOf(progress) {
+        return WORLD_START + Math.max(0, Math.min(1, progress)) * WORLD_LEN;
+      }
+
+      function project(progress, lane) {
+        var laneIndex = Math.max(0, Math.min(3, Math.round(lane)));
+        return {
+          x: worldXOf(progress) - cameraX,
+          y: LANE_Y[laneIndex]
+        };
+      }
+
+      function carScale(lane) {
+        var laneIndex = Math.max(0, Math.min(3, Math.round(lane)));
+        return LANE_SCALE[laneIndex];
+      }
+
+      function updateCamera() {
+        var progress = player ? Math.max(0, Math.min(1, player.disp)) : 0;
+        cameraX = worldXOf(progress) - (CAM_LEAD + progress * CAM_DRIFT);
+      }
+
+      function drawTree(x, baseY, height, tone) {
+        if (x < -24 || x > W + 24) return;
+        var rx = Math.round(x);
+        var trunk = Math.max(7, Math.round(height * 0.5));
+        ctx.fillStyle = '#251b14';
+        ctx.fillRect(rx - 1, baseY - trunk, 3, trunk);
+        ctx.fillStyle = 'rgba(0,0,0,0.3)';
+        ctx.fillRect(rx + 1, baseY - trunk, 1, trunk);
+        ctx.strokeStyle = '#2c2117';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(rx, baseY - trunk + 2);
+        ctx.lineTo(rx - 5, baseY - trunk - 3);
+        ctx.moveTo(rx, baseY - trunk + 3);
+        ctx.lineTo(rx + 5, baseY - trunk - 4);
+        ctx.stroke();
+        var w = Math.round(height * 0.55);
+        ctx.fillStyle = tone;
+        ctx.fillRect(rx - w, baseY - height, w * 2, 7);
+        ctx.fillRect(rx - w + 2, baseY - height - 5, w * 2 - 4, 5);
+        ctx.fillRect(rx - w + 4, baseY - height - 9, w * 2 - 8, 4);
+        ctx.fillStyle = 'rgba(255,255,255,0.13)';
+        ctx.fillRect(rx - w + 2, baseY - height, w, 2);
+        ctx.fillStyle = 'rgba(0,0,0,0.2)';
+        ctx.fillRect(rx, baseY - height + 3, w - 1, 3);
+      }
+      function drawTrack() {
+        // G?ky?z?: gece mavisinden ufukta s?cak bir ????a.
+        var sky = ctx.createLinearGradient(0, 0, 0, ROAD_TOP);
+        sky.addColorStop(0, '#050914');
+        sky.addColorStop(0.45, '#101d36');
+        sky.addColorStop(0.82, '#1e3652');
+        sky.addColorStop(1, '#33465c');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, ROAD_TOP + 4);
+
+        // Ay ve halesi.
+        var moonX = 392;
+        var moonY = 26;
+        var halo = ctx.createRadialGradient(moonX, moonY, 2, moonX, moonY, 34);
+        halo.addColorStop(0, 'rgba(226,236,255,0.35)');
+        halo.addColorStop(1, 'rgba(226,236,255,0)');
+        ctx.fillStyle = halo;
+        ctx.fillRect(moonX - 34, moonY - 34, 68, 68);
+        ctx.fillStyle = '#e7edfb';
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(150,166,196,0.35)';
+        ctx.beginPath();
+        ctx.arc(moonX - 2, moonY - 2, 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(moonX + 2, moonY + 2, 1.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Y?ld?zlar: farkl? parlakl?kta titre?en noktalar.
+        for (var si = 0; si < 46; si += 1) {
+          var sx = (si * 131 + 17) % W;
+          var sy = 4 + ((si * 47 + 9) % 58);
+          var tw = 0.25 + 0.55 * Math.abs(Math.sin(elapsed * 1.4 + si * 0.9));
+          ctx.fillStyle = 'rgba(220,232,255,' + tw.toFixed(2) + ')';
+          ctx.fillRect(sx, sy, si % 9 === 0 ? 2 : 1, si % 9 === 0 ? 2 : 1);
+        }
+
+        // ?ki katmanl? da? sil?eti, farkl? paralaks.
+        [[0.08, '#13243d', 20, 8, 3], [0.18, '#0b1830', 13, 6, 2]].forEach(function (layer) {
+          ctx.fillStyle = layer[1];
+          ctx.beginPath();
+          ctx.moveTo(0, ROAD_TOP);
+          for (var mx = 0; mx <= W; mx += 8) {
+            var mwx = mx + cameraX * layer[0];
+            var my = ROAD_TOP - layer[2] - Math.sin(mwx * 0.012) * layer[3] - Math.sin(mwx * 0.031 + 1.3) * layer[4];
+            ctx.lineTo(mx, my);
+          }
+          ctx.lineTo(W, ROAD_TOP);
+          ctx.closePath();
+          ctx.fill();
+        });
+
+        // Uzak ?ehir: de?i?ken y?kseklikte binalar, ?at?lar ve ???klar.
+        var bSpace = 40;
+        var bPar = 0.3;
+        var bFirst = Math.floor((cameraX * bPar) / bSpace) - 1;
+        for (var bk = bFirst; bk < bFirst + Math.ceil(W / bSpace) + 3; bk += 1) {
+          var bx = bk * bSpace - cameraX * bPar + 5;
+          var bh = 9 + ((bk * 37) % 22);
+          ctx.fillStyle = bk % 3 === 0 ? '#0c1a32' : '#0a162c';
+          ctx.fillRect(bx, ROAD_TOP - 4 - bh, 27, bh + 4);
+          if (bk % 4 === 0) {
+            ctx.fillStyle = '#081326';
+            ctx.fillRect(bx + 4, ROAD_TOP - 7 - bh, 19, 3);
+            ctx.fillRect(bx + 12, ROAD_TOP - 12 - bh, 2, 5);
+          }
+          for (var wy = 0; wy < 4; wy += 1) {
+            for (var wx2 = 0; wx2 < 3; wx2 += 1) {
+              if ((bk + wy * 3 + wx2) % 4 === 0) {
+                ctx.fillStyle = (bk + wx2) % 5 === 0 ? 'rgba(130,205,255,0.42)' : 'rgba(255,204,95,0.34)';
+                ctx.fillRect(bx + 4 + wx2 * 8, ROAD_TOP - 6 - bh + wy * 6, 2, 2);
+              }
+            }
+          }
+        }
+
+        // Pist kenar?ndaki a?a?lar ve yere d??en g?lgeleri.
+        var tSpace = 56;
+        var tPar = 0.55;
+        var tFirst = Math.floor((cameraX * tPar) / tSpace) - 1;
+        for (var tk = tFirst; tk < tFirst + Math.ceil(W / tSpace) + 3; tk += 1) {
+          var tx = tk * tSpace - cameraX * tPar + ((tk * 29) % 15);
+          var th = 13 + ((tk * 17) % 13);
+          ctx.fillStyle = 'rgba(0,0,0,0.22)';
+          ctx.fillRect(Math.round(tx) - 6, ROAD_TOP + 1, 14, 2);
+          drawTree(tx, ROAD_TOP + 2, th, tk % 3 === 0 ? '#2f7a58' : '#1d513b');
+        }
+
+        // Zemin.
+        ctx.fillStyle = '#0a1626';
+        ctx.fillRect(0, ROAD_TOP, W, H - ROAD_TOP);
+
+        // Asfalt: hafif doku ve yama izleri.
+        var asphalt = ctx.createLinearGradient(0, ROAD_TOP + 6, 0, ROAD_BOTTOM - 6);
+        asphalt.addColorStop(0, '#2b3149');
+        asphalt.addColorStop(0.5, '#252b42');
+        asphalt.addColorStop(1, '#20263b');
+        ctx.fillStyle = asphalt;
+        ctx.fillRect(0, ROAD_TOP + 6, W, ROAD_BOTTOM - ROAD_TOP - 12);
+        ctx.fillStyle = 'rgba(255,255,255,0.03)';
+        var texOff = cameraX % 48;
+        for (var tx2 = -48; tx2 < W + 48; tx2 += 48) {
+          ctx.fillRect(tx2 - texOff, ROAD_TOP + 22, 24, 2);
+          ctx.fillRect(tx2 - texOff + 16, ROAD_TOP + 84, 18, 2);
+          ctx.fillRect(tx2 - texOff + 6, ROAD_TOP + 128, 26, 2);
+        }
+        ctx.fillStyle = 'rgba(0,0,0,0.06)';
+        for (var pt = 0; pt < 18; pt += 1) {
+          var px2 = (pt * 97 + 23) % W;
+          ctx.fillRect(px2 - texOff * 0.4, ROAD_TOP + 18 + (pt * 31) % 105, 12, 2);
+        }
+
+        // ?st ve alt kerbler (pist y?n?nde kayar).
+        var curbW = 18;
+        var curbOff = cameraX % (curbW * 2);
+        for (var cx = -curbW * 3; cx < W + curbW * 2; cx += curbW) {
+          var idx = Math.floor((cx + curbOff) / curbW);
+          ctx.fillStyle = idx % 2 === 0 ? '#ff6b7a' : '#eef2ff';
+          ctx.fillRect(cx - curbOff, ROAD_TOP, curbW, 6);
+          ctx.fillRect(cx - curbOff, ROAD_BOTTOM - 6, curbW, 6);
+        }
+
+        // ?erit ay?r?c? ?izgiler ve yans?t?c? ?iviler.
+        [124, 160, 196].forEach(function (ly, li) {
+          var dashW = 26;
+          var dashGap = 18;
+          var total = dashW + dashGap;
+          var off = cameraX % total;
+          for (var dx = -total; dx < W + total; dx += total) {
+            ctx.fillStyle = 'rgba(236,243,255,0.28)';
+            ctx.fillRect(dx - off, ly - 1, dashW, 2);
+          }
+          var studSpace = 88;
+          var studOff = cameraX % studSpace;
+          for (var st = -studSpace; st < W + studSpace; st += studSpace) {
+            ctx.fillStyle = li === 1 ? 'rgba(255,214,140,0.6)' : 'rgba(200,230,255,0.45)';
+            ctx.fillRect(st - studOff, ly - 2, 3, 2);
+          }
+        });
+
+        // Uzak kenar korkuluklar?.
+        ctx.fillStyle = '#39435c';
+        ctx.fillRect(0, ROAD_TOP + 4, W, 2);
+        var railOff = cameraX % 30;
+        for (var rx2 = -30; rx2 < W + 30; rx2 += 30) {
+          ctx.fillStyle = '#252d42';
+          ctx.fillRect(rx2 - railOff, ROAD_TOP + 4, 2, 6);
+        }
+
+        // Ayd?nlatma direkleri ve s?cak ???k havuzlar?.
+        var lampSpace = 190;
+        var lampOff = (cameraX * 0.55) % lampSpace;
+        for (var lx = -lampSpace; lx < W + lampSpace; lx += lampSpace) {
+          var lpx = lx - lampOff;
+          ctx.fillStyle = '#1a2238';
+          ctx.fillRect(lpx, ROAD_TOP - 44, 2, 46);
+          ctx.fillStyle = '#2b3550';
+          ctx.fillRect(lpx - 7, ROAD_TOP - 47, 16, 3);
+          var glow = ctx.createRadialGradient(lpx + 1, ROAD_TOP - 43, 1, lpx + 1, ROAD_TOP - 43, 26);
+          glow.addColorStop(0, 'rgba(255,214,140,0.32)');
+          glow.addColorStop(1, 'rgba(255,214,140,0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(lpx - 26, ROAD_TOP - 68, 54, 54);
+          ctx.fillStyle = '#ffe1a0';
+          ctx.fillRect(lpx - 3, ROAD_TOP - 44, 8, 2);
+        }
+
+        // Yak?n kenar duvar? ve direkler.
+        ctx.fillStyle = '#0d1224';
+        ctx.fillRect(0, ROAD_BOTTOM, W, H - ROAD_BOTTOM);
+        ctx.fillStyle = '#2a3453';
+        ctx.fillRect(0, ROAD_BOTTOM, W, 4);
+        var pSpace = 46;
+        var pOff = cameraX % pSpace;
+        for (var px = -pSpace; px < W + pSpace; px += pSpace) {
+          ctx.fillStyle = '#1b2440';
+          ctx.fillRect(px - pOff, ROAD_BOTTOM + 4, 4, 15);
+          ctx.fillStyle = '#39456b';
+          ctx.fillRect(px - pOff, ROAD_BOTTOM + 4, 4, 2);
+        }
+        ctx.fillStyle = '#071018';
+        ctx.fillRect(0, ROAD_BOTTOM + 24, W, H - ROAD_BOTTOM - 24);
+        var gOff = (cameraX * 0.35) % 34;
+        for (var gx = -34; gx < W + 34; gx += 34) {
+          ctx.fillStyle = gx % 3 === 0 ? '#123326' : '#0e271e';
+          ctx.fillRect(gx - gOff, ROAD_BOTTOM + 30, 9, 2);
+          ctx.fillRect(gx - gOff + 13, ROAD_BOTTOM + 38, 7, 2);
+        }
+
+        // ??k?? ?izgisi.
+        var startX = WORLD_START - cameraX;
+        if (startX > -10 && startX < W + 10) {
+          ctx.fillStyle = 'rgba(238,244,255,0.8)';
+          ctx.fillRect(startX - 2, ROAD_TOP + 6, 4, ROAD_BOTTOM - ROAD_TOP - 12);
+        }
+
+        // Mesafe tabelalar?.
+        drawDistanceSign(WORLD_FINISH - 900, '600 M');
+        drawDistanceSign(WORLD_FINISH - 320, 'SON 250 M');
+
+        // Fini? ?izgisi ve tabelas? yaln?zca yakla??nca g?r?n?r.
+        drawFinish();
+
+        // Trib?n: fini?e yakla??nca sa?dan g?r?n?r.
+        drawStand();
+      }
+      function drawDistanceSign(worldX, text) {
+        var sx = worldX - cameraX;
+        if (sx < -40 || sx > W + 40) return;
+        ctx.fillStyle = '#1b2440';
+        ctx.fillRect(Math.round(sx), ROAD_TOP - 22, 2, 22);
+        ctx.fillStyle = 'rgba(7,10,22,0.85)';
+        ctx.fillRect(Math.round(sx) - 17, ROAD_TOP - 37, 36, 14);
+        ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(Math.round(sx) - 16.5, ROAD_TOP - 36.5, 35, 13);
+        ctx.fillStyle = '#cfd8f2';
+        ctx.font = 'bold 7px "Lucida Console", "Courier New", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, Math.round(sx), ROAD_TOP - 30);
+      }
+
+      function drawFinish() {
+        var fx = WORLD_FINISH - cameraX;
+        if (fx < -110 || fx > W + 110) return;
+        var top = ROAD_TOP + 6;
+        var bottom = ROAD_BOTTOM - 6;
+        var square = 6;
+        for (var sy = top; sy < bottom; sy += square) {
+          for (var col = 0; col < 2; col += 1) {
+            var dark = (Math.floor((sy - top) / square) + col) % 2 === 0;
+            ctx.fillStyle = dark ? '#f4f7ff' : '#151a2c';
+            ctx.fillRect(fx - 6 + col * square, sy, square, Math.min(square, bottom - sy));
+          }
+        }
+
+        // Finiş takı: iki direk ve üst pano.
+        ctx.fillStyle = '#1b2440';
+        ctx.fillRect(fx - 34, 54, 4, ROAD_TOP - 54);
+        ctx.fillRect(fx + 30, 54, 4, ROAD_TOP - 54);
+        ctx.fillStyle = 'rgba(7,10,22,0.92)';
+        ctx.fillRect(fx - 48, 38, 96, 18);
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(fx - 47.5, 38.5, 95, 17);
+        ctx.fillStyle = '#cfd8f2';
+        ctx.font = 'bold 9px "Lucida Console", "Courier New", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('FİNİŞ', fx, 47);
+        ctx.fillStyle = '#ff6b7a';
+        ctx.fillRect(fx - 48, 38, 10, 4);
+        ctx.fillRect(fx + 38, 52, 10, 4);
+        ctx.fillStyle = '#eef2ff';
+        ctx.fillRect(fx - 48, 42, 10, 2);
+        ctx.fillRect(fx + 38, 50, 10, 2);
+      }
+
+      function drawStand() {
+        var sx = WORLD_FINISH - 320 - cameraX;
+        if (sx < -150 || sx > W + 150) return;
+        ctx.fillStyle = '#0f1730';
+        ctx.fillRect(sx, 56, 118, 6);
+        ctx.fillStyle = '#1b2540';
+        ctx.fillRect(sx + 4, 62, 110, 24);
+        ctx.fillStyle = '#2c3a5e';
+        ctx.fillRect(sx + 4, 54, 110, 3);
+        var crowd = ['#ff6b7a', '#ffc857', '#33e3c4', '#b388ff', '#eef2ff'];
+        for (var cr = 0; cr < 2; cr += 1) {
+          for (var cc = 0; cc < 13; cc += 1) {
+            ctx.fillStyle = crowd[(cr * 5 + cc * 3) % crowd.length];
+            ctx.fillRect(sx + 10 + cc * 8, 66 + cr * 10, 4, 4);
+          }
+        }
+        ctx.fillStyle = '#1b2440';
+        ctx.fillRect(sx + 10, 86, 3, 12);
+        ctx.fillRect(sx + 105, 86, 3, 12);
+      }
+
+      function drawWheel(x, spin) {
+        var wy = 7;
+        // Lastık: koyu yan duvar ve hafif üst ışık.
+        var tire = ctx.createRadialGradient(x - 2, wy - 2, 0.5, x, wy, 7.6);
+        tire.addColorStop(0, '#242b3c');
+        tire.addColorStop(0.65, '#0c101a');
+        tire.addColorStop(1, '#04060b');
+        ctx.fillStyle = tire;
+        ctx.beginPath();
+        ctx.arc(x, wy, 7.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Diş deseni tekerlek döndükçe kayar.
+        ctx.strokeStyle = 'rgba(150,162,190,0.28)';
+        ctx.lineWidth = 1;
+        for (var t = 0; t < 12; t += 1) {
+          var ta = t * Math.PI / 6 + spin;
+          ctx.beginPath();
+          ctx.moveTo(x + Math.cos(ta) * 6.5, wy + Math.sin(ta) * 6.5);
+          ctx.lineTo(x + Math.cos(ta) * 7.4, wy + Math.sin(ta) * 7.4);
+          ctx.stroke();
+        }
+
+        // Yan duvar halkası ve metalik jant.
+        ctx.strokeStyle = '#333d55';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(x, wy, 5.6, 0, Math.PI * 2);
+        ctx.stroke();
+        var rim = ctx.createRadialGradient(x - 1.6, wy - 1.6, 0.4, x, wy, 5.3);
+        rim.addColorStop(0, '#e6edfa');
+        rim.addColorStop(0.55, '#909db8');
+        rim.addColorStop(1, '#46516b');
+        ctx.fillStyle = rim;
+        ctx.beginPath();
+        ctx.arc(x, wy, 5.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Fren diski, göbek ve dönen kollar.
+        ctx.fillStyle = '#39435c';
+        ctx.beginPath();
+        ctx.arc(x, wy, 3.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#dbe4f5';
+        ctx.lineWidth = 1.2;
+        for (var s = 0; s < 5; s += 1) {
+          var sa = s * (Math.PI * 2 / 5) + spin;
+          ctx.beginPath();
+          ctx.moveTo(x + Math.cos(sa) * 1.3, wy + Math.sin(sa) * 1.3);
+          ctx.lineTo(x + Math.cos(sa) * 3.5, wy + Math.sin(sa) * 3.5);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#2b3348';
+        ctx.beginPath();
+        ctx.arc(x, wy, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.4)';
+        ctx.beginPath();
+        ctx.arc(x - 1.3, wy - 1.5, 1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawCarShape(car, spin) {
+        // Alt g?lge ve ?asi.
+        ctx.fillStyle = 'rgba(0,0,0,0.32)';
+        ctx.beginPath();
+        ctx.ellipse(0, 12, 23, 3, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Tekerlekler g?vdenin arkas?nda d?ner.
+        drawWheel(-12, spin);
+        drawWheel(12, spin);
+
+        ctx.fillStyle = '#0d1220';
+        ctx.beginPath();
+        ctx.moveTo(-22, 5);
+        ctx.lineTo(-19, 10);
+        ctx.lineTo(18, 10);
+        ctx.lineTo(22, 5);
+        ctx.lineTo(21, 1);
+        ctx.lineTo(-21, 1);
+        ctx.closePath();
+        ctx.fill();
+
+        // Boya: ?stten ayd?nl?k, alta do?ru koyula?an gradyan.
+        var paint = ctx.createLinearGradient(0, -11, 0, 9);
+        paint.addColorStop(0, car.trim);
+        paint.addColorStop(0.16, car.body);
+        paint.addColorStop(0.6, car.body);
+        paint.addColorStop(1, car.dark);
+        ctx.fillStyle = paint;
+        ctx.beginPath();
+        ctx.moveTo(-21, 1);
+        ctx.lineTo(-18, -3);
+        ctx.lineTo(-9, -5);
+        ctx.lineTo(1, -4);
+        ctx.lineTo(9, -1);
+        ctx.lineTo(20, 0);
+        ctx.lineTo(21, 5);
+        ctx.lineTo(18, 8);
+        ctx.lineTo(-18, 8);
+        ctx.lineTo(-21, 5);
+        ctx.closePath();
+        ctx.fill();
+
+        // Tekerlek kemerleri g?vdeyi keser.
+        [-12, 12].forEach(function (wx) {
+          ctx.strokeStyle = '#090d17';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.arc(wx, 7, 8.4, Math.PI, Math.PI * 2);
+          ctx.stroke();
+          ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(wx, 7, 9.5, Math.PI, Math.PI * 2);
+          ctx.stroke();
+        });
+
+        // Kaput ve bel hatt? ???k ?eritleri.
+        ctx.fillStyle = 'rgba(255,255,255,0.2)';
+        ctx.fillRect(-16, -2, 24, 1);
+        ctx.fillStyle = 'rgba(255,255,255,0.26)';
+        ctx.fillRect(10, 0, 8, 1);
+        ctx.fillStyle = 'rgba(0,0,0,0.16)';
+        ctx.fillRect(-18, 7, 36, 1);
+
+        // Kap? ?izgisi ve kolu.
+        ctx.strokeStyle = 'rgba(0,0,0,0.28)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(-3, -2);
+        ctx.lineTo(-3, 7);
+        ctx.stroke();
+        ctx.fillStyle = car.trim;
+        ctx.fillRect(1, 2, 4, 1);
+        ctx.fillStyle = 'rgba(0,0,0,0.35)';
+        ctx.fillRect(1, 3, 4, 1);
+
+        // Tavan ve camlar: cam gradyan? + ?apraz yans?ma.
+        ctx.fillStyle = car.trim;
+        ctx.beginPath();
+        ctx.moveTo(-13, -4);
+        ctx.lineTo(-9, -10);
+        ctx.lineTo(2, -10);
+        ctx.lineTo(10, -2);
+        ctx.lineTo(9, -1);
+        ctx.lineTo(-12, -3);
+        ctx.closePath();
+        ctx.fill();
+
+        var glass = ctx.createLinearGradient(0, -10, 0, -3);
+        glass.addColorStop(0, '#163a56');
+        glass.addColorStop(1, '#061826');
+        ctx.fillStyle = glass;
+        ctx.beginPath();
+        ctx.moveTo(-10, -5);
+        ctx.lineTo(-7, -9);
+        ctx.lineTo(-1, -9);
+        ctx.lineTo(-1, -4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(0, -4);
+        ctx.lineTo(1, -9);
+        ctx.lineTo(3, -9);
+        ctx.lineTo(8, -3);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(190,235,255,0.4)';
+        ctx.beginPath();
+        ctx.moveTo(-8, -8);
+        ctx.lineTo(-4, -8);
+        ctx.lineTo(-7, -5);
+        ctx.lineTo(-10, -5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.72)';
+        ctx.fillRect(-8, -8, 2, 2);
+        ctx.fillStyle = 'rgba(190,235,255,0.3)';
+        ctx.fillRect(2, -8, 4, 2);
+
+        // B s?tunu ve ayna.
+        ctx.fillStyle = '#0b1420';
+        ctx.fillRect(-1, -9, 1, 5);
+        ctx.fillStyle = car.dark;
+        ctx.fillRect(8, -3, 2, 1);
+        ctx.fillStyle = car.trim;
+        ctx.fillRect(9, -4, 3, 2);
+
+        // Spoyler ve egzoz.
+        ctx.fillStyle = car.dark;
+        ctx.fillRect(-23, -5, 6, 2);
+        ctx.fillStyle = '#505a73';
+        ctx.fillRect(-24, 4, 3, 2);
+        ctx.fillStyle = 'rgba(255,120,80,0.35)';
+        ctx.fillRect(-26, 4, 3, 1);
+
+        // Far/stop ???klar? ve hafif ???k huzmesi.
+        var beam = ctx.createLinearGradient(18, 0, 31, 0);
+        beam.addColorStop(0, 'rgba(255,240,180,0.28)');
+        beam.addColorStop(1, 'rgba(255,240,180,0)');
+        ctx.fillStyle = beam;
+        ctx.beginPath();
+        ctx.moveTo(20, 0);
+        ctx.lineTo(31, -2);
+        ctx.lineTo(31, 5);
+        ctx.lineTo(20, 3);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#fff6c9';
+        ctx.fillRect(18, 1, 3, 3);
+        ctx.fillStyle = '#ffd970';
+        ctx.fillRect(17, 2, 1, 2);
+        ctx.fillStyle = '#ff4d5e';
+        ctx.fillRect(-21, 1, 2, 4);
+        ctx.fillStyle = 'rgba(255,77,94,0.45)';
+        ctx.fillRect(-23, 2, 2, 2);
+
+        if (car.isPlayer) {
+          ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(-23.5, -10.5, 46, 21);
+        }
+      }
+      function drawNameTag(car, pos, scale) {
+        var label = car.name.slice(0, 12);
+        var tagY = Math.max(8, Math.round(pos.y - 13 * scale - 10));
+        var stemTop = tagY + 5;
+        var stemBottom = pos.y - 8 * scale;
+        if (stemBottom > stemTop + 1) {
+          ctx.fillStyle = car.isPlayer ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.25)';
+          ctx.fillRect(Math.round(pos.x), stemTop, 1, Math.round(stemBottom - stemTop));
+        }
+        ctx.font = 'bold 7px "Lucida Console", "Courier New", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        var width = ctx.measureText(label).width;
+        var left = Math.round(pos.x - width / 2 - 3);
+        ctx.fillStyle = 'rgba(6,9,20,0.85)';
+        ctx.fillRect(left, tagY - 5, Math.round(width) + 6, 10);
+        ctx.strokeStyle = car.isPlayer ? 'rgba(255,255,255,0.8)' : car.body;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(left + 0.5, tagY - 4.5, Math.round(width) + 5, 9);
+        ctx.fillStyle = car.isPlayer ? '#ffffff' : car.body;
+        ctx.fillText(label, pos.x, tagY);
+      }
+
+      function drawCar(car) {
+        var pos = project(car.disp, car.lane);
+        var scale = carScale(car.lane);
+        var spin = car.disp * (WORLD_FINISH - WORLD_START) / 7.6;
+
+        var shade = ctx.createRadialGradient(pos.x + 1, pos.y + 12 * scale, 1, pos.x + 1, pos.y + 12 * scale, 24 * scale);
+        shade.addColorStop(0, 'rgba(0,0,0,0.42)');
+        shade.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = shade;
+        ctx.beginPath();
+        ctx.ellipse(pos.x + 1, pos.y + 12 * scale, 24 * scale, 4.5 * scale, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(pos.x, pos.y);
+        ctx.scale(scale, scale);
+        drawCarShape(car, spin);
+        ctx.restore();
+      }
+
+      function drawCarTag(car) {
+        drawNameTag(car, project(car.disp, car.lane), carScale(car.lane));
+      }
+
+      function drawSpeedometer() {
+        var cx = W - 39;
+        var cy = 260;
+        var r = 27;
+        var fraction = Math.max(0, Math.min(1, speed / MAX_SPEED));
+
+        ctx.fillStyle = 'rgba(6,9,20,0.92)';
+        ctx.beginPath();
+        ctx.arc(cx, cy, r + 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#39425f';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r + 4, 0, Math.PI * 2);
+        ctx.stroke();
+
+        var begin = Math.PI * 0.78;
+        var sweep = Math.PI * 1.44;
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#252c42';
+        ctx.beginPath();
+        ctx.arc(cx, cy, r - 3, begin, begin + sweep);
+        ctx.stroke();
+
+        for (var i = 0; i <= 10; i += 1) {
+          var ratio = i / 10;
+          var angle = begin + sweep * ratio;
+          var major = i % 2 === 0;
+          var inner = r - (major ? 12 : 9);
+          var outer = r - 6;
+          ctx.strokeStyle = ratio < 0.6 ? '#33e3c4' : (ratio < 0.82 ? '#ffc857' : '#ff5d5d');
+          ctx.lineWidth = major ? 2 : 1;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(angle) * inner, cy + Math.sin(angle) * inner);
+          ctx.lineTo(cx + Math.cos(angle) * outer, cy + Math.sin(angle) * outer);
+          ctx.stroke();
+        }
+
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#ff5d5d';
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(
+          cx + Math.cos(begin + sweep * fraction) * (r - 10),
+          cy + Math.sin(begin + sweep * fraction) * (r - 10)
+        );
+        ctx.stroke();
+        ctx.fillStyle = '#ff5d5d';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        var kmh = Math.round(fraction * KMH_MAX);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#eef4ff';
+        ctx.font = 'bold 14px "Lucida Console", "Courier New", monospace';
+        ctx.fillText(String(kmh), cx, cy + 11);
+        ctx.fillStyle = '#7f8aa8';
+        ctx.font = '6px "Lucida Console", "Courier New", monospace';
+        ctx.fillText('KM/SA', cx, cy + 21);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = 'rgba(127,138,168,0.9)';
+        if (mode === 'online' && currentRoom) {
+          ctx.fillText('ODA ' + currentRoom, 8, H - 8);
+        } else {
+          ctx.fillText(speed > 0.001 ? 'GAZ' : 'BEKLE', 8, H - 8);
+        }
+      }
+
+      function drawCenterFlash(text) {
+        ctx.fillStyle = 'rgba(11,16,32,0.82)';
+        ctx.fillRect(W / 2 - 62, H / 2 - 32, 124, 38);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 18px "Courier New", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, W / 2, H / 2 - 13);
+      }
+
+      function drawScene() {
+        updateCamera();
+        drawTrack();
+
+        var ordered = cars.slice().sort(function (a, b) { return a.lane - b.lane; });
+        ordered.forEach(drawCar);
+        ordered.forEach(drawCarTag);
+
+        if (state === 'racing' && startFlash > 0) {
+          drawCenterFlash('YAZ!');
+        }
+
+        drawSpeedometer();
+      }
+
+      function buildRaceText(seedText) {
+        textSeed = seedText ? seedFrom(seedText) : Math.floor(Math.random() * 0x7fffffff);
+        raceText = '';
+        typedFlags = {};
+        appendText();
+      }
+
+      function appendText() {
+        var startIndex = raceText ? 0 : (textSeed % STORY_PARAGRAPHS.length);
+        if (raceText && STORY_PARAGRAPHS.length > 1) {
+          var currentLine = raceText.split('\n').filter(function (line) { return line.trim(); }).pop() || '';
+          for (var i = 0; i < STORY_PARAGRAPHS.length; i += 1) {
+            var clean = STORY_PARAGRAPHS[i].replace(/[.,;:!?'']/g, ' ').replace(/\s+/g, ' ').trim();
+            if (currentLine.slice(-60) === clean.slice(-60)) {
+              startIndex = (i + 1) % STORY_PARAGRAPHS.length;
+              break;
+            }
+          }
+        }
+        var pool = [];
+        for (var j = 0; j < STORY_PARAGRAPHS.length; j += 1) {
+          var src = STORY_PARAGRAPHS[(startIndex + j) % STORY_PARAGRAPHS.length];
+          pool.push(src.replace(/[.,;:!?'']/g, ' ').replace(/\s+/g, ' ').trim());
+        }
+        raceText += (raceText ? ' ' : '') + pool.join(' ');
+        textSeed = (Math.imul(textSeed, 1664525) + 1013904223) >>> 0;
+        if (!textSeed) textSeed = 1;
+      }
+
+      function renderWord() {
+        while (els.wordLine.firstChild) els.wordLine.removeChild(els.wordLine.firstChild);
+
+        if (state === 'idle' || !raceText) {
+          var idle = document.createElement('span');
+          idle.className = 'rest';
+          idle.textContent = 'Yarış başlayınca metin burada akacak.';
+          els.wordLine.appendChild(idle);
+          return;
+        }
+
+        if (textPos > raceText.length - VIEW_CHARS - 2) {
+          appendText();
+        }
+
+        var start = Math.max(0, textPos - TEXT_LEAD);
+        var chunk = raceText.slice(start, start + VIEW_CHARS);
+        var rel = textPos - start;
+
+        var doneText = chunk.slice(0, rel);
+        for (var i = 0; i < doneText.length; i += 1) {
+          var doneChar = document.createElement('span');
+          var flag = typedFlags[start + i];
+          doneChar.className = flag && flag.correct === false ? 'bad' : 'done';
+          doneChar.textContent = doneText.charAt(i);
+          els.wordLine.appendChild(doneChar);
+        }
+
+        var cursor = document.createElement('span');
+        cursor.className = 'cursor';
+        var target = chunk.charAt(rel);
+        cursor.textContent = target === ' ' || target === '' ? '\u00a0' : target;
+        els.wordLine.appendChild(cursor);
+
+        var rest = document.createElement('span');
+        rest.className = 'rest';
+        rest.textContent = chunk.slice(rel + 1);
+        els.wordLine.appendChild(rest);
+      }
+
+      function updateLiveWpm() {
+        var wpm = 0;
+        if (state === 'racing' && elapsed > 0.6) {
+          wpm = Math.round((correctChars / 5) / (elapsed / 60));
+        }
+        if (wpm !== lastLiveWpm) {
+          lastLiveWpm = wpm;
+          els.liveWpm.textContent = String(wpm);
+        }
+      }
+
+      function updateWordSide() {
+        els.wordsDone.textContent = String(wordsCompleted);
+        els.errorCount.textContent = String(errors);
+        updateLiveWpm();
+      }
+
+      function flashWordPanel(kind) {
+        els.wordPanel.classList.remove('is-error', 'is-hit');
+        void els.wordPanel.offsetWidth;
+        els.wordPanel.classList.add(kind);
+        clearTimeout(shakeTimer);
+        shakeTimer = setTimeout(function () {
+          els.wordPanel.classList.remove('is-error', 'is-hit');
+        }, 220);
+      }
+
+      function normalizeChar(ch) {
+        try { return ch.toLocaleLowerCase('tr-TR'); } catch (error) { return ch.toLowerCase(); }
+      }
+
+      function handleChar(raw) {
+        if (state !== 'racing') return;
+        if (!raw || raw.length !== 1) return;
+        if (!raceText) return;
+        if (textPos >= raceText.length) appendText();
+        var target = raceText.charAt(textPos);
+        if (!target) return;
+
+        if (normalizeChar(raw) === normalizeChar(target)) {
+          typedFlags[textPos] = { correct: true, space: target === ' ' };
+          textPos += 1;
+          correctChars += 1;
+          speed = Math.min(MAX_SPEED, speed + CHAR_IMPULSE);
+          if (target === ' ') {
+            wordsCompleted += 1;
+            speed = Math.min(MAX_SPEED, speed + WORD_BONUS);
+            wordFlash = 0.2;
+            flashWordPanel('is-hit');
+          }
+          renderWord();
+          updateWordSide();
+        } else {
+          errors += 1;
+          typedFlags[textPos] = { correct: false };
+          textPos += 1;
+          speed = Math.max(0, speed - ERROR_PENALTY);
+          flashWordPanel('is-error');
+          renderWord();
+          updateWordSide();
+        }
+      }
+
+      function undoChar() {
+        if (state !== 'racing' || textPos <= 0) return;
+        var index = textPos - 1;
+        var flag = typedFlags[index];
+        if (flag && flag.correct) {
+          if (correctChars > 0) correctChars -= 1;
+          if (flag.space && wordsCompleted > 0) wordsCompleted -= 1;
+        }
+        delete typedFlags[index];
+        textPos = index;
+        renderWord();
+        updateWordSide();
+      }
+
+      function focusTypeField() {
+        try { els.typeField.focus({ preventScroll: true }); } catch (error) {
+          try { els.typeField.focus(); } catch (inner) { /* odaklanamadı */ }
+        }
+      }
+
+      function startRace(raceMode, force, seedText) {
+        if (raceMode) mode = raceMode;
+        if (mode === 'online' && !force && roster.size < 2) {
+          setOnlineStatus('En az 2 oyuncu gerekli.', 'error');
+          return;
+        }
+        if (mode === 'online') {
+          roster.forEach(function (entry) {
+            entry.progress = 0;
+            entry.finish = null;
+          });
+        }
+        resetRaceCars();
+        state = 'countdown';
+        countdown = 3;
+        countdownShown = 0;
+        elapsed = 0;
+        startFlash = 0;
+        lastHud = -1;
+        lastLiveWpm = 0;
+        buildRaceText(seedText);
+        textPos = 0;
+        correctChars = 0;
+        errors = 0;
+        wordsCompleted = 0;
+        speed = 0;
+        if (player) player.speed = 0;
+        els.state.textContent = 'Geri sayım';
+        els.liveWpm.textContent = '0';
+        updateWordSide();
+        renderWord();
+        showOverlay({ kicker: 'HAZIR OL', big: '3', note: 'Geri sayım bitince akan metni yazmaya başla.', start: false, again: false });
+        focusTypeField();
+        ensureLoop();
+      }
+
+      function ensureLoop() {
+        if (!rafId) {
+          lastFrame = performance.now();
+          rafId = requestAnimationFrame(loop);
+        }
+      }
+
+      function loop(now) {
+        rafId = 0;
+        var dt = Math.min(Math.max((now - lastFrame) / 1000, 0), 0.05);
+        lastFrame = now;
+
+        if (state === 'countdown') {
+          countdown -= dt;
+          if (countdown <= 0) {
+            state = 'racing';
+            elapsed = 0;
+            startFlash = 0.8;
+            if (mode === 'online') {
+              // Geri sayım sırasında gelen oyuncular da pistte görünsün.
+              cars = buildOnlineCars();
+              player = findPlayerCar();
+            }
+            els.state.textContent = 'Yarış · 0,0 sn';
+            hideOverlay();
+            focusTypeField();
+            if (mode === 'online') {
+              publishState(true);
+            }
+          } else {
+            var shown = Math.ceil(countdown);
+            if (shown !== countdownShown) {
+              countdownShown = shown;
+              els.big.textContent = String(shown);
+              els.note.textContent = shown > 2 ? 'Hazır ol!' : 'Metin geliyor...';
+            }
+          }
+        } else if (state === 'racing') {
+          updateRace(dt);
+        }
+
+        drawScene();
+
+        if (state === 'countdown' || state === 'racing') {
+          rafId = requestAnimationFrame(loop);
+        }
+      }
+
+      function updateRace(dt) {
+        elapsed += dt;
+        if (startFlash > 0) startFlash = Math.max(0, startFlash - dt);
+        if (wordFlash > 0) wordFlash = Math.max(0, wordFlash - dt);
+
+        speed = Math.max(0, speed * Math.max(0, 1 - FRICTION * dt));
+        if (player) {
+          player.speed = speed;
+          player.progress = Math.min(1, player.progress + speed * dt);
+          player.disp = player.progress;
+        }
+
+        cars.forEach(function (car) {
+          if (car.isPlayer) return;
+          if (mode === 'online') {
+            var target = Math.min(1, Math.max(0, car.progress));
+            car.disp += (target - car.disp) * Math.min(1, 5 * dt);
+            if (car.finish !== null) car.disp = 1;
+            return;
+          }
+          if (car.progress >= 1) {
+            if (car.finish === null) car.finish = elapsed;
+            car.disp = 1;
+            return;
+          }
+
+          // Botlar senin hızına bakmaz: ortalama bir insanın yazma temposunda
+          // sabit ilerlerler. Hızlı yazarsan öne geçersin, yavaş kalırsan
+          // seni geçerler; aralarındaki küçük farklar temponun etrafındaki
+          // doğal dalgalanmayı temsil eder.
+          var lane = Math.max(0, Math.min(2, car.lane));
+          var base = BOT_PACE * BOT_FACTOR[lane];
+          base *= 1 + Math.sin((elapsed + car.offset) * 1.5) * 0.05;
+          if (elapsed < BOT_GRACE) base = 0;
+          base = Math.max(0, Math.min(MAX_SPEED * 0.95, base));
+          car.speed += (base - car.speed) * Math.min(1, 2 * dt);
+          car.progress = Math.min(1, car.progress + car.speed * dt);
+          car.disp = car.progress;
+          if (car.progress >= 1 && car.finish === null) car.finish = elapsed;
+        });
+
+        if (elapsed - lastHud >= 0.1) {
+          lastHud = elapsed;
+          els.state.textContent = 'Yarış · ' + elapsed.toFixed(1).replace('.', ',') + ' sn';
+          updateLiveWpm();
+          els.speedOut.textContent = Math.round((speed / MAX_SPEED) * KMH_MAX) + ' km/sa';
+          if (mode === 'online') publishState(false);
+        }
+
+        if (player && player.progress >= 1) {
+          player.finish = elapsed;
+          endRace(false);
+        } else if (elapsed >= RACE_LIMIT) {
+          endRace(true);
+        }
+      }
+
+      function standings() {
+        return cars.slice().sort(function (a, b) {
+          var af = a.finish === null ? Infinity : a.finish;
+          var bf = b.finish === null ? Infinity : b.finish;
+          if (af !== bf) return af - bf;
+          return b.progress - a.progress;
+        });
+      }
+
+      function endRace(timedOut) {
+        state = 'finished';
+        if (player && player.finish === null && player.progress >= 1) player.finish = elapsed;
+        var order = standings();
+        var rank = order.indexOf(player) + 1;
+        var finished = player && player.progress >= 0.999;
+        var seconds = finished ? player.finish : elapsed;
+
+        var stats = readStats();
+        var previousBest = stats.best;
+        stats.races += 1;
+        stats.words += wordsCompleted;
+        stats.errors += errors;
+        stats.history.unshift({
+          rank: rank,
+          finished: finished,
+          seconds: finished ? Math.round(seconds * 1000) : 0,
+          mode: mode,
+          date: new Date().toLocaleDateString('tr-TR'),
+          ts: Date.now()
+        });
+        stats.history = stats.history.slice(0, 20);
+        var newBest = false;
+        if (finished) {
+          var ms = Math.round(seconds * 1000);
+          if (!stats.best || ms < stats.best) {
+            stats.best = ms;
+            newBest = true;
+          }
+          if (rank === 1) stats.wins += 1;
+        }
+        writeStats(stats);
+        updateStatsUI();
+
+        var wpm = finished && seconds > 0 ? Math.round((correctChars / 5) / (seconds / 60)) : 0;
+        var attempts = correctChars + errors;
+        var accuracy = attempts ? Math.round((correctChars / attempts) * 100) : 100;
+
+        var note;
+        if (!finished) {
+          els.state.textContent = 'Bitti';
+          note = 'Süre doldu, bitişe ulaşamadın. ' + wordsCompleted + ' kelime yazdın; doğruluk %' + accuracy + '. Düzenli yazmayı dene.';
+          showOverlay({ kicker: 'YARIŞ BİTTİ', big: rank + '.', note: note, start: false, again: true, againLabel: mode === 'online' ? 'Lobiye Dön' : 'Tekrar Yarış' });
+        } else if (rank === 1) {
+          els.state.textContent = '1. · ' + seconds.toFixed(1).replace('.', ',') + ' sn';
+          note = 'Birinci oldun! Süren: ' + seconds.toFixed(1).replace('.', ',') + ' sn · ' + wpm + ' kelime/dk · %' + accuracy + ' doğruluk';
+          if (newBest) note += ' · Yeni en iyi süren!';
+          showOverlay({ kicker: 'KAZANDIN', big: '1.', note: note, start: false, again: true, againLabel: mode === 'online' ? 'Lobiye Dön' : 'Tekrar Yarış' });
+        } else {
+          els.state.textContent = rank + '. · ' + seconds.toFixed(1).replace('.', ',') + ' sn';
+          note = 'Bitişi ' + rank + '. sırada geçtin. Süren: ' + seconds.toFixed(1).replace('.', ',') + ' sn · ' + wpm + ' kelime/dk · %' + accuracy + ' doğruluk';
+          if (newBest) note += ' · Yeni en iyi süren!';
+          showOverlay({ kicker: 'YARIŞ BİTTİ', big: rank + '.', note: note, start: false, again: true, againLabel: mode === 'online' ? 'Lobiye Dön' : 'Tekrar Yarış' });
+        }
+
+        if (mode === 'online') publishState(true);
+        drawScene();
+        try { els.typeField.blur(); } catch (error) { /* yok say */ }
+      }
+
+      function showOverlay(options) {
+        els.kicker.textContent = options.kicker || '';
+        els.big.textContent = options.big || '';
+        els.note.textContent = options.note || '';
+        els.start.hidden = !options.start;
+        els.again.hidden = !options.again;
+        if (options.startLabel) els.start.textContent = options.startLabel;
+        if (options.againLabel) els.again.textContent = options.againLabel;
+        els.overlay.classList.toggle('is-finished', !!options.again);
+        els.overlay.hidden = false;
+      }
+
+      function hideOverlay() {
+        els.overlay.hidden = true;
+      }
+
+      function showIdleOverlay() {
+        if (mode === 'bots') {
+          showOverlay({
+            kicker: 'PIXEL YARIŞ',
+            big: 'Hazır?',
+            note: '3 saniyelik geri sayımdan sonra akan metni yazmaya başla. Doğru harfler arabanı hızlandırır.',
+            start: true,
+            again: false,
+            startLabel: 'Yarışa Başla'
+          });
+        } else if (currentRoom) {
+          showOverlay({
+            kicker: 'ONLINE ODA',
+            big: currentRoom,
+            note: roster.size + ' oyuncu bağlı. Oda sahibi yarışı başlatabilir.',
+            start: false,
+            again: false
+          });
+        } else {
+          showOverlay({
+            kicker: 'ONLINE ODA',
+            big: 'Online',
+            note: 'Aşağıdaki panelden oda oluştur veya 4 karakterlik oda koduyla katıl. En az 2 oyuncu gerekir.',
+            start: false,
+            again: false
+          });
+        }
+      }
+
+      function backToLobby() {
+        state = 'idle';
+        resetPreviewCars();
+        textPos = 0;
+        correctChars = 0;
+        errors = 0;
+        wordsCompleted = 0;
+        speed = 0;
+        elapsed = 0;
+        raceText = '';
+        updateWordSide();
+        renderWord();
+        if (mode === 'online') updateOnlinePreview();
+        showIdleOverlay();
+        drawScene();
+      }
+
+      function resetPreviewCars() {
+        if (mode === 'online') {
+          updateOnlinePreview();
+        } else {
+          cars = buildBotCars();
+          player = findPlayerCar();
+        }
+        if (player) {
+          player.progress = 0;
+          player.disp = 0;
+          player.speed = 0;
+          player.finish = null;
+        }
+      }
+
+      // ---- Online oda (ücretsiz genel MQTT aktarıcısı) ----
+      var BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+      var TOPIC_PREFIX = 'hizliyaz/race/v1/';
+      var CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      var playerId = 'p' + Math.random().toString(36).slice(2, 9);
+      var relay = null;
+      var roster = new Map();
+      var currentRoom = null;
+      var myJoinEpoch = 0;
+      var rosterTimer = 0;
+      var pruneTimer = 0;
+      var lastStartId = '';
+      var lastPingAt = 0;
+      var pendingJoinReplies = {};
+
+      function randomCode() {
+        var code = '';
+        for (var i = 0; i < 4; i += 1) {
+          code += CODE_ALPHABET.charAt(Math.floor(Math.random() * CODE_ALPHABET.length));
+        }
+        return code;
+      }
+
+      function sanitizeRoomCode(value) {
+        return String(value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+      }
+
+      function setOnlineStatus(text, tone) {
+        els.onlineStatus.textContent = text;
+        els.onlineStatus.className = 'online-status' + (tone ? ' is-' + tone : '');
+      }
+
+      function encodeLength(length) {
+        var bytes = [];
+        do {
+          var digit = length % 128;
+          length = Math.floor(length / 128);
+          if (length > 0) digit |= 0x80;
+          bytes.push(digit);
+        } while (length > 0);
+        return bytes;
+      }
+
+      function encodeString(text) {
+        var bytes = new TextEncoder().encode(text);
+        return [bytes.length >> 8, bytes.length & 255].concat(Array.prototype.slice.call(bytes));
+      }
+
+      function makePacket(type, body) {
+        return new Uint8Array([type].concat(encodeLength(body.length), body));
+      }
+
+      function Relay(topic) {
+        this.topic = topic;
+        this.socket = null;
+        this.connected = false;
+        this.closedByUser = false;
+        this.urlIndex = 0;
+        this.attempts = 0;
+        this.pingTimer = 0;
+        this.packetId = 1;
+        this.connectTimer = 0;
+        this.open();
+      }
+
+      Relay.prototype.open = function () {
+        if (this.closedByUser) return;
+        var self = this;
+        var url = BROKERS[this.urlIndex % BROKERS.length];
+        this.url = url;
+        var socket;
+        try { socket = new WebSocket(url, 'mqtt'); } catch (error) { this.failover(); return; }
+        this.socket = socket;
+        socket.binaryType = 'arraybuffer';
+
+        this.connectTimer = setTimeout(function () {
+          if (!self.connected) {
+            try { socket.close(); } catch (error) { /* yok say */ }
+          }
+        }, 9000);
+
+        socket.onopen = function () {
+          var clientId = 'hy' + Math.random().toString(36).slice(2, 10);
+          var body = [0, 4].concat(Array.from(new TextEncoder().encode('MQTT')), [4, 2, 0, 30]).concat(encodeString(clientId));
+          socket.send(makePacket(0x10, body));
+        };
+
+        socket.onmessage = function (event) {
+          var data = new Uint8Array(event.data);
+          window.__mqtt = window.__mqtt || { types: {}, sent: 0, last: '', lastSent: '' };
+          window.__mqtt.frames = (window.__mqtt.frames || 0) + 1;
+          window.__mqtt.lastFrameBytes = Array.prototype.slice.call(data.subarray(0, 40));
+          window.__mqtt.lastFrameLen = data.length;
+          var index = 0;
+          while (index < data.length) {
+            var type = data[index];
+            index += 1;
+            var multiplier = 1;
+            var length = 0;
+            var digit;
+            do {
+              digit = data[index];
+              index += 1;
+              length += (digit & 127) * multiplier;
+              multiplier *= 128;
+            } while (digit & 128);
+            var body = data.subarray(index, index + length);
+            index += length;
+
+            var packetType = type >> 4;
+            window.__mqtt = window.__mqtt || { types: {}, sent: 0, last: '', lastSent: '' };
+            window.__mqtt.types[packetType] = (window.__mqtt.types[packetType] || 0) + 1;
+            window.__mqtt.lastTypeByte = type;
+            window.__mqtt.lastLen = length;
+            window.__mqtt.lastBodyHead = Array.prototype.slice.call(body.subarray(0, 26));
+            if (packetType === 2) {
+              self.connected = true;
+              self.attempts = 0;
+              clearTimeout(self.connectTimer);
+              self.subscribe();
+              self.startPing();
+              if (typeof self.onOpen === 'function') self.onOpen();
+            } else if (packetType === 3) {
+              var topicLength = (body[0] << 8) | body[1];
+              var payload = new TextDecoder().decode(body.subarray(2 + topicLength));
+              window.__mqtt.last = payload;
+              window.__mqtt.lastAt = Date.now();
+              if (typeof self.onMessage === 'function') self.onMessage(payload);
+            }
+          }
+        };
+
+        socket.onerror = function () { /* kapanış yakalanır */ };
+
+        socket.onclose = function () {
+          clearTimeout(self.connectTimer);
+          clearInterval(self.pingTimer);
+          var wasConnected = self.connected;
+          self.connected = false;
+          if (self.closedByUser) return;
+          if (!wasConnected) self.urlIndex += 1;
+          self.attempts += 1;
+          if (self.attempts <= 4) {
+            setTimeout(function () { self.open(); }, Math.min(4000, 400 * self.attempts));
+          } else if (typeof self.onFail === 'function') {
+            self.onFail();
+          }
+        };
+      };
+
+      Relay.prototype.subscribe = function () {
+        var packetId = this.packetId = (this.packetId + 1) & 0xffff;
+        var body = [packetId >> 8, packetId & 255].concat(encodeString(this.topic), [0]);
+        this.socket.send(makePacket(0x82, body));
+      };
+
+      Relay.prototype.startPing = function () {
+        var self = this;
+        clearInterval(this.pingTimer);
+        this.pingTimer = setInterval(function () {
+          if (self.socket && self.socket.readyState === 1) {
+            self.socket.send(new Uint8Array([0xc0, 0]));
+          }
+        }, 20000);
+      };
+
+      Relay.prototype.publish = function (payload) {
+        if (!this.socket || this.socket.readyState !== 1 || !this.connected) return false;
+        var json = Array.prototype.slice.call(new TextEncoder().encode(JSON.stringify(payload)));
+        var body = encodeString(this.topic).concat(json);
+        this.socket.send(makePacket(0x30, body));
+        window.__mqtt = window.__mqtt || { types: {}, sent: 0, last: '', lastSent: '' };
+        window.__mqtt.sent += 1;
+        window.__mqtt.lastSent = JSON.stringify(payload);
+        return true;
+      };
+
+      Relay.prototype.close = function () {
+        this.closedByUser = true;
+        clearInterval(this.pingTimer);
+        clearTimeout(this.connectTimer);
+        if (this.socket) {
+          try { this.socket.close(); } catch (error) { /* yok say */ }
+        }
+      };
+
+      function publish(payload) {
+        if (relay) relay.publish(payload);
+      }
+
+      function publishState(force) {
+        if (mode !== 'online' || !currentRoom) return;
+        var now = performance.now();
+        if (!force && now - lastPingAt < 110) return;
+        lastPingAt = now;
+        publish({
+          t: 's',
+          id: playerId,
+          p: player && player.progress ? Math.round(player.progress * 1000) / 1000 : 0,
+          fin: player && player.finish !== null ? Math.round(player.finish * 1000) : null
+        });
+      }
+
+      function publishPing() {
+        if (!currentRoom) return;
+        publish({
+          t: 'ping',
+          id: playerId,
+          name: getPlayerName(),
+          p: player && player.progress ? Math.round(player.progress * 1000) / 1000 : 0,
+          fin: player && player.finish !== null ? Math.round(player.finish * 1000) : null,
+          j: myJoinEpoch
+        });
+      }
+
+      function handleRelayMessage(payloadText) {
+        window.__handlerCalls = (window.__handlerCalls || 0) + 1;
+        window.__handlerLast = payloadText;
+        var msg;
+        try { msg = JSON.parse(payloadText); } catch (error) { window.__handlerParseErrors = (window.__handlerParseErrors || 0) + 1; return; }
+        if (!msg || typeof msg !== 'object' || typeof msg.id !== 'string') return;
+        if (msg.id.length > 24) return;
+
+        if (msg.t === 'start') {
+          if (msg.id === playerId) return;
+          if (typeof msg.raceId !== 'string' || msg.raceId === lastStartId) return;
+          if (mode !== 'online' || !currentRoom) return;
+          lastStartId = msg.raceId;
+          startRace('online', true, msg.raceId);
+          return;
+        }
+
+        if (msg.t === 'leave') {
+          if (roster.delete(msg.id)) {
+            updateRosterUI();
+            if (state === 'idle' && currentRoom) showIdleOverlay();
+          }
+          return;
+        }
+
+        if (msg.t !== 'join' && msg.t !== 'ping' && msg.t !== 's') return;
+        if (msg.id === playerId) return;
+
+        var now = performance.now();
+        var entry = roster.get(msg.id);
+        var name = cleanName(msg.name);
+        if (!entry) {
+          entry = { name: name || 'Oyuncu', j: Number(msg.j) || now, progress: 0, finish: null, last: now };
+          roster.set(msg.id, entry);
+        }
+        if (name) entry.name = name;
+        if (msg.j) entry.j = Number(msg.j);
+        if (typeof msg.p === 'number' && isFinite(msg.p)) entry.progress = Math.max(0, Math.min(1, msg.p));
+        if (msg.fin === null) {
+          entry.finish = null;
+        } else if (typeof msg.fin === 'number' && isFinite(msg.fin) && msg.fin >= 0 && msg.fin <= 300000) {
+          entry.finish = msg.fin;
+        }
+        entry.last = now;
+
+        if (msg.t === 'join' && !pendingJoinReplies[msg.id]) {
+          pendingJoinReplies[msg.id] = true;
+          setTimeout(function () {
+            delete pendingJoinReplies[msg.id];
+            publishPing();
+          }, 350);
+        }
+
+        if (state === 'racing' && !entry.isSelf) {
+          var car = null;
+          for (var i = 0; i < cars.length; i += 1) {
+            if (cars[i].id === msg.id) { car = cars[i]; break; }
+          }
+          if (car) {
+            car.progress = entry.progress;
+            if (entry.finish !== null) {
+              car.finish = entry.finish;
+              car.progress = 1;
+            }
+          }
+        }
+
+        updateRosterUI();
+        if (state === 'idle' && currentRoom) showIdleOverlay();
+      }
+
+      function joinRoom(code, name) {
+        if (relay) {
+          relay.close();
+          relay = null;
+        }
+        clearInterval(rosterTimer);
+        clearInterval(pruneTimer);
+        roster.clear();
+        currentRoom = code;
+        myJoinEpoch = Date.now();
+        playerId = 'p' + Math.random().toString(36).slice(2, 9);
+        roster.set(playerId, { name: name, j: myJoinEpoch, progress: 0, finish: null, last: performance.now() });
+
+        els.onlineForm.hidden = true;
+        els.onlineRoom.hidden = false;
+        els.roomCodeView.textContent = code;
+        updateRosterUI();
+        setOnlineStatus('Bağlanıyor…', '');
+        backToLobby();
+
+        relay = new Relay(TOPIC_PREFIX + code);
+        relay.onOpen = function () {
+          setOnlineStatus('Bağlı · oda ' + code + ' · ' + roster.size + ' oyuncu', 'ok');
+          publish({ t: 'join', id: playerId, name: name, j: myJoinEpoch, p: 0, fin: null });
+          publishPing();
+          clearInterval(rosterTimer);
+          rosterTimer = setInterval(function () {
+            if (!relay || !relay.connected) return;
+            publishPing();
+            setOnlineStatus('Bağlı · oda ' + code + ' · ' + roster.size + ' oyuncu', 'ok');
+          }, 1800);
+          clearInterval(pruneTimer);
+          pruneTimer = setInterval(pruneRoster, 2500);
+        };
+        relay.onMessage = handleRelayMessage;
+        relay.onFail = function () {
+          setOnlineStatus('Online bağlantı kurulamadı. Bot modunu kullanabilirsin.', 'error');
+          if (els.onlineStart) els.onlineStart.disabled = true;
+        };
+      }
+
+      function pruneRoster() {
+        if (!currentRoom) return;
+        var now = performance.now();
+        var changed = false;
+        roster.forEach(function (entry, id) {
+          if (id !== playerId && now - entry.last > 6500) {
+            roster.delete(id);
+            changed = true;
+          }
+        });
+        if (changed) {
+          updateRosterUI();
+          if (state === 'idle') showIdleOverlay();
+        }
+      }
+
+      function hostId() {
+        var list = onlineEntries().sort(function (a, b) {
+          return (a.j - b.j) || (a.id < b.id ? -1 : 1);
+        });
+        return list.length ? list[0].id : playerId;
+      }
+
+      function isHost() {
+        return hostId() === playerId;
+      }
+
+      function updateRosterUI() {
+        var list = onlineEntries().sort(function (a, b) { return (a.j - b.j) || (a.id < b.id ? -1 : 1); });
+        while (els.onlinePlayers.firstChild) els.onlinePlayers.removeChild(els.onlinePlayers.firstChild);
+        list.forEach(function (entry) {
+          var li = document.createElement('li');
+          var dot = document.createElement('span');
+          dot.className = 'dot';
+          var palette = entry.id === playerId ? colorOf('you') : colorOf(REMOTE_COLORS[0]);
+          dot.style.background = palette.body;
+          li.appendChild(dot);
+          var label = document.createElement('span');
+          label.textContent = entry.name || 'Oyuncu';
+          li.appendChild(label);
+          if (entry.id === playerId) {
+            var me = document.createElement('span');
+            me.className = 'me-tag';
+            me.textContent = 'sen';
+            li.appendChild(me);
+          }
+          if (entry.id === hostId()) {
+            var host = document.createElement('span');
+            host.className = 'host-tag';
+            host.textContent = 'oda sahibi';
+            li.appendChild(host);
+          }
+          els.onlinePlayers.appendChild(li);
+        });
+
+        var host = isHost();
+        var enough = list.length >= 2;
+        els.onlineStart.disabled = !host || !enough || state === 'racing' || state === 'countdown';
+        els.onlineStart.textContent = host ? 'Yarışı Başlat' : 'Oda Sahibi Başlatacak';
+        els.onlineHint.textContent = host
+          ? (enough ? 'Hazır olduğunda yarışı başlat. Herkeste 3 saniyelik geri sayım başlar.' : 'En az 2 oyuncu gerekir. Oda kodunu paylaş.')
+          : 'Oda sahibi yarışı başlatacak. Oda kodu: ' + (currentRoom || '----');
+      }
+
+      function leaveRoom() {
+        if (currentRoom) publish({ t: 'leave', id: playerId });
+        if (relay) {
+          relay.close();
+          relay = null;
+        }
+        clearInterval(rosterTimer);
+        clearInterval(pruneTimer);
+        roster.clear();
+        currentRoom = null;
+        myJoinEpoch = 0;
+        lastStartId = '';
+        els.onlineForm.hidden = false;
+        els.onlineRoom.hidden = true;
+        els.onlinePlayers.textContent = '';
+        setOnlineStatus('Odadan ayrıldın. Yeni bir oda oluşturabilir veya kodla katılabilirsin.', '');
+        if (mode === 'online') {
+          backToLobby();
+        }
+      }
+
+      // ---- Mod ve arayüz ----
+      function setMode(nextMode) {
+        if (state === 'racing' || state === 'countdown') return;
+        mode = nextMode;
+        modeButtons.forEach(function (button) {
+          var active = button.getAttribute('data-mode') === mode;
+          button.classList.toggle('is-active', active);
+          button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        els.botsPane.hidden = mode !== 'bots';
+        els.onlinePane.hidden = mode !== 'online';
+        state = 'idle';
+        textPos = 0;
+        speed = 0;
+        raceText = '';
+        els.state.textContent = 'Hazır';
+        updateWordSide();
+        renderWord();
+        if (mode === 'bots') {
+          if (currentRoom) leaveRoom();
+          resetPreviewCars();
+          showIdleOverlay();
+        } else {
+          updateOnlinePreview();
+          showIdleOverlay();
+        }
+        drawScene();
+      }
+
+      function startOnlineRace() {
+        if (!currentRoom || !relay || !relay.connected) {
+          setOnlineStatus('Bağlantı kurulmadan yarış başlatılamaz.', 'error');
+          return;
+        }
+        if (!isHost()) return;
+        if (roster.size < 2) {
+          setOnlineStatus('En az 2 oyuncu gerekli.', 'error');
+          return;
+        }
+        if (state === 'racing' || state === 'countdown') return;
+        var raceId = Math.random().toString(36).slice(2, 9);
+        lastStartId = raceId;
+        publish({ t: 'start', id: playerId, raceId: raceId });
+        startRace('online', false, raceId);
+      }
+
+      // ---- Olaylar ----
+      els.start.addEventListener('click', function () {
+        if (mode === 'online') {
+          if (!currentRoom) {
+            els.onlinePane.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+          if (!isHost()) return;
+          startOnlineRace();
+          return;
+        }
+        startRace('bots');
+      });
+
+      els.again.addEventListener('click', function () {
+        if (mode === 'online') backToLobby();
+        else startRace('bots');
+      });
+
+      modeButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          setMode(button.getAttribute('data-mode'));
+        });
+      });
+
+      els.detailBtn.addEventListener('click', function () {
+        renderRaceHistory(readStats());
+        els.history.hidden = !els.history.hidden;
+      });
+
+      els.closeHistory.addEventListener('click', function () {
+        els.history.hidden = true;
+      });
+
+      els.wordPanel.addEventListener('click', function () {
+        if (state === 'racing' || state === 'countdown') focusTypeField();
+      });
+
+      els.createRoom.addEventListener('click', function () {
+        var name = cleanName(els.onlineName.value) || savedName;
+        if (!name) {
+          setOnlineStatus('Önce bir görünen ad yaz.', 'error');
+          return;
+        }
+        joinRoom(randomCode(), name);
+      });
+
+      els.joinRoom.addEventListener('click', function () {
+        var code = sanitizeRoomCode(els.roomCode.value);
+        var name = cleanName(els.onlineName.value) || savedName;
+        if (code.length !== 4) {
+          setOnlineStatus('Oda kodu 4 karakter olmalı.', 'error');
+          return;
+        }
+        joinRoom(code, name);
+      });
+
+      els.roomCode.addEventListener('input', function () {
+        var clean = sanitizeRoomCode(els.roomCode.value);
+        if (els.roomCode.value !== clean) els.roomCode.value = clean;
+      });
+
+      els.copyRoom.addEventListener('click', function () {
+        var text = currentRoom || '';
+        if (!text) return;
+        var done = function () { setOnlineStatus('Oda kodu kopyalandı: ' + text, 'ok'); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () {
+            setOnlineStatus('Kopyalanamadı. Kodu elle paylaşabilirsin: ' + text, 'error');
+          });
+        } else {
+          setOnlineStatus('Oda kodu: ' + text, 'ok');
+        }
+      });
+
+      els.leaveRoom.addEventListener('click', leaveRoom);
+      els.onlineStart.addEventListener('click', startOnlineRace);
+
+      document.addEventListener('keydown', function (event) {
+        if (event.defaultPrevented) return;
+        var target = event.target;
+        var tag = target && target.tagName ? target.tagName : '';
+        var isTypeField = target === els.typeField;
+        if (!isTypeField && (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (target && target.isContentEditable))) return;
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+        if (state === 'countdown' || state === 'racing') {
+          if (event.key === ' ' || event.key.indexOf('Arrow') === 0) {
+            event.preventDefault();
+          }
+        }
+        if (state !== 'racing') return;
+        if (event.key === 'Backspace') {
+          event.preventDefault();
+          undoChar();
+          return;
+        }
+        if (event.key && event.key.length === 1) {
+          event.preventDefault();
+          lastKeyAt = performance.now();
+          handleChar(event.key);
+        }
+      });
+
+      els.typeField.addEventListener('input', function () {
+        var value = els.typeField.value;
+        els.typeField.value = '';
+        if (state !== 'racing') return;
+        if (performance.now() - lastKeyAt < 40) return;
+        if (value.length > 4) value = value.slice(-4);
+        for (var i = 0; i < value.length; i += 1) handleChar(value.charAt(i));
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden && state === 'racing' && mode === 'online') publishState(true);
+      });
+
+      window.addEventListener('pagehide', function () {
+        if (currentRoom) publish({ t: 'leave', id: playerId });
+        if (relay) relay.close();
+      });
+
+      // ---- Başlangıç ----
+      els.onlineName.value = savedName;
+      raceText = '';
+      textPos = 0;
+      renderWord();
+      updateStatsUI();
+      updateWordSide();
+      resetPreviewCars();
+      drawScene();
+      setOnlineStatus('Oda oluşturduğunda ücretsiz genel aktarıcıya bağlanılır. En az 2 oyuncu gerekir.', '');
+      window.__raceDebug = {
+        get state() { return state; },
+        get cars() { return cars; },
+        get player() { return player; },
+        get speed() { return speed; },
+        get elapsed() { return elapsed; },
+        get textPos() { return textPos; },
+        get raceText() { return raceText; },
+        get relay() { return relay; },
+        get room() { return currentRoom; },
+        get playerId() { return playerId; },
+        get roster() { return roster; },
+        step: function (frames, dt) {
+          frames = frames || 1;
+          dt = dt || 0.016;
+          lastFrame = performance.now();
+          for (var i = 0; i < frames; i += 1) {
+            loop(lastFrame + dt * 1000);
+          }
+        }
+      };
+    })();
+  </script>
+  <script src="consent.js" defer></script>
+</body>
+</html>

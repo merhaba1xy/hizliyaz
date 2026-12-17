@@ -263,7 +263,7 @@
       <p class="guide-crumb"><a href="index.html">Ana Sayfa</a> › <a href="araclar.html">Araçlar</a> › Pixel Yarış</p>
       <h1>Pixel Yarış</h1>
 
-      <p>Pixel Yarış artık bir klavye yarışı: pistte dört araba 30 derecelik yan görünümle doğrudan sağa doğru ilerler. Senin araban turkuaz renkli ve alt şeritte. Ekranda sağdan akan metni <strong>doğru yazdıkça</strong> araban hız kazanır; yanlış harf göstergeden 1 km/s düşürür ve geçilir, <kbd>Backspace</kbd> ile silip düzeltebilirsin. Pist uzundur, finiş çizgisi ancak son düzlükte görünür. Araçların üstünde isimleri, alt taraftaki göstergede anlık hızını görürsün. İstersen üç bota karşı, istersen oda koduyla arkadaşlarına karşı yarış.</p>
+      <p>Pixel Yarış artık bir klavye yarışı: pistte dört araba 30 derecelik yan görünümle doğrudan sağa doğru ilerler. Senin araban turkuaz renkli ve alt şeritte. Ekranda sağdan akan metni <strong>doğru yazdıkça</strong> araban hız kazanır; yanlış harf göstergeden 3 km/s düşürür ve geçilir, <kbd>Backspace</kbd> ile silip düzeltebilirsin. Pist uzundur, finiş çizgisi ancak son düzlükte görünür. Araçların üstünde isimleri, alt taraftaki göstergede anlık hızını görürsün. İstersen üç bota karşı, istersen oda koduyla arkadaşlarına karşı yarış.</p>
 
       <div class="ad-slot" aria-label="Reklam alanı">
         <ins class="adsbygoogle"
@@ -353,19 +353,19 @@
         <p class="online-note">Online mod, ücretsiz bir genel MQTT aktarıcısı üzerinden çalışır. Yalnızca oda kodu, görünen ad ve yarış konumu paylaşılır; bu bilgiler sunucumuzda saklanmaz. Oda kodunu yalnızca yarışmak istediğin kişilerle paylaş. Genel aktarıcıdaki mesajlar uçtan uca şifrelenmez; oda kodunu bilen üçüncü kişiler görebilir.</p>
       </div>
 
-      <p class="race-help">Yarış sırasında klavyeden yazman yeterli. Metin sağdan yenilenir; doğru harf arabayı hızlandırır, yanlış harf 1 km/s düşürüp geçilir. Backspace ile son harfi silip düzeltebilirsin.</p>
+      <p class="race-help">Yarış sırasında klavyeden yazman yeterli. Metin sağdan yenilenir; doğru harf arabayı hızlandırır, yanlış harf 3 km/s düşürüp geçilir. Backspace ile son harfi silip düzeltebilirsin.</p>
 
       <h2>Nasıl oynanır?</h2>
       <ol>
         <li><strong>Yarışa Başla</strong> düğmesine bas. 3 saniyelik geri sayım başlar.</li>
-        <li>Geri sayım bitince ekrandaki metni yaz. Her doğru harf hız ekler; kelime aralarındaki boşluklar ekstra hız kazandırır.</li>
+        <li>Geri sayım bitince ekrandaki metni yaz. Her doğru harf göstergede 3 km/sa artış sağlar; yanlış harf aynı kadar düşürür.</li>
         <li>Yanlış harf hızını düşürür. Acele etmek yerine doğru ve düzenli yaz; hız göstergesi anlık durumunu gösterir.</li>
         <li>Bitiş çizgisine ilk ulaşan ol. Süren, kelime/dk ve doğruluk oranın sonuç ekranında görünür.</li>
       </ol>
 
       <h2>Bot modu ve online oda</h2>
       <ul>
-        <li><strong>Botlara Karşı:</strong> Tek başına çalışmak için idealdir. Üç botun hızı doğrudan senin yazma hızınla orantılıdır; durursan onlar da yavaşlar, aynı tempoda seni geçemezler.</li>
+        <li><strong>Botlara Karşı:</strong> Tek başına çalışmak için idealdir. Üç bot ortalama bir insanın yazma hızında (yaklaşık 40 kelime/dk) ilerler; senden hızlı yazarsan öne geçersin, geride kalırsan seni geçerler.</li>
         <li><strong>Online Oda:</strong> Oda oluştur, 4 karakterlik kodu arkadaşlarına gönder. En az 2, en fazla 4 oyuncu aynı pistte yarışır.</li>
         <li>Online odada oda sahibi <strong>Yarışı Başlat</strong> düğmesine basınca herkeste geri sayım başlar. Kopan bağlantıda bot moduna dönüp çalışmaya devam edebilirsin.</li>
         <li>Araçların üstündeki isimler yarıştığın kişileri gösterir; senin araban turkuazdır ve alt şerittedir.</li>
@@ -373,7 +373,7 @@
 
       <h2>Küçük ipuçları</h2>
       <ul>
-        <li>Metni soldan sağa doğru yaz. Yanlış harf geçilir ve göstergeden 1 km/s düşer; hemen <kbd>Backspace</kbd> ile silip doğrusunu tekrar yazabilirsin.</li>
+        <li>Metni soldan sağa doğru yaz. Yanlış harf geçilir ve göstergeden 3 km/s düşer; hemen <kbd>Backspace</kbd> ile silip doğrusunu tekrar yazabilirsin.</li>
         <li>Akan metin bir yolculuk hikâyesidir; her yarış rastgele bir bölümden başlar, sonra sırayla devam eder. Noktalama işareti yazmana gerek yok.</li>
         <li>Kısa kelimelerde ritmi bozmamak, uzun kelimelerde acele etmemek daha iyi sonuç verir.</li>
         <li>Hız göstergesi düşerken panik yapma; birkaç doğru harf toparlanman için yeterli.</li>
@@ -410,11 +410,16 @@
       var MAX_SPEED = 0.168;
       var KMH_MAX = 220;
       var FRICTION = 0.095;
-      var CHAR_IMPULSE = 0.0032;
-      var WORD_BONUS = 0.004;
-      var ERROR_PENALTY = MAX_SPEED / KMH_MAX;
+      // Her tuş (doğru veya yanlış) göstergede tam 3 km/sa değişim yapar.
+      var KMH_STEP = 3 * MAX_SPEED / KMH_MAX;
+      var CHAR_IMPULSE = KMH_STEP;
+      var WORD_BONUS = 0;
+      var ERROR_PENALTY = KMH_STEP;
       var RACE_LIMIT = 45;
-      var BOT_FACTOR = [0.70, 0.82, 0.93];
+      // Ortalama bir insanın yazma hızı (≈40 kelime/dk) bu pistte yaklaşık
+      // 0,046 ilerleme/sn demektir. Botlar oyuncudan bağımsız bu tempoda gider.
+      var BOT_PACE = 0.046;
+      var BOT_FACTOR = [0.94, 1.00, 1.06];
       var BOT_GRACE = 1.2;
 
       var W = 480;
@@ -429,7 +434,7 @@
       var LANE_Y = [106, 142, 178, 214];
       var LANE_SCALE = [0.72, 0.8, 0.88, 0.96];
       var WORLD_START = 140;
-      var WORLD_FINISH = 1500;
+      var WORLD_FINISH = 1900;
       var WORLD_LEN = WORLD_FINISH - WORLD_START;
       var CAM_LEAD = 120;
       var CAM_DRIFT = 150;
@@ -752,73 +757,117 @@
 
       function drawTree(x, baseY, height, tone) {
         if (x < -24 || x > W + 24) return;
-        var trunk = Math.max(6, Math.round(height * 0.45));
-        ctx.fillStyle = '#1a3d2c';
-        ctx.fillRect(Math.round(x) - 1, baseY - trunk, 2, trunk);
+        var rx = Math.round(x);
+        var trunk = Math.max(7, Math.round(height * 0.5));
+        ctx.fillStyle = '#251b14';
+        ctx.fillRect(rx - 1, baseY - trunk, 3, trunk);
+        ctx.fillStyle = 'rgba(0,0,0,0.3)';
+        ctx.fillRect(rx + 1, baseY - trunk, 1, trunk);
+        ctx.strokeStyle = '#2c2117';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(rx, baseY - trunk + 2);
+        ctx.lineTo(rx - 5, baseY - trunk - 3);
+        ctx.moveTo(rx, baseY - trunk + 3);
+        ctx.lineTo(rx + 5, baseY - trunk - 4);
+        ctx.stroke();
+        var w = Math.round(height * 0.55);
         ctx.fillStyle = tone;
-        var w = Math.round(height * 0.52);
-        ctx.fillRect(Math.round(x) - w, baseY - height, w * 2, 7);
-        ctx.fillRect(Math.round(x) - w + 2, baseY - height - 5, w * 2 - 4, 5);
-        ctx.fillRect(Math.round(x) - w + 4, baseY - height - 9, w * 2 - 8, 4);
+        ctx.fillRect(rx - w, baseY - height, w * 2, 7);
+        ctx.fillRect(rx - w + 2, baseY - height - 5, w * 2 - 4, 5);
+        ctx.fillRect(rx - w + 4, baseY - height - 9, w * 2 - 8, 4);
+        ctx.fillStyle = 'rgba(255,255,255,0.13)';
+        ctx.fillRect(rx - w + 2, baseY - height, w, 2);
+        ctx.fillStyle = 'rgba(0,0,0,0.2)';
+        ctx.fillRect(rx, baseY - height + 3, w - 1, 3);
       }
-
       function drawTrack() {
-        // Gökyüzü.
+        // G?ky?z?: gece mavisinden ufukta s?cak bir ????a.
         var sky = ctx.createLinearGradient(0, 0, 0, ROAD_TOP);
-        sky.addColorStop(0, '#070c18');
-        sky.addColorStop(0.7, '#12203a');
-        sky.addColorStop(1, '#1c3350');
+        sky.addColorStop(0, '#050914');
+        sky.addColorStop(0.45, '#101d36');
+        sky.addColorStop(0.82, '#1e3652');
+        sky.addColorStop(1, '#33465c');
         ctx.fillStyle = sky;
         ctx.fillRect(0, 0, W, ROAD_TOP + 4);
 
-        // Yıldızlar.
-        for (var si = 0; si < 34; si += 1) {
-          var sx = (si * 131 + 17) % W;
-          var sy = 6 + ((si * 47 + 9) % 62);
-          var tw = 0.35 + 0.45 * Math.abs(Math.sin(elapsed * 1.4 + si * 0.9));
-          ctx.fillStyle = 'rgba(214,232,255,' + tw.toFixed(2) + ')';
-          ctx.fillRect(sx, sy, si % 7 === 0 ? 2 : 1, 1);
-        }
-
-        // Ufuktaki tepe silueti (yavaş parallax).
-        ctx.fillStyle = '#0e1d34';
+        // Ay ve halesi.
+        var moonX = 392;
+        var moonY = 26;
+        var halo = ctx.createRadialGradient(moonX, moonY, 2, moonX, moonY, 34);
+        halo.addColorStop(0, 'rgba(226,236,255,0.35)');
+        halo.addColorStop(1, 'rgba(226,236,255,0)');
+        ctx.fillStyle = halo;
+        ctx.fillRect(moonX - 34, moonY - 34, 68, 68);
+        ctx.fillStyle = '#e7edfb';
         ctx.beginPath();
-        ctx.moveTo(0, ROAD_TOP);
-        for (var hx = 0; hx <= W; hx += 12) {
-          var wx = hx + cameraX * 0.12;
-          var hy = ROAD_TOP - 15 - Math.sin(wx * 0.012) * 8 - Math.sin(wx * 0.031 + 1.3) * 4;
-          ctx.lineTo(hx, hy);
-        }
-        ctx.lineTo(W, ROAD_TOP);
-        ctx.closePath();
+        ctx.arc(moonX, moonY, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(150,166,196,0.35)';
+        ctx.beginPath();
+        ctx.arc(moonX - 2, moonY - 2, 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(moonX + 2, moonY + 2, 1.4, 0, Math.PI * 2);
         ctx.fill();
 
-        // Uzak şehir silüeti.
-        var bSpace = 44;
+        // Y?ld?zlar: farkl? parlakl?kta titre?en noktalar.
+        for (var si = 0; si < 46; si += 1) {
+          var sx = (si * 131 + 17) % W;
+          var sy = 4 + ((si * 47 + 9) % 58);
+          var tw = 0.25 + 0.55 * Math.abs(Math.sin(elapsed * 1.4 + si * 0.9));
+          ctx.fillStyle = 'rgba(220,232,255,' + tw.toFixed(2) + ')';
+          ctx.fillRect(sx, sy, si % 9 === 0 ? 2 : 1, si % 9 === 0 ? 2 : 1);
+        }
+
+        // ?ki katmanl? da? sil?eti, farkl? paralaks.
+        [[0.08, '#13243d', 20, 8, 3], [0.18, '#0b1830', 13, 6, 2]].forEach(function (layer) {
+          ctx.fillStyle = layer[1];
+          ctx.beginPath();
+          ctx.moveTo(0, ROAD_TOP);
+          for (var mx = 0; mx <= W; mx += 8) {
+            var mwx = mx + cameraX * layer[0];
+            var my = ROAD_TOP - layer[2] - Math.sin(mwx * 0.012) * layer[3] - Math.sin(mwx * 0.031 + 1.3) * layer[4];
+            ctx.lineTo(mx, my);
+          }
+          ctx.lineTo(W, ROAD_TOP);
+          ctx.closePath();
+          ctx.fill();
+        });
+
+        // Uzak ?ehir: de?i?ken y?kseklikte binalar, ?at?lar ve ???klar.
+        var bSpace = 40;
         var bPar = 0.3;
         var bFirst = Math.floor((cameraX * bPar) / bSpace) - 1;
         for (var bk = bFirst; bk < bFirst + Math.ceil(W / bSpace) + 3; bk += 1) {
           var bx = bk * bSpace - cameraX * bPar + 5;
-          var bh = 8 + ((bk * 37) % 20);
+          var bh = 9 + ((bk * 37) % 22);
           ctx.fillStyle = bk % 3 === 0 ? '#0c1a32' : '#0a162c';
-          ctx.fillRect(bx, ROAD_TOP - 4 - bh, 28, bh + 4);
-          ctx.fillStyle = 'rgba(255,200,87,0.28)';
-          for (var wy = 0; wy < 3; wy += 1) {
+          ctx.fillRect(bx, ROAD_TOP - 4 - bh, 27, bh + 4);
+          if (bk % 4 === 0) {
+            ctx.fillStyle = '#081326';
+            ctx.fillRect(bx + 4, ROAD_TOP - 7 - bh, 19, 3);
+            ctx.fillRect(bx + 12, ROAD_TOP - 12 - bh, 2, 5);
+          }
+          for (var wy = 0; wy < 4; wy += 1) {
             for (var wx2 = 0; wx2 < 3; wx2 += 1) {
               if ((bk + wy * 3 + wx2) % 4 === 0) {
-                ctx.fillRect(bx + 4 + wx2 * 8, ROAD_TOP - 2 - bh + wy * 6, 2, 2);
+                ctx.fillStyle = (bk + wx2) % 5 === 0 ? 'rgba(130,205,255,0.42)' : 'rgba(255,204,95,0.34)';
+                ctx.fillRect(bx + 4 + wx2 * 8, ROAD_TOP - 6 - bh + wy * 6, 2, 2);
               }
             }
           }
         }
 
-        // Pist kenarındaki ağaçlar.
+        // Pist kenar?ndaki a?a?lar ve yere d??en g?lgeleri.
         var tSpace = 56;
         var tPar = 0.55;
         var tFirst = Math.floor((cameraX * tPar) / tSpace) - 1;
         for (var tk = tFirst; tk < tFirst + Math.ceil(W / tSpace) + 3; tk += 1) {
           var tx = tk * tSpace - cameraX * tPar + ((tk * 29) % 15);
           var th = 13 + ((tk * 17) % 13);
+          ctx.fillStyle = 'rgba(0,0,0,0.22)';
+          ctx.fillRect(Math.round(tx) - 6, ROAD_TOP + 1, 14, 2);
           drawTree(tx, ROAD_TOP + 2, th, tk % 3 === 0 ? '#2f7a58' : '#1d513b');
         }
 
@@ -826,8 +875,12 @@
         ctx.fillStyle = '#0a1626';
         ctx.fillRect(0, ROAD_TOP, W, H - ROAD_TOP);
 
-        // Asfalt.
-        ctx.fillStyle = '#262c44';
+        // Asfalt: hafif doku ve yama izleri.
+        var asphalt = ctx.createLinearGradient(0, ROAD_TOP + 6, 0, ROAD_BOTTOM - 6);
+        asphalt.addColorStop(0, '#2b3149');
+        asphalt.addColorStop(0.5, '#252b42');
+        asphalt.addColorStop(1, '#20263b');
+        ctx.fillStyle = asphalt;
         ctx.fillRect(0, ROAD_TOP + 6, W, ROAD_BOTTOM - ROAD_TOP - 12);
         ctx.fillStyle = 'rgba(255,255,255,0.03)';
         var texOff = cameraX % 48;
@@ -836,8 +889,13 @@
           ctx.fillRect(tx2 - texOff + 16, ROAD_TOP + 84, 18, 2);
           ctx.fillRect(tx2 - texOff + 6, ROAD_TOP + 128, 26, 2);
         }
+        ctx.fillStyle = 'rgba(0,0,0,0.06)';
+        for (var pt = 0; pt < 18; pt += 1) {
+          var px2 = (pt * 97 + 23) % W;
+          ctx.fillRect(px2 - texOff * 0.4, ROAD_TOP + 18 + (pt * 31) % 105, 12, 2);
+        }
 
-        // Üst ve alt kerbler (pist yönünde kayar).
+        // ?st ve alt kerbler (pist y?n?nde kayar).
         var curbW = 18;
         var curbOff = cameraX % (curbW * 2);
         for (var cx = -curbW * 3; cx < W + curbW * 2; cx += curbW) {
@@ -847,19 +905,52 @@
           ctx.fillRect(cx - curbOff, ROAD_BOTTOM - 6, curbW, 6);
         }
 
-        // Şerit ayırıcı kesikli çizgiler.
-        [124, 160, 196].forEach(function (ly) {
+        // ?erit ay?r?c? ?izgiler ve yans?t?c? ?iviler.
+        [124, 160, 196].forEach(function (ly, li) {
           var dashW = 26;
           var dashGap = 18;
           var total = dashW + dashGap;
           var off = cameraX % total;
           for (var dx = -total; dx < W + total; dx += total) {
-            ctx.fillStyle = 'rgba(236,243,255,0.24)';
+            ctx.fillStyle = 'rgba(236,243,255,0.28)';
             ctx.fillRect(dx - off, ly - 1, dashW, 2);
+          }
+          var studSpace = 88;
+          var studOff = cameraX % studSpace;
+          for (var st = -studSpace; st < W + studSpace; st += studSpace) {
+            ctx.fillStyle = li === 1 ? 'rgba(255,214,140,0.6)' : 'rgba(200,230,255,0.45)';
+            ctx.fillRect(st - studOff, ly - 2, 3, 2);
           }
         });
 
-        // Yakın kenar duvarı ve direkler.
+        // Uzak kenar korkuluklar?.
+        ctx.fillStyle = '#39435c';
+        ctx.fillRect(0, ROAD_TOP + 4, W, 2);
+        var railOff = cameraX % 30;
+        for (var rx2 = -30; rx2 < W + 30; rx2 += 30) {
+          ctx.fillStyle = '#252d42';
+          ctx.fillRect(rx2 - railOff, ROAD_TOP + 4, 2, 6);
+        }
+
+        // Ayd?nlatma direkleri ve s?cak ???k havuzlar?.
+        var lampSpace = 190;
+        var lampOff = (cameraX * 0.55) % lampSpace;
+        for (var lx = -lampSpace; lx < W + lampSpace; lx += lampSpace) {
+          var lpx = lx - lampOff;
+          ctx.fillStyle = '#1a2238';
+          ctx.fillRect(lpx, ROAD_TOP - 44, 2, 46);
+          ctx.fillStyle = '#2b3550';
+          ctx.fillRect(lpx - 7, ROAD_TOP - 47, 16, 3);
+          var glow = ctx.createRadialGradient(lpx + 1, ROAD_TOP - 43, 1, lpx + 1, ROAD_TOP - 43, 26);
+          glow.addColorStop(0, 'rgba(255,214,140,0.32)');
+          glow.addColorStop(1, 'rgba(255,214,140,0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(lpx - 26, ROAD_TOP - 68, 54, 54);
+          ctx.fillStyle = '#ffe1a0';
+          ctx.fillRect(lpx - 3, ROAD_TOP - 44, 8, 2);
+        }
+
+        // Yak?n kenar duvar? ve direkler.
         ctx.fillStyle = '#0d1224';
         ctx.fillRect(0, ROAD_BOTTOM, W, H - ROAD_BOTTOM);
         ctx.fillStyle = '#2a3453';
@@ -881,24 +972,23 @@
           ctx.fillRect(gx - gOff + 13, ROAD_BOTTOM + 38, 7, 2);
         }
 
-        // Çıkış çizgisi.
+        // ??k?? ?izgisi.
         var startX = WORLD_START - cameraX;
         if (startX > -10 && startX < W + 10) {
           ctx.fillStyle = 'rgba(238,244,255,0.8)';
           ctx.fillRect(startX - 2, ROAD_TOP + 6, 4, ROAD_BOTTOM - ROAD_TOP - 12);
         }
 
-        // Mesafe tabelaları.
-        drawDistanceSign(760, '400 M');
-        drawDistanceSign(1200, 'SON 250 M');
+        // Mesafe tabelalar?.
+        drawDistanceSign(WORLD_FINISH - 900, '600 M');
+        drawDistanceSign(WORLD_FINISH - 320, 'SON 250 M');
 
-        // Finiş çizgisi ve tabelası yalnızca yaklaşınca görünür.
+        // Fini? ?izgisi ve tabelas? yaln?zca yakla??nca g?r?n?r.
         drawFinish();
 
-        // Tribün: finişe yaklaşınca sağdan görünür.
+        // Trib?n: fini?e yakla??nca sa?dan g?r?n?r.
         drawStand();
       }
-
       function drawDistanceSign(worldX, text) {
         var sx = worldX - cameraX;
         if (sx < -40 || sx > W + 40) return;
@@ -973,42 +1063,80 @@
         ctx.fillRect(sx + 105, 86, 3, 12);
       }
 
-      function drawWheel(x) {
-        ctx.fillStyle = '#080a12';
+      function drawWheel(x, spin) {
+        var wy = 7;
+        // Lastık: koyu yan duvar ve hafif üst ışık.
+        var tire = ctx.createRadialGradient(x - 2, wy - 2, 0.5, x, wy, 7.6);
+        tire.addColorStop(0, '#242b3c');
+        tire.addColorStop(0.65, '#0c101a');
+        tire.addColorStop(1, '#04060b');
+        ctx.fillStyle = tire;
         ctx.beginPath();
-        ctx.arc(x, 7, 7, 0, Math.PI * 2);
+        ctx.arc(x, wy, 7.6, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = '#1b2134';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(x, 7, 5, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.fillStyle = '#778199';
-        ctx.beginPath();
-        ctx.arc(x, 7, 3, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#20283c';
-        ctx.beginPath();
-        ctx.arc(x, 7, 1, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(180,190,215,0.55)';
+
+        // Diş deseni tekerlek döndükçe kayar.
+        ctx.strokeStyle = 'rgba(150,162,190,0.28)';
         ctx.lineWidth = 1;
-        for (var a = 0; a < 4; a += 1) {
-          var ang = a * Math.PI / 2;
+        for (var t = 0; t < 12; t += 1) {
+          var ta = t * Math.PI / 6 + spin;
           ctx.beginPath();
-          ctx.moveTo(x + Math.cos(ang) * 1, 7 + Math.sin(ang) * 1);
-          ctx.lineTo(x + Math.cos(ang) * 3, 7 + Math.sin(ang) * 3);
+          ctx.moveTo(x + Math.cos(ta) * 6.5, wy + Math.sin(ta) * 6.5);
+          ctx.lineTo(x + Math.cos(ta) * 7.4, wy + Math.sin(ta) * 7.4);
           ctx.stroke();
         }
+
+        // Yan duvar halkası ve metalik jant.
+        ctx.strokeStyle = '#333d55';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(x, wy, 5.6, 0, Math.PI * 2);
+        ctx.stroke();
+        var rim = ctx.createRadialGradient(x - 1.6, wy - 1.6, 0.4, x, wy, 5.3);
+        rim.addColorStop(0, '#e6edfa');
+        rim.addColorStop(0.55, '#909db8');
+        rim.addColorStop(1, '#46516b');
+        ctx.fillStyle = rim;
+        ctx.beginPath();
+        ctx.arc(x, wy, 5.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Fren diski, göbek ve dönen kollar.
+        ctx.fillStyle = '#39435c';
+        ctx.beginPath();
+        ctx.arc(x, wy, 3.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#dbe4f5';
+        ctx.lineWidth = 1.2;
+        for (var s = 0; s < 5; s += 1) {
+          var sa = s * (Math.PI * 2 / 5) + spin;
+          ctx.beginPath();
+          ctx.moveTo(x + Math.cos(sa) * 1.3, wy + Math.sin(sa) * 1.3);
+          ctx.lineTo(x + Math.cos(sa) * 3.5, wy + Math.sin(sa) * 3.5);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#2b3348';
+        ctx.beginPath();
+        ctx.arc(x, wy, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.4)';
+        ctx.beginPath();
+        ctx.arc(x - 1.3, wy - 1.5, 1, 0, Math.PI * 2);
+        ctx.fill();
       }
 
-      function drawCarShape(car) {
-        // 30° yan görünüm: gövde yatay, tavan ve kaput hafifçe üstten görünür.
-        drawWheel(-12);
-        drawWheel(12);
+      function drawCarShape(car, spin) {
+        // Alt g?lge ve ?asi.
+        ctx.fillStyle = 'rgba(0,0,0,0.32)';
+        ctx.beginPath();
+        ctx.ellipse(0, 12, 23, 3, 0, 0, Math.PI * 2);
+        ctx.fill();
 
-        // Alt şasi ve koyu gövde tabanı.
-        ctx.fillStyle = '#101523';
+        // Tekerlekler g?vdenin arkas?nda d?ner.
+        drawWheel(-12, spin);
+        drawWheel(12, spin);
+
+        ctx.fillStyle = '#0d1220';
         ctx.beginPath();
         ctx.moveTo(-22, 5);
         ctx.lineTo(-19, 10);
@@ -1019,8 +1147,13 @@
         ctx.closePath();
         ctx.fill();
 
-        // Gövde: eğik bagaj, kaput ve yuvarlatılmış yan hatlar.
-        ctx.fillStyle = car.dark;
+        // Boya: ?stten ayd?nl?k, alta do?ru koyula?an gradyan.
+        var paint = ctx.createLinearGradient(0, -11, 0, 9);
+        paint.addColorStop(0, car.trim);
+        paint.addColorStop(0.16, car.body);
+        paint.addColorStop(0.6, car.body);
+        paint.addColorStop(1, car.dark);
+        ctx.fillStyle = paint;
         ctx.beginPath();
         ctx.moveTo(-21, 1);
         ctx.lineTo(-18, -3);
@@ -1035,28 +1168,41 @@
         ctx.closePath();
         ctx.fill();
 
-        ctx.fillStyle = car.body;
-        ctx.beginPath();
-        ctx.moveTo(-20, 1);
-        ctx.lineTo(-17, -2);
-        ctx.lineTo(-9, -4);
-        ctx.lineTo(1, -3);
-        ctx.lineTo(9, 0);
-        ctx.lineTo(19, 1);
-        ctx.lineTo(19, 6);
-        ctx.lineTo(-18, 6);
-        ctx.closePath();
-        ctx.fill();
+        // Tekerlek kemerleri g?vdeyi keser.
+        [-12, 12].forEach(function (wx) {
+          ctx.strokeStyle = '#090d17';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.arc(wx, 7, 8.4, Math.PI, Math.PI * 2);
+          ctx.stroke();
+          ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(wx, 7, 9.5, Math.PI, Math.PI * 2);
+          ctx.stroke();
+        });
 
-        // Üst yüzeydeki ışık şeridi ve kaput vurgusu.
-        ctx.fillStyle = 'rgba(255,255,255,0.18)';
-        ctx.fillRect(-16, -2, 25, 1);
-        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        // Kaput ve bel hatt? ???k ?eritleri.
+        ctx.fillStyle = 'rgba(255,255,255,0.2)';
+        ctx.fillRect(-16, -2, 24, 1);
+        ctx.fillStyle = 'rgba(255,255,255,0.26)';
         ctx.fillRect(10, 0, 8, 1);
-        ctx.fillStyle = car.dark;
-        ctx.fillRect(-3, -2, 1, 8);
+        ctx.fillStyle = 'rgba(0,0,0,0.16)';
+        ctx.fillRect(-18, 7, 36, 1);
 
-        // Tavan ve camlar.
+        // Kap? ?izgisi ve kolu.
+        ctx.strokeStyle = 'rgba(0,0,0,0.28)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(-3, -2);
+        ctx.lineTo(-3, 7);
+        ctx.stroke();
+        ctx.fillStyle = car.trim;
+        ctx.fillRect(1, 2, 4, 1);
+        ctx.fillStyle = 'rgba(0,0,0,0.35)';
+        ctx.fillRect(1, 3, 4, 1);
+
+        // Tavan ve camlar: cam gradyan? + ?apraz yans?ma.
         ctx.fillStyle = car.trim;
         ctx.beginPath();
         ctx.moveTo(-13, -4);
@@ -1068,7 +1214,10 @@
         ctx.closePath();
         ctx.fill();
 
-        ctx.fillStyle = '#0a1e30';
+        var glass = ctx.createLinearGradient(0, -10, 0, -3);
+        glass.addColorStop(0, '#163a56');
+        glass.addColorStop(1, '#061826');
+        ctx.fillStyle = glass;
         ctx.beginPath();
         ctx.moveTo(-10, -5);
         ctx.lineTo(-7, -9);
@@ -1084,30 +1233,55 @@
         ctx.closePath();
         ctx.fill();
 
-        ctx.fillStyle = 'rgba(190,235,255,0.55)';
-        ctx.fillRect(-8, -8, 6, 2);
-        ctx.fillRect(2, -8, 4, 2);
-        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.fillStyle = 'rgba(190,235,255,0.4)';
+        ctx.beginPath();
+        ctx.moveTo(-8, -8);
+        ctx.lineTo(-4, -8);
+        ctx.lineTo(-7, -5);
+        ctx.lineTo(-10, -5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.72)';
         ctx.fillRect(-8, -8, 2, 2);
+        ctx.fillStyle = 'rgba(190,235,255,0.3)';
+        ctx.fillRect(2, -8, 4, 2);
 
-        // Kapı kolu, ayna, egzoz ve spoyler.
+        // B s?tunu ve ayna.
+        ctx.fillStyle = '#0b1420';
+        ctx.fillRect(-1, -9, 1, 5);
         ctx.fillStyle = car.dark;
-        ctx.fillRect(3, 2, 3, 1);
+        ctx.fillRect(8, -3, 2, 1);
         ctx.fillStyle = car.trim;
-        ctx.fillRect(8, -2, 2, 2);
-        ctx.fillRect(-22, -5, 5, 2);
-        ctx.fillStyle = '#4a5268';
-        ctx.fillRect(-23, 4, 3, 2);
+        ctx.fillRect(9, -4, 3, 2);
 
-        // Far, sis lambası ve stop.
-        ctx.fillStyle = '#fff4bd';
+        // Spoyler ve egzoz.
+        ctx.fillStyle = car.dark;
+        ctx.fillRect(-23, -5, 6, 2);
+        ctx.fillStyle = '#505a73';
+        ctx.fillRect(-24, 4, 3, 2);
+        ctx.fillStyle = 'rgba(255,120,80,0.35)';
+        ctx.fillRect(-26, 4, 3, 1);
+
+        // Far/stop ???klar? ve hafif ???k huzmesi.
+        var beam = ctx.createLinearGradient(18, 0, 31, 0);
+        beam.addColorStop(0, 'rgba(255,240,180,0.28)');
+        beam.addColorStop(1, 'rgba(255,240,180,0)');
+        ctx.fillStyle = beam;
+        ctx.beginPath();
+        ctx.moveTo(20, 0);
+        ctx.lineTo(31, -2);
+        ctx.lineTo(31, 5);
+        ctx.lineTo(20, 3);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#fff6c9';
         ctx.fillRect(18, 1, 3, 3);
-        ctx.fillStyle = '#ffe07a';
+        ctx.fillStyle = '#ffd970';
         ctx.fillRect(17, 2, 1, 2);
         ctx.fillStyle = '#ff4d5e';
         ctx.fillRect(-21, 1, 2, 4);
-        ctx.fillStyle = 'rgba(255,77,94,0.5)';
-        ctx.fillRect(-22, 2, 1, 2);
+        ctx.fillStyle = 'rgba(255,77,94,0.45)';
+        ctx.fillRect(-23, 2, 2, 2);
 
         if (car.isPlayer) {
           ctx.strokeStyle = 'rgba(255,255,255,0.85)';
@@ -1115,7 +1289,6 @@
           ctx.strokeRect(-23.5, -10.5, 46, 21);
         }
       }
-
       function drawNameTag(car, pos, scale) {
         var label = car.name.slice(0, 12);
         var tagY = Math.max(8, Math.round(pos.y - 13 * scale - 10));
@@ -1142,16 +1315,20 @@
       function drawCar(car) {
         var pos = project(car.disp, car.lane);
         var scale = carScale(car.lane);
+        var spin = car.disp * (WORLD_FINISH - WORLD_START) / 7.6;
 
-        ctx.fillStyle = 'rgba(0,0,0,0.34)';
+        var shade = ctx.createRadialGradient(pos.x + 1, pos.y + 12 * scale, 1, pos.x + 1, pos.y + 12 * scale, 24 * scale);
+        shade.addColorStop(0, 'rgba(0,0,0,0.42)');
+        shade.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = shade;
         ctx.beginPath();
-        ctx.ellipse(pos.x + 2, pos.y + 12 * scale, 20 * scale, 3.5 * scale, 0, 0, Math.PI * 2);
+        ctx.ellipse(pos.x + 1, pos.y + 12 * scale, 24 * scale, 4.5 * scale, 0, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.save();
         ctx.translate(pos.x, pos.y);
         ctx.scale(scale, scale);
-        drawCarShape(car);
+        drawCarShape(car, spin);
         ctx.restore();
       }
 
@@ -1160,7 +1337,7 @@
       }
 
       function drawSpeedometer() {
-        var cx = 284;
+        var cx = W - 39;
         var cy = 260;
         var r = 27;
         var fraction = Math.max(0, Math.min(1, speed / MAX_SPEED));
@@ -1517,18 +1694,13 @@
             return;
           }
 
-          // Botların hızı doğrudan senin yazma hızınla orantılıdır. Sabit
-          // taban hız yoktur: durursan onlar da yavaşlar. Katsayılar 1'in
-          // altında olduğu için aynı tempoda seni geçemezler.
+          // Botlar senin hızına bakmaz: ortalama bir insanın yazma temposunda
+          // sabit ilerlerler. Hızlı yazarsan öne geçersin, yavaş kalırsan
+          // seni geçerler; aralarındaki küçük farklar temponun etrafındaki
+          // doğal dalgalanmayı temsil eder.
           var lane = Math.max(0, Math.min(2, car.lane));
-          var pace = Math.max(0, speed);
-          var base = pace * BOT_FACTOR[lane];
-          base *= 1 + Math.sin((elapsed + car.offset) * 1.5) * 0.06;
-          if (player) {
-            var gap = player.progress - car.progress;
-            if (gap < -0.15) base *= 0.75;
-            else if (gap > 0.25) base *= 1.05;
-          }
+          var base = BOT_PACE * BOT_FACTOR[lane];
+          base *= 1 + Math.sin((elapsed + car.offset) * 1.5) * 0.05;
           if (elapsed < BOT_GRACE) base = 0;
           base = Math.max(0, Math.min(MAX_SPEED * 0.95, base));
           car.speed += (base - car.speed) * Math.min(1, 2 * dt);

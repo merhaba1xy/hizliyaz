@@ -31,7 +31,8 @@ Açıklama, zorluk düğmelerinin altında ve fareyle üzerine gelindiğinde gö
 - Rekorlar "En iyi sonuçlar" tablosunda isim ve mod ile görünür.
 - Kişisel en iyiler ve site sıralaması (genel ortalama) ayrı gösterilir.
 - Detay penceresinde oyuncunun tüm oyunları listelenir.
-- Aynı tarayıcıda tekrar girince önceki isim hatırlanır; devam et veya hesabı sil seçeneği sunulur.
+- Aynı tarayıcıda tekrar girince önceki isimle otomatik devam edilir; her sayfa geçişinde isim sorulmaz.
+- "İsim değiştir" ile isim güncellenebilir, "Hesabı sil" ile isim ve kayıtlar temizlenebilir.
 - Hesap silinirse o isme ait sıralama kayıtları sıfırlanır.
 
 ## Giriş logları (yöneticiye özel)
@@ -61,6 +62,16 @@ Rekorlar tarayıcının yerel depolamasında saklanır.
 - Veri yoksa "Örnek haritayı göster" düğmesi özelliğin nasıl göründüğünü gösterir.
 - Veriler yalnızca bu tarayıcıda tutulur; sayfadaki sıfırlama düğmesiyle silinebilir.
 
+## Pixel Yarış
+
+- Yarış modu, ana oyun alanındaki mod seçicisinde **Normal / Reflex / Zaman / Yarış** seçeneklerinden biridir; tıklayınca oyun kartının içinde görünür. `pixel-yaris.html` doğrudan erişim ve SEO için korunur.
+- Ekranda tek satır akan metni doğru yazdıkça araba hız kazanır; yanlış harf göstergeden 1 km/s düşer ve geçilir, `Backspace` ile silip düzeltebilirsin. Metin, rastgele bölümden başlayan bir yolculuk hikâyesidir; noktalama işareti yazman gerekmez ve metin sağdan yenilenir.
+- Botların hızı doğrudan oyuncunun yazma hızıyla orantılıdır: sabit taban hız yoktur, oyuncu durursa botlar da yavaşlar, katsayılar 1'in altında olduğu için aynı tempoda oyuncuyu geçemezler.
+- Araçların üstünde oyuncu adları görünür; alttaki yuvarlak hız göstergesi anlık hızı ve oda kodunu gösterir.
+- Üç bota karşı veya 4 karakterlik oda koduyla online yarışılabilir. Online mod, ücretsiz genel MQTT aktarıcıları (`broker.emqx.io`, `broker.hivemq.com`) üzerinden çalışır; yalnızca oda kodu, görünen ad ve yarış konumu paylaşılır, kalıcı kayıt tutulmaz.
+- En iyi süre, galibiyet (yalnızca 1. olunan yarışlar) ve kelime/hata toplamları `hizliyaz.pixelRace` anahtarında yalnızca bu tarayıcıda saklanır. Galibiyet kartındaki **Detay** düğmesi kazanılan yarışları ve son 7 yarışın bitiş sırasını gösterir.
+- Ana oyun kartı, `araclar.html`, ana sayfa promosu, site menüsü ve sitemap üzerinden bağlantılıdır.
+
 ## Premium
 
 - Premium paket sayfası: `rehber-metin-ornekleri.html`.
@@ -75,4 +86,5 @@ Rekorlar tarayıcının yerel depolamasında saklanır.
 - `styles.css` — tasarım, metin sarma ve mobil uyum
 - `script.js` — oyun mantığı, modlar, zorluk açıklamaları, isim ve yönetici logları
 - `server.vbs`, `launch.vbs` — eski yerel sunucu betikleri
+- `pixel-yaris.html` - akan metni yazdıran, bot ve online odalı pixel araba yarışı
 - `robots.txt`, `sitemap.xml` — SEO dosyaları

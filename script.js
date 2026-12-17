@@ -33,7 +33,8 @@ const DIFFICULTY_NOTES = {
 const MODE_NOTES = {
   normal: () => 'Normal: sabit süre, uzun metin. Mevcut oyun.',
   reflex: (duration) => `Reflex: tek kelime, tüm kelimeler farklı, ${duration} saniye.`,
-  zaman: () => 'Zaman: 5 saniye ile başla, doğru yazdıkça +3 sn, zaman hızlanır.'
+  zaman: () => 'Zaman: 5 saniye ile başla, doğru yazdıkça +3 sn, zaman hızlanır.',
+  yaris: () => 'Yarış: Pixel Yarış ile akan metni yazdırarak arabanı sür; botlara veya online oyunculara karşı yarış.'
 };
 
 function getModeNote(mode) {
@@ -44,7 +45,7 @@ function getModeNote(mode) {
   return note;
 }
 
-const MODE_LABELS = { normal: 'Normal', reflex: 'Reflex', zaman: 'Zaman' };
+const MODE_LABELS = { normal: 'Normal', reflex: 'Reflex', zaman: 'Zaman', yaris: 'Yarış' };
 const SCORE_KEY = 'hizliyaz.scores';
 const NAME_KEY = 'hizliyaz.playerName';
 const VISITORS_KEY = 'hizliyaz.visitors';
@@ -58,6 +59,11 @@ const PREMIUM_KEY = 'hizliyaz.premium';
 const els = {
   words: document.getElementById('words'),
   placeholder: document.getElementById('placeholder'),
+  scoreboard: document.getElementById('scoreboard'),
+  progressWrap: document.getElementById('progressWrap'),
+  gameHint: document.getElementById('gameHint'),
+  raceEmbed: document.getElementById('raceEmbed'),
+  raceFrame: document.getElementById('raceFrame'),
   typingArea: document.getElementById('typingArea'),
   mobileInput: document.getElementById('mobileInput'),
   startBtn: document.getElementById('startBtn'),
@@ -269,6 +275,10 @@ function focusInput() {
 }
 
 function startGame() {
+  if (state.mode === 'yaris') {
+    try { els.raceFrame.focus(); } catch (error) { /* iframe odaklanamadı */ }
+    return;
+  }
   clearInterval(state.ticker);
   state.active = true;
   state.started = false;
@@ -721,13 +731,30 @@ function setupSegmented(element, onSelect) {
 
 function changeSetting(key, value) {
   /* Oyun sürerken ayar değiştirilirse mevcut tur iptal edilir. */
+  const wasRace = state.mode === 'yaris';
   resetGame();
   state[key] = value;
   els.statTime.textContent = state.duration;
   if (key === 'difficulty') els.difficultyNote.textContent = DIFFICULTY_NOTES[value];
   if (key === 'mode') {
+    const isRace = value === 'yaris';
     els.modeNote.textContent = getModeNote(value);
-    els.durationGroup.style.display = (value === 'normal' || value === 'reflex') ? '' : 'none';
+    els.durationGroup.style.display = (!isRace && (value === 'normal' || value === 'reflex')) ? '' : 'none';
+    els.difficultyGroup.style.display = isRace ? 'none' : '';
+    els.startBtn.hidden = isRace;
+    els.resetBtn.hidden = isRace;
+    els.scoreboard.hidden = isRace;
+    els.progressWrap.hidden = isRace;
+    els.typingArea.hidden = isRace;
+    els.mobileInput.hidden = isRace;
+    els.gameHint.hidden = isRace;
+    els.raceEmbed.hidden = !isRace;
+    if (isRace) {
+      const src = els.raceFrame.getAttribute('src') || '';
+      if (src.indexOf('embed=1') === -1) els.raceFrame.src = 'pixel-yaris.html?embed=1';
+    } else if (wasRace) {
+      els.raceFrame.src = 'about:blank';
+    }
     updateStats();
   }
 }
@@ -1109,6 +1136,7 @@ document.addEventListener('keydown', (event) => {
 
 document.addEventListener('keydown', (event) => {
   if (!els.nameModal.hidden || !els.adminPanel.hidden || event.target === els.nameInput || event.target === els.webhookInput) return;
+  if (state.mode === 'yaris') return;
   if (!state.active || state.finished) return;
   if (event.ctrlKey || event.altKey || event.metaKey) return;
   if (event.target instanceof HTMLButtonElement) return;
@@ -1146,6 +1174,12 @@ document.addEventListener('visibilitychange', () => {
 els.modeNote.textContent = getModeNote(state.mode);
 els.difficultyNote.textContent = DIFFICULTY_NOTES[state.difficulty];
 els.durationGroup.style.display = (state.mode === 'normal' || state.mode === 'reflex') ? '' : 'none';
+try {
+  if (new URLSearchParams(location.search).get('mod') === 'yaris') {
+    els.mode.querySelectorAll('button').forEach((button) => button.classList.toggle('active', button.dataset.value === 'yaris'));
+    changeSetting('mode', 'yaris');
+  }
+} catch (error) { /* URL desteklenmiyorsa normal mod kalır */ }
 if (playerName) registerAccount(playerName);
 pruneOrphanRecords();
 updateNameLabel();

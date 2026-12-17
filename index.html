@@ -18,6 +18,13 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Hızlı Yaz — Türkçe Hızlı Yazma Testi" />
   <meta name="twitter:description" content="Türkçe kelimelerle yazma hızını test et. WPM, doğruluk ve hata sayını gör." />
+  <script>
+    // Yerel dosya/sunucu adresini herkese açık siteye yönlendirir.
+    // Yayındaki kopyada (htmlto.link) çalışmaz, böylece döngü olmaz.
+    if (location.protocol === 'file:' || ['hizliyaz.localhost', 'localhost', '127.0.0.1'].includes(location.hostname)) {
+      location.replace('https://merhaba1xy.github.io/hizliyaz/');
+    }
+  </script>
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
     {
@@ -56,7 +63,6 @@
       <a href="rehberler.html">Rehberler</a>
       <a href="araclar.html">Araçlar</a>
       <a href="hata-haritasi.html">Hata Haritası</a>
-      <a href="pixel-yaris.html">Pixel Yarış</a>
       <a href="hakkinda.html">Hakkında</a>
     </nav>
   </header>
@@ -107,14 +113,14 @@
       </div>
 
       <div class="game-card">
-        <div class="scoreboard" aria-live="polite">
+        <div class="scoreboard" id="scoreboard" aria-live="polite">
           <div class="score-item"><span>SÜRE</span><strong id="statTime">30</strong><small>sn</small></div>
           <div class="score-item"><span>WPM</span><strong id="statWpm">0</strong><small>kelime/dk</small></div>
           <div class="score-item"><span>DOĞRULUK</span><strong id="statAccuracy">100</strong><small>%</small></div>
           <div class="score-item"><span>HATA</span><strong id="statErrors">0</strong><small>tuş</small></div>
         </div>
 
-        <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="progress" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
 
         <div class="settings">
           <div class="setting-group">
@@ -123,6 +129,7 @@
               <button type="button" class="active" data-value="normal" title="Sabit süre, uzun metin">Normal</button>
               <button type="button" data-value="reflex" title="Tek kelime, farklı kelimeler, süre sana göre seçili">Reflex</button>
               <button type="button" data-value="zaman" title="5 saniye ile başla, doğru yazdıkça +3 sn, zaman hızlanır">Zaman</button>
+              <button type="button" data-value="yaris" title="Akan metni yazarak arabanı sür, botlara veya online oyunculara karşı yarış">Yarış</button>
             </div>
             <p class="setting-note" id="modeNote">Normal: sabit süre, uzun metin. Mevcut oyun.</p>
           </div>
@@ -147,13 +154,17 @@
           <button type="button" class="btn btn-ghost" id="resetBtn">Sıfırla</button>
         </div>
 
+        <div class="race-embed" id="raceEmbed" hidden>
+          <iframe id="raceFrame" title="Pixel Yarış" loading="lazy"></iframe>
+        </div>
+
         <div class="typing-area" id="typingArea" tabindex="0" aria-label="Yazma alanı">
           <p class="placeholder" id="placeholder">Oynamak için <strong>Başla</strong> düğmesine bas, sonra metni yazmaya başla...</p>
           <div class="words" id="words" hidden></div>
         </div>
         <input id="mobileInput" class="mobile-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Mobil yazma girişi" />
 
-        <p class="hint">İpucu: Yanlış yazdığın tuşu <kbd>Backspace</kbd> ile silip düzeltebilirsin. Oyunu durdurmak için <kbd>Esc</kbd> tuşuna bas.</p>
+        <p class="hint" id="gameHint">İpucu: Yanlış yazdığın tuşu <kbd>Backspace</kbd> ile silip düzeltebilirsin. Oyunu durdurmak için <kbd>Esc</kbd> tuşuna bas.</p>
 
         <div class="result" id="result" hidden aria-live="assertive">
           <div class="result-icon" id="resultIcon">🏆</div>
@@ -175,13 +186,12 @@
       <div>
         <span class="eyebrow">YAZMA REHBERLERİ VE ARAÇLAR</span>
         <h2>Daha hızlı yazmak ister misin?</h2>
-        <p>10 parmak yazma, doğru oturuş, doğruluk ve 4 haftalık pratik programı rehberleriyle hızını kalıcı olarak artır. WPM hesaplayıcı, klavye testi, kişisel hata haritası ve Pixel Yarış ile ölç.</p>
+        <p>10 parmak yazma, doğru oturuş, doğruluk ve 4 haftalık pratik programı rehberleriyle hızını kalıcı olarak artır. WPM hesaplayıcı, klavye testi, kişisel hata haritası ve metin yazdıran online Pixel Yarış ile ölç.</p>
       </div>
       <div class="promo-actions">
         <a class="btn btn-primary" href="rehberler.html">Rehberleri gör →</a>
         <a class="btn btn-ghost" href="araclar.html">Araçlar</a>
         <a class="btn btn-ghost" href="hata-haritasi.html">Hata haritan →</a>
-        <a class="btn btn-ghost" href="pixel-yaris.html">Pixel Yarış →</a>
       </div>
     </section>
 
@@ -273,7 +283,7 @@
 
   <footer class="site-footer">
     <span>Hızlı Yaz · Türkçe hızlı yazma oyunu</span>
-    <span><a href="gizlilik.html">Gizlilik</a> · <a href="sss.html">SSS</a> · <a href="pixel-yaris.html">Pixel Yarış</a> · <a href="hakkinda.html">Hakkında</a> · <a href="https://github.com/merhaba1xy/hizliyaz/issues" target="_blank" rel="noopener">İletişim</a></span>
+    <span><a href="gizlilik.html">Gizlilik</a> · <a href="sss.html">SSS</a> · <a href="index.html?mod=yaris#oyun">Pixel Yarış</a> · <a href="hakkinda.html">Hakkında</a> · <a href="https://github.com/merhaba1xy/hizliyaz/issues" target="_blank" rel="noopener">İletişim</a></span>
   </footer>
 
   <div class="modal" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nameModalTitle" hidden>

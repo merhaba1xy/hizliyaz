@@ -92,6 +92,7 @@
   <script>
     document.getElementById('consentReset').addEventListener('click', function () {
       try { localStorage.removeItem('hy_consent_v1'); } catch (e) {}
+      document.cookie = 'hy_consent_v1=; max-age=0; path=/';
       location.reload();
     });
   </script>

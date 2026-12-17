@@ -1,10 +1,36 @@
 (function () {
   var KEY = 'hy_consent_v1';
-  function get() {
-    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  var COOKIE_MAX_AGE = 31536000;
+
+  function getCookie() {
+    var parts = document.cookie ? document.cookie.split(';') : [];
+    for (var i = 0; i < parts.length; i += 1) {
+      var part = parts[i].trim();
+      var pos = part.indexOf('=');
+      if (pos > -1 && part.slice(0, pos) === KEY) {
+        return decodeURIComponent(part.slice(pos + 1));
+      }
+    }
+    return null;
   }
+
+  function setCookie(val) {
+    try {
+      document.cookie = KEY + '=' + encodeURIComponent(val) + '; max-age=' + COOKIE_MAX_AGE + '; path=/; SameSite=Lax';
+    } catch (e) {}
+  }
+
+  function get() {
+    try {
+      var stored = localStorage.getItem(KEY);
+      if (stored === 'granted' || stored === 'denied') return stored;
+    } catch (e) {}
+    return getCookie();
+  }
+
   function set(val) {
     try { localStorage.setItem(KEY, val); } catch (e) {}
+    setCookie(val);
   }
   function apply(val) {
     if (typeof window.gtag !== 'function') return;
@@ -18,6 +44,9 @@
   }
   var existing = get();
   if (existing === 'granted' || existing === 'denied') {
+    try {
+      if (localStorage.getItem(KEY) !== existing) localStorage.setItem(KEY, existing);
+    } catch (e) {}
     apply(existing);
     return;
   }

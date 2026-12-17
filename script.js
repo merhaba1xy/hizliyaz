@@ -53,6 +53,7 @@ const ADMIN_KEY = 'hizliyaz.adminPassword';
 const WEBHOOK_KEY = 'hizliyaz.webhook';
 const ACCOUNTS_KEY = 'hizliyaz.accounts';
 const GAMELOG_KEY = 'hizliyaz.gamelog';
+const FEEDBACK_KEY = 'hizliyaz.feedback';
 const KEYERR_KEY = 'hizliyaz.keyErrors';
 const PREMIUM_KEY = 'hizliyaz.premium';
 
@@ -104,6 +105,15 @@ const els = {
   changeName: document.getElementById('changeName'),
   deleteAccountTop: document.getElementById('deleteAccountTop'),
   clearVisitors: document.getElementById('clearVisitors'),
+  feedbackMissingForm: document.getElementById('feedbackMissingForm'),
+  feedbackMissingText: document.getElementById('feedbackMissingText'),
+  feedbackRequestForm: document.getElementById('feedbackRequestForm'),
+  feedbackRequestText: document.getElementById('feedbackRequestText'),
+  feedbackBugForm: document.getElementById('feedbackBugForm'),
+  feedbackBugText: document.getElementById('feedbackBugText'),
+  feedbackPending: document.getElementById('feedbackPending'),
+  feedbackDone: document.getElementById('feedbackDone'),
+  clearFeedback: document.getElementById('clearFeedback'),
   accountsList: document.getElementById('accountsList'),
   closeAdmin: document.getElementById('closeAdmin'),
   saveWebhook: document.getElementById('saveWebhook'),
@@ -840,6 +850,115 @@ function renderVisitors() {
   });
 }
 
+function showToast(message) {
+  const toast = document.createElement('div');
+  toast.className = 'toast toast-success';
+  toast.setAttribute('role', 'status');
+  toast.textContent = message;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+}
+
+function feedbackRow(entry, done) {
+  const li = document.createElement('li');
+  if (done) li.className = 'is-done';
+
+  const body = document.createElement('div');
+  const meta = document.createElement('span');
+  meta.className = 'feedback-meta';
+  meta.textContent = `${entry.category || 'Bildirim'} · ${entry.name || 'Oyuncu'} · ${entry.createdAt || ''}`;
+  const text = document.createElement('span');
+  text.className = 'feedback-text';
+  text.textContent = entry.text;
+  body.append(meta, text);
+  li.appendChild(body);
+
+  if (done) {
+    const mark = document.createElement('span');
+    mark.className = 'feedback-done';
+    mark.textContent = 'Tamamlandı';
+    li.appendChild(mark);
+    return li;
+  }
+
+  const tick = document.createElement('button');
+  tick.type = 'button';
+  tick.className = 'btn-mini';
+  tick.textContent = '✓ Tamamlandı';
+  tick.setAttribute('aria-label', 'Bildirimi tamamlandı olarak işaretle');
+  tick.addEventListener('click', () => {
+    const entries = readStorage(FEEDBACK_KEY, []);
+    const target = entries.find((item) => item.id === entry.id);
+    if (target) {
+      target.done = true;
+      target.doneAt = new Date().toLocaleString('tr-TR');
+      writeStorage(FEEDBACK_KEY, entries);
+    }
+    renderFeedback();
+  });
+  li.appendChild(tick);
+  return li;
+}
+
+function renderFeedback() {
+  const entries = readStorage(FEEDBACK_KEY, []);
+  const groups = [
+    [els.feedbackPending, entries.filter((item) => !item.done), 'Bekleyen bildirim yok.'],
+    [els.feedbackDone, entries.filter((item) => item.done), 'Henüz tamamlanan bildirim yok.']
+  ];
+  groups.forEach(([list, items, emptyText]) => {
+    list.replaceChildren();
+    if (!items.length) {
+      const li = document.createElement('li');
+      li.className = 'empty';
+      li.textContent = emptyText;
+      list.appendChild(li);
+      return;
+    }
+    items.forEach((entry) => list.appendChild(feedbackRow(entry, Boolean(entry.done))));
+  });
+}
+
+function bindFeedback(form, input, category, toastMessage) {
+  if (!form || !input) return;
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    const entries = readStorage(FEEDBACK_KEY, []);
+    entries.push({
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      category: category,
+      text: text,
+      name: playerName || 'Oyuncu',
+      createdAt: new Date().toLocaleString('tr-TR'),
+      done: false
+    });
+    writeStorage(FEEDBACK_KEY, entries);
+    input.value = '';
+    renderFeedback();
+    showToast(toastMessage);
+  });
+}
+
+bindFeedback(els.feedbackMissingForm, els.feedbackMissingText, 'Eksik', 'Eksikliğin en kısa sürede giderilecektir.');
+bindFeedback(els.feedbackRequestForm, els.feedbackRequestText, 'İstek', 'İsteğin en kısa sürede değerlendirilecektir.');
+bindFeedback(els.feedbackBugForm, els.feedbackBugText, 'Hata', 'Hatan en kısa sürede çözülecektir.');
+
+const feedbackTabs = Array.from(document.querySelectorAll('.feedback-tab'));
+feedbackTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    feedbackTabs.forEach((item) => {
+      const active = item === tab;
+      item.classList.toggle('is-active', active);
+      item.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    document.querySelectorAll('.feedback-panel').forEach((panel) => {
+      panel.hidden = panel.id !== tab.dataset.feedbackPanel;
+    });
+  });
+});
+
 function logVisitor(name) {
   const entry = { name: name || 'Oyuncu', time: new Date().toLocaleString('tr-TR') };
   const visits = readStorage(VISITORS_KEY, []);
@@ -1012,6 +1131,12 @@ els.clearVisitors.addEventListener('click', () => {
   renderVisitors();
 });
 
+els.clearFeedback.addEventListener('click', () => {
+  if (!confirm('Bildirimler temizlensin mi?')) return;
+  writeStorage(FEEDBACK_KEY, []);
+  renderFeedback();
+});
+
 els.changeName.addEventListener('click', () => {
   if (playerName) renameAccount(playerName);
   else showNewNameModal();
@@ -1117,6 +1242,7 @@ function openAdminPanel() {
   els.adminPanel.hidden = false;
   renderAccounts();
   renderVisitors();
+  renderFeedback();
   els.adminPanel.scrollIntoView({ behavior: 'smooth' });
 }
 

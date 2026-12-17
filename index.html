@@ -268,11 +268,19 @@
 
         <h4>Son girişler</h4>
         <ul class="visitors-list" id="visitorsList"></ul>
+
+        <h4>Eksikler, İstekler ve Hatalar · Bekleyen</h4>
+        <ul class="feedback-list" id="feedbackPending"></ul>
+
+        <h4>Tamamlandı</h4>
+        <ul class="feedback-list" id="feedbackDone"></ul>
+
         <div class="admin-actions">
           <input id="webhookInput" type="url" placeholder="Webhook URL (isteğe bağlı, tüm girişleri sana gönderir)" />
           <button type="button" class="btn btn-ghost btn-small" id="saveWebhook">Webhook kaydet</button>
           <button type="button" class="btn btn-ghost btn-small" id="clearScores">Rekorları temizle</button>
           <button type="button" class="btn btn-ghost btn-small" id="clearVisitors">Logları temizle</button>
+          <button type="button" class="btn btn-ghost btn-small" id="clearFeedback">Bildirimleri temizle</button>
           <button type="button" class="btn btn-ghost btn-small" id="closeAdmin">Kapat</button>
         </div>
       </div>
@@ -281,9 +289,57 @@
     </section>
   </main>
 
+  <section class="feedback-section" id="eksikler-ve-hatalar" aria-labelledby="feedbackTitle">
+    <div class="section-heading">
+      <span class="eyebrow">EKSİKLER, HATALAR VE İSTEKLER</span>
+      <h2 id="feedbackTitle">Bize bildir</h2>
+      <p>Bir sekme seç, mesajını yaz. Hangi sekmede yazdıysan mesajın ona göre işaretlenir.</p>
+    </div>
+
+    <div class="feedback-tabs" role="tablist" aria-label="Bildirim türü">
+      <button type="button" class="feedback-tab is-active" id="tabMissing" role="tab" aria-selected="true" aria-controls="panelMissing" data-feedback-panel="panelMissing">Eksikler</button>
+      <button type="button" class="feedback-tab" id="tabBug" role="tab" aria-selected="false" aria-controls="panelBug" data-feedback-panel="panelBug">Hatalar</button>
+      <button type="button" class="feedback-tab" id="tabRequest" role="tab" aria-selected="false" aria-controls="panelRequest" data-feedback-panel="panelRequest">İstekler</button>
+    </div>
+
+    <div class="feedback-panels">
+      <div class="feedback-card feedback-panel" id="panelMissing" role="tabpanel" aria-labelledby="tabMissing">
+        <h3>Eksikler</h3>
+        <p>Olmayan, eksik kalan bir içerik veya özellik gördüysen yaz.</p>
+        <form class="feedback-form" id="feedbackMissingForm">
+          <label for="feedbackMissingText">Eksikliği yaz</label>
+          <textarea id="feedbackMissingText" maxlength="500" rows="3" placeholder="Ne eksik? Kısaca anlat..."></textarea>
+          <button type="submit" class="btn btn-primary" id="feedbackMissingSend">Gönder</button>
+        </form>
+      </div>
+
+      <div class="feedback-card feedback-panel" id="panelBug" role="tabpanel" aria-labelledby="tabBug" hidden>
+        <h3>Hatalar</h3>
+        <p>Çalışmayan, yanlış görünen veya beklediğin gibi davranmayan bir şey yaz.</p>
+        <form class="feedback-form" id="feedbackBugForm">
+          <label for="feedbackBugText">Hatanı yaz</label>
+          <textarea id="feedbackBugText" maxlength="500" rows="3" placeholder="Ne oldu? Kısaca anlat..."></textarea>
+          <button type="submit" class="btn btn-primary" id="feedbackBugSend">Gönder</button>
+        </form>
+      </div>
+
+      <div class="feedback-card feedback-panel" id="panelRequest" role="tabpanel" aria-labelledby="tabRequest" hidden>
+        <h3>İstekler</h3>
+        <p>Eklenmesini istediğin yeni bir özelliği veya iyileştirmeyi yaz.</p>
+        <form class="feedback-form" id="feedbackRequestForm">
+          <label for="feedbackRequestText">İsteğini yaz</label>
+          <textarea id="feedbackRequestText" maxlength="500" rows="3" placeholder="Ne eklenmeli? Kısaca anlat..."></textarea>
+          <button type="submit" class="btn btn-primary" id="feedbackRequestSend">Gönder</button>
+        </form>
+      </div>
+    </div>
+
+    <p class="feedback-note">Mesajlar bu tarayıcıda saklanır; gönderdikten sonra ilgili kutu temizlenir.</p>
+  </section>
+
   <footer class="site-footer">
     <span>Hızlı Yaz · Türkçe hızlı yazma oyunu</span>
-    <span><a href="gizlilik.html">Gizlilik</a> · <a href="sss.html">SSS</a> · <a href="index.html?mod=yaris#oyun">Pixel Yarış</a> · <a href="hakkinda.html">Hakkında</a> · <a href="https://github.com/merhaba1xy/hizliyaz/issues" target="_blank" rel="noopener">İletişim</a></span>
+    <span><a href="gizlilik.html">Gizlilik</a> · <a href="sss.html">SSS</a> · <a href="index.html?mod=yaris#oyun">Pixel Yarış</a> · <a href="hakkinda.html">Hakkında</a> · <a href="#eksikler-ve-hatalar">Eksik / Hata bildir</a> · <a href="https://github.com/merhaba1xy/hizliyaz/issues" target="_blank" rel="noopener">İletişim</a></span>
   </footer>
 
   <div class="modal" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nameModalTitle" hidden>

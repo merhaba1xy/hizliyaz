@@ -1,4 +1,8 @@
 (function () {
+  // Gömülü Pixel Yarış kutusunda ikinci bir onay banner'ı gösterilmez;
+  // tercih yalnızca ana sitede sorulur.
+  if (/[?&]embed=1(?:&|$)/.test(location.search)) return;
+
   var KEY = 'hy_consent_v1';
   var COOKIE_MAX_AGE = 31536000;
 

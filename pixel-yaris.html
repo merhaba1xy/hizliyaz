@@ -287,7 +287,7 @@
 
       <div class="race-history" id="raceHistory" hidden>
         <div class="race-history-head">
-          <h3>Galibiyetler · sadece 1. olan yarışlar</h3>
+          <h3>En iyi galibiyet · sadece 1. olan yarışlar</h3>
           <button type="button" class="btn btn-ghost btn-mini" id="closeRaceHistory">Kapat</button>
         </div>
         <ul id="raceWinList"></ul>
@@ -353,7 +353,7 @@
         <p class="online-note">Online mod, ücretsiz bir genel MQTT aktarıcısı üzerinden çalışır. Yalnızca oda kodu, görünen ad ve yarış konumu paylaşılır; bu bilgiler sunucumuzda saklanmaz. Oda kodunu yalnızca yarışmak istediğin kişilerle paylaş. Genel aktarıcıdaki mesajlar uçtan uca şifrelenmez; oda kodunu bilen üçüncü kişiler görebilir.</p>
       </div>
 
-      <p class="race-help">Yarış sırasında klavyeden yazman yeterli. Metin sağdan yenilenir; doğru harf arabayı hızlandırır, yanlış harf 3 km/s düşürüp geçilir. Backspace ile son harfi silip düzeltebilirsin.</p>
+      <p class="race-help">Yarış sırasında klavyeden yazman yeterli. Metin sağdan yenilenir; doğru harf arabayı hızlandırır, yanlış harf 3 km/s düşürüp geçilir. Şapkalı harfleri (â, î, û) düz harf olarak yazabilirsin. Backspace ile son harfi silip düzeltebilirsin.</p>
 
       <h2>Nasıl oynanır?</h2>
       <ol>
@@ -548,14 +548,22 @@
       }
 
       function emptyStats() {
-        return { best: 0, wins: 0, races: 0, words: 0, errors: 0, history: [] };
+        return { best: 0, bestWin: 0, wins: 0, races: 0, words: 0, errors: 0, history: [] };
       }
 
       function readStats() {
         try {
           var raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          var bestWin = Number(raw.bestWin) || 0;
+          if (!bestWin && Array.isArray(raw.history)) {
+            var winTimes = raw.history.filter(function (entry) {
+              return entry && entry.rank === 1 && entry.finished && Number(entry.seconds) > 0;
+            }).map(function (entry) { return Number(entry.seconds); });
+            if (winTimes.length) bestWin = Math.min.apply(null, winTimes);
+          }
           return {
             best: Number(raw.best) || 0,
+            bestWin: bestWin,
             wins: Number(raw.wins) || 0,
             races: Number(raw.races) || 0,
             words: Number(raw.words) || 0,
@@ -591,11 +599,9 @@
           while (list.firstChild) list.removeChild(list.firstChild);
         });
 
-        var wins = stats.history.filter(function (entry) { return entry.rank === 1 && entry.finished; }).slice(0, 7);
-        if (!wins.length) addHistoryLine(els.winList, 'Henüz kazanılan yarış yok.', '1. olunca burada görünür');
-        else wins.forEach(function (entry) {
-          addHistoryLine(els.winList, '1. · ' + formatSeconds(entry.seconds), entry.mode === 'online' ? 'Online' : 'Bot');
-        });
+        var bestWin = Number(stats.bestWin) || 0;
+        if (!bestWin) addHistoryLine(els.winList, 'Henüz kazanılan yarış yok.', '1. olunca burada görünür');
+        else addHistoryLine(els.winList, '1. · ' + formatSeconds(bestWin), 'En iyi');
 
         var recent = stats.history.slice(0, 7);
         if (!recent.length) addHistoryLine(els.recentList, 'Henüz yarış yok.', '—');
@@ -1528,8 +1534,12 @@
         }, 220);
       }
 
+      var HATLESS = { 'â': 'a', 'î': 'i', 'û': 'u' };
+
       function normalizeChar(ch) {
-        try { return ch.toLocaleLowerCase('tr-TR'); } catch (error) { return ch.toLowerCase(); }
+        var lower;
+        try { lower = ch.toLocaleLowerCase('tr-TR'); } catch (error) { lower = ch.toLowerCase(); }
+        return HATLESS[lower] || lower;
       }
 
       function handleChar(raw) {
@@ -1763,7 +1773,10 @@
             stats.best = ms;
             newBest = true;
           }
-          if (rank === 1) stats.wins += 1;
+          if (rank === 1) {
+            stats.wins += 1;
+            if (!stats.bestWin || ms < stats.bestWin) stats.bestWin = ms;
+          }
         }
         writeStats(stats);
         updateStatsUI();

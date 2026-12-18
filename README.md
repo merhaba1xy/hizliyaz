@@ -68,10 +68,11 @@ Rekorlar tarayıcının yerel depolamasında saklanır.
 - Ekranda tek satır akan metni doğru yazdıkça araba hız kazanır; yanlış harf göstergeden 3 km/s düşer ve geçilir, `Backspace` ile silip düzeltebilirsin. Metin, rastgele bölümden başlayan bir yolculuk hikâyesidir; noktalama işareti yazman gerekmez ve metin sağdan yenilenir.
 - Botlar oyuncunun hızına bağlı değildir: ortalama bir insanın yazma temposunda (≈40 kelime/dk, bu pistte ~0,046 ilerleme/sn) sabit hızla ilerlerler. Hızlı yazan öne geçer, geride kalanı botlar geçer.
 - Her doğru harf göstergede 3 km/sa artış, her yanlış harf 3 km/sa düşüş sağlar; boşluklar için ekstra hız yoktur.
+- Şapkalı harfler (`â`, `î`, `û`) düz harf olarak (`a`, `i`, `u`) yazıldığında da doğru sayılır.
 - Pist uzatıldı (`WORLD_FINISH = 1900`); mesafe tabelaları finişe göre konumlanır.
 - Araçların üstünde oyuncu adları görünür; alttaki yuvarlak hız göstergesi anlık hızı ve oda kodunu gösterir.
 - Üç bota karşı veya 4 karakterlik oda koduyla online yarışılabilir. Online mod, ücretsiz genel MQTT aktarıcıları (`broker.emqx.io`, `broker.hivemq.com`) üzerinden çalışır; yalnızca oda kodu, görünen ad ve yarış konumu paylaşılır, kalıcı kayıt tutulmaz.
-- En iyi süre, galibiyet (yalnızca 1. olunan yarışlar) ve kelime/hata toplamları `hizliyaz.pixelRace` anahtarında yalnızca bu tarayıcıda saklanır. Galibiyet kartındaki **Detay** düğmesi kazanılan yarışları ve son 7 yarışın bitiş sırasını gösterir.
+- En iyi süre, galibiyet (yalnızca 1. olunan yarışlar) ve kelime/hata toplamları `hizliyaz.pixelRace` anahtarında yalnızca bu tarayıcıda saklanır. Galibiyet kartındaki **Detay** düğmesi en iyi galibiyeti (tek sonuç) ve son 7 yarışın bitiş sırasını gösterir; daha hızlı bir galibiyet gelince en iyi sonuç güncellenir.
 - Ana oyun kartı, `araclar.html`, ana sayfa promosu, site menüsü ve sitemap üzerinden bağlantılıdır.
 
 ## Premium

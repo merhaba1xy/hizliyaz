@@ -53,7 +53,6 @@ button { font-family: inherit; }
   letter-spacing: -0.5px;
 }
 .brand span { color: var(--accent-2); }
-.brand i { color: var(--accent); font-style: normal; }
 
 .nav { display: flex; gap: 28px; font-size: 15px; color: var(--muted); }
 .nav a { transition: color 0.2s; }

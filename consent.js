@@ -1,5 +1,5 @@
 (function () {
-  // Gömülü Pixel Yarış kutusunda ikinci bir onay banner'ı gösterilmez;
+  // Gömülü yarış kutusunda ikinci bir onay banner'ı gösterilmez;
   // tercih yalnızca ana sitede sorulur.
   if (/[?&]embed=1(?:&|$)/.test(location.search)) return;
 

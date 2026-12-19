@@ -25,7 +25,7 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="index.html">Hızlı <span>Yaz</span><i>.</i></a>
+    <a class="brand" href="index.html">Hızlı <span>Yaz</span></a>
     <nav class="nav" aria-label="Ana menü">
       <a href="index.html">Ana Sayfa</a>
       <a href="index.html#oyun">Oyun</a>
@@ -45,7 +45,7 @@
 
       <h2>1. Hangi bilgiler saklanıyor?</h2>
       <p>Site normal oyunlarda bir sunucuya kayıt göndermez. Girdiğin oyuncu adı, skorların, oyun kayıtların ve tercihlerin yalnızca <strong>kendi tarayıcının yerel depolamasında (localStorage)</strong> tutulur ve kalıcı olarak başka kullanıcıların erişimine açılmaz.</p>
-      <p>Tek istisna <strong>Pixel Yarış online odasıdır</strong>: Oda oluşturduğunda veya bir odaya katıldığında, yalnızca görünen adın, oda kodu ve yarış içindeki konumun ücretsiz bir genel MQTT aktarıcısı üzerinden aynı odadaki oyunculara iletilir. Bu mesajlar sunucumuzda saklanmaz; aktarıcıdan geçici olarak geçer. Oda kodunu yalnızca yarışmak istediğin kişilerle paylaşman önerilir. Genel aktarıcıdaki mesajlar uçtan uca şifrelenmez; oda kodunu bilen üçüncü kişiler bu mesajları teknik olarak görebilir.</p>
+      <p>Tek istisna <strong>Yarış online odasıdır</strong>: Oda oluşturduğunda veya bir odaya katıldığında, yalnızca görünen adın, oda kodu ve yarış içindeki konumun ücretsiz bir genel MQTT aktarıcısı üzerinden aynı odadaki oyunculara iletilir. Bu mesajlar sunucumuzda saklanmaz; aktarıcıdan geçici olarak geçer. Oda kodunu yalnızca yarışmak istediğin kişilerle paylaşman önerilir. Genel aktarıcıdaki mesajlar uçtan uca şifrelenmez; oda kodunu bilen üçüncü kişiler bu mesajları teknik olarak görebilir.</p>
       <ul>
         <li>Oyuncu adı (takma ad) ve hesap bilgileri</li>
         <li>Oyun skorları, mod/seviye kayıtları ve istatistikler</li>
@@ -67,7 +67,7 @@
 
       <h2>3. Üçüncü taraf hizmetler</h2>
       <p>Site GitHub Pages üzerinde barındırılır. GitHub, sayfa isteklerine ilişkin teknik günlükler tutabilir. Ayrıntı için <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub gizlilik bildirimi</a>ne bakabilirsin.</p>
-      <p>Pixel Yarış online odaları, herkese açık ücretsiz MQTT aktarıcıları (EMQX ve HiveMQ) üzerinden çalışır. Bu hizmetler bağlantıya ilişkin IP adresi ve teknik günlükler tutabilir. Oyun mesajları kalıcı olarak depolanmaz; yalnızca oda açıkken diğer oyunculara iletilir. Ayrıntı için <a href="https://www.emqx.com/en/privacy-policy" target="_blank" rel="noopener">EMQX gizlilik politikası</a> ve <a href="https://www.hivemq.com/privacy-policy/" target="_blank" rel="noopener">HiveMQ gizlilik politikası</a> sayfalarına bakabilirsin.</p>
+      <p>Yarış online odaları, herkese açık ücretsiz MQTT aktarıcıları (EMQX ve HiveMQ) üzerinden çalışır. Bu hizmetler bağlantıya ilişkin IP adresi ve teknik günlükler tutabilir. Oyun mesajları kalıcı olarak depolanmaz; yalnızca oda açıkken diğer oyunculara iletilir. Ayrıntı için <a href="https://www.emqx.com/en/privacy-policy" target="_blank" rel="noopener">EMQX gizlilik politikası</a> ve <a href="https://www.hivemq.com/privacy-policy/" target="_blank" rel="noopener">HiveMQ gizlilik politikası</a> sayfalarına bakabilirsin.</p>
 
       <h2>4. Çocukların gizliliği</h2>
       <p>Site 13 yaşından küçük çocuklardan bilerek kişisel bilgi toplamaz. Normal oyun verileri yalnızca kullanıcının kendi tarayıcısında saklanır. Online odada yalnızca takma ad ve oyun konumu paylaşılır; gerçek ad, e-posta veya telefon istenmez.</p>
@@ -87,7 +87,7 @@
 
   <footer class="site-footer">
     <span>Hızlı Yaz · Türkçe hızlı yazma oyunu</span>
-    <span><a href="gizlilik.html">Gizlilik</a> · <a href="sss.html">SSS</a> · <a href="index.html?mod=yaris#oyun">Pixel Yarış</a> · <a href="hakkinda.html">Hakkında</a> · <a href="https://github.com/merhaba1xy/hizliyaz/issues" target="_blank" rel="noopener">İletişim</a></span>
+    <span><a href="gizlilik.html">Gizlilik</a> · <a href="sss.html">SSS</a> · <a href="index.html?mod=yaris#oyun">Yarış</a> · <a href="hakkinda.html">Hakkında</a> · <a href="https://github.com/merhaba1xy/hizliyaz/issues" target="_blank" rel="noopener">İletişim</a></span>
   </footer>
   <script>
     document.getElementById('consentReset').addEventListener('click', function () {

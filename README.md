@@ -62,16 +62,17 @@ Rekorlar tarayıcının yerel depolamasında saklanır.
 - Veri yoksa "Örnek haritayı göster" düğmesi özelliğin nasıl göründüğünü gösterir.
 - Veriler yalnızca bu tarayıcıda tutulur; sayfadaki sıfırlama düğmesiyle silinebilir.
 
-## Pixel Yarış
+## Yarış
 
 - Yarış modu, ana oyun alanındaki mod seçicisinde **Normal / Reflex / Zaman / Yarış** seçeneklerinden biridir; tıklayınca oyun kartının içinde görünür. `pixel-yaris.html` doğrudan erişim ve SEO için korunur.
-- Ekranda tek satır akan metni doğru yazdıkça araba hız kazanır; yanlış harf göstergeden 3 km/s düşer ve geçilir, `Backspace` ile silip düzeltebilirsin. Metin, rastgele bölümden başlayan bir yolculuk hikâyesidir; noktalama işareti yazman gerekmez ve metin sağdan yenilenir.
+- Ekranda tek satır akan metni doğru yazdıkça araba hız kazanır; her doğru harf 4 km/sa kazandırır, yanlış harf 3 km/s düşer ve geçilir. `Backspace` ile silip düzeltebilirsin. Metin, rastgele bölümden başlayan bir yolculuk hikâyesidir; noktalama işareti yazman gerekmez ve metin sağdan yenilenir.
 - Botlar oyuncunun hızına bağlı değildir: ortalama bir insanın yazma temposunda (≈40 kelime/dk, bu pistte ~0,046 ilerleme/sn) sabit hızla ilerlerler. Hızlı yazan öne geçer, geride kalanı botlar geçer.
-- Her doğru harf göstergede 3 km/sa artış, her yanlış harf 3 km/sa düşüş sağlar; boşluklar için ekstra hız yoktur.
+- Her doğru harf göstergede 4 km/sa artış, her yanlış harf 3 km/sa düşüş sağlar; boşluklar için ekstra hız yoktur.
 - Şapkalı harfler (`â`, `î`, `û`) düz harf olarak (`a`, `i`, `u`) yazıldığında da doğru sayılır.
 - Pist uzatıldı (`WORLD_FINISH = 1900`); mesafe tabelaları finişe göre konumlanır.
 - Araçların üstünde oyuncu adları görünür; alttaki yuvarlak hız göstergesi anlık hızı ve oda kodunu gösterir.
-- Üç bota karşı veya 4 karakterlik oda koduyla online yarışılabilir. Online mod, ücretsiz genel MQTT aktarıcıları (`broker.emqx.io`, `broker.hivemq.com`) üzerinden çalışır; yalnızca oda kodu, görünen ad ve yarış konumu paylaşılır, kalıcı kayıt tutulmaz.
+- **Araç Modifiye (Garaj):** bot/online fark etmeksizin araç modeli (sedan, SUV, hatchback, station wagon, spor coupe, pickup), kasa rengi, jant, lastik, cam, far/stop, spoyler/body kit ve plaka/numara ayarları yapılabilir. Ayarlar `hizliyaz.raceGarage` anahtarında saklanır, yalnızca görünümü etkiler; online odada `car` alanıyla paylaşılır. Botlar her yarışta rastgele görünüm alır. Panel gizlenmez; yarış sayfasında her zaman açık görünür ve bütün parçalar ücretsizdir.
+- Üç bota karşı veya 4 karakterlik oda koduyla online yarışılabilir. Online mod, ücretsiz genel MQTT aktarıcıları (`broker.emqx.io`, `broker.hivemq.com`) üzerinden çalışır; yalnızca oda kodu, görünen ad, yarış konumu ve araba görünümü (model, kasa rengi, jant, cam, far/stop, spoyler, plaka) paylaşılır, kalıcı kayıt tutulmaz.
 - En iyi süre, galibiyet (yalnızca 1. olunan yarışlar) ve kelime/hata toplamları `hizliyaz.pixelRace` anahtarında yalnızca bu tarayıcıda saklanır. Galibiyet kartındaki **Detay** düğmesi en iyi galibiyeti (tek sonuç) ve son 7 yarışın bitiş sırasını gösterir; daha hızlı bir galibiyet gelince en iyi sonuç güncellenir.
 - Ana oyun kartı, `araclar.html`, ana sayfa promosu, site menüsü ve sitemap üzerinden bağlantılıdır.
 
@@ -89,5 +90,5 @@ Rekorlar tarayıcının yerel depolamasında saklanır.
 - `styles.css` — tasarım, metin sarma ve mobil uyum
 - `script.js` — oyun mantığı, modlar, zorluk açıklamaları, isim ve yönetici logları
 - `server.vbs`, `launch.vbs` — eski yerel sunucu betikleri
-- `pixel-yaris.html` - akan metni yazdıran, bot ve online odalı pixel araba yarışı
+- `pixel-yaris.html` - akan metni yazdıran, bot ve online odalı yatay araba yarışı (dosya adı eski bağlantılar için korunur)
 - `robots.txt`, `sitemap.xml` — SEO dosyaları

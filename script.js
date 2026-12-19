@@ -34,7 +34,7 @@ const MODE_NOTES = {
   normal: () => 'Normal: sabit süre, uzun metin. Mevcut oyun.',
   reflex: (duration) => `Reflex: tek kelime, tüm kelimeler farklı, ${duration} saniye.`,
   zaman: () => 'Zaman: 5 saniye ile başla, doğru yazdıkça +3 sn, zaman hızlanır.',
-  yaris: () => 'Yarış: Pixel Yarış ile akan metni yazdırarak arabanı sür; botlara veya online oyunculara karşı yarış.'
+  yaris: () => 'Yarış: akan metni yazdırarak arabanı sür; botlara veya online oyunculara karşı yarış.'
 };
 
 function getModeNote(mode) {

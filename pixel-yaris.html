@@ -196,16 +196,25 @@
       border-left: 3px solid var(--accent-2);
     }
     .garage-head small { color: var(--muted); font-weight: 400; font-size: 11px; }
-    .garage-body { padding: 4px 14px 14px; border-top: 1px dashed var(--card-border); }
+    .garage-tabs { display:flex; flex-wrap:wrap; gap:8px; padding:10px 14px 0; border-top:1px dashed var(--card-border); }
+    .garage-tab {
+      padding:8px 12px; border-radius:999px; border:1px solid var(--card-border); background:rgba(255,255,255,0.04);
+      color:var(--muted); font-size:12px; font-weight:700; cursor:pointer;
+    }
+    .garage-tab:hover { color:var(--text); border-color:rgba(127,216,255,0.35); }
+    .garage-tab.is-active { background:rgba(51,227,196,0.14); color:#dffcf6; border-color:rgba(51,227,196,0.45); box-shadow:0 0 0 1px rgba(51,227,196,0.15) inset; }
+    .garage-body { padding: 8px 14px 14px; }
+    .garage-group { display:none; }
+    .garage-group.is-active { display:block; }
     .garage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0; }
     .garage-label { color: var(--muted); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
     .garage-color { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; }
     .garage-color input { width: 34px; height: 26px; padding: 0; border: 1px solid var(--card-border); border-radius: 6px; background: transparent; cursor: pointer; }
-    .garage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; margin: 10px 0; }
+    .garage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
     .garage-grid .field span { font-size: 10px; }
     .garage-grid .field input, .garage-grid .field select { width: 100%; }
-    .garage-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
-    .garage-note { color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .garage-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; padding-top:10px; border-top:1px dashed var(--card-border); }
+    .garage-note { color: var(--muted); font-size: 11px; line-height: 1.5; }
     .race-action-bar {
       display: flex;
       flex-wrap: wrap;
@@ -301,32 +310,70 @@
         <div><span>Durum</span><strong id="raceState">-</strong></div>
       </div>
 
-      <section class="garage" id="garagePanel" aria-labelledby="garageTitle">
-        <div class="garage-head"><span id="garageTitle">Araç Modifiye (Garaj)</span><small>Sadece görünüm · bol renk ve seçenek · tümü ücretsiz</small></div>
+            <section class="garage" id="garagePanel" aria-labelledby="garageTitle">
+        <div class="garage-head">
+          <span id="garageTitle">Araç Modifiye (Garaj)</span>
+          <small>Sadece görünüm • tümü ücretsiz</small>
+        </div>
+        <div class="garage-tabs" role="tablist" aria-label="Garaj kategorileri">
+          <button type="button" class="garage-tab is-active" data-garage-tab="paint" role="tab" aria-selected="true">Boya</button>
+          <button type="button" class="garage-tab" data-garage-tab="body" role="tab" aria-selected="false">Gövde / Tampon</button>
+          <button type="button" class="garage-tab" data-garage-tab="wheels" role="tab" aria-selected="false">Tekerlek / Jant</button>
+          <button type="button" class="garage-tab" data-garage-tab="lights" role="tab" aria-selected="false">Cam / Aydınlatma</button>
+          <button type="button" class="garage-tab" data-garage-tab="decal" role="tab" aria-selected="false">Etiket / Detay</button>
+        </div>
         <div class="garage-body">
-          <div class="garage-grid">
-            <label class="field"><span>Gövde modeli</span><select id="garageModel"><option value="sedan">Sedan</option><option value="suv">SUV</option><option value="hatchback">Hatchback</option><option value="wagon">Station Wagon</option><option value="coupe">Spor Coupe</option><option value="pickup">Pickup</option><option value="minivan">Minivan / MPV</option><option value="crossover">Crossover</option><option value="convertible">Kabriolet</option><option value="van">Van / Panelvan</option><option value="coupeSuv">Coupe SUV</option><option value="compact">Kompakt</option><option value="muscle">Muscle / Spor</option></select></label>
-            <label class="garage-color field"><span>Birincil renk</span><input type="color" id="garageColor" value="#33e3c4" aria-label="Birincil renk" /></label>
-            <label class="garage-color field"><span>İkincil renk (geçiş)</span><input type="color" id="garageAccent" value="#ffd166" aria-label="İkincil renk (geçiş)" /></label>
-            <label class="garage-color field"><span>Şerit / detay rengi</span><input type="color" id="garageStripeColor" value="#ffffff" aria-label="Şerit rengi" /></label>
-            <label class="field"><span>Kaplama</span><select id="garageFinish"><option value="gloss">Parlak</option><option value="metallic">Metalik</option><option value="pearl">Sedef</option><option value="satin">Saten</option><option value="matte">Mat</option></select></label>
-            <label class="field"><span>Şerit deseni</span><select id="garageStripe"><option value="none">Yok</option><option value="thin">İnce çizgi</option><option value="double">Çift çizgi</option><option value="sport">Spor şerit</option><option value="race">Yarış şeridi</option><option value="hood">Kaput şeridi</option></select></label>
-            <label class="field"><span>Cam rengi</span><select id="garageGlass"><option value="blue">Mavi</option><option value="smoke">Dumanlı</option><option value="green">Yeşil</option><option value="amber">Amber</option><option value="red">Kırmızı</option><option value="purple">Mor</option><option value="cyan">Camgöbeği</option><option value="clear">Açık buzlu</option></select></label>
-            <label class="field"><span>Jant rengi</span><select id="garageRim"><option value="silver">Gümüş</option><option value="black">Siyah</option><option value="gold">Altın</option><option value="red">Kırmızı</option><option value="white">Beyaz</option><option value="blue">Mavi</option><option value="purple">Mor</option><option value="orange">Turuncu</option></select></label>
-            <label class="field"><span>Jant stili</span><select id="garageRimStyle"><option value="classic">Klasik</option><option value="sport">Spor</option><option value="mesh">Mesh</option><option value="star">Yıldız</option><option value="turbine">Türbin</option></select></label>
-            <label class="field"><span>Lastik</span><select id="garageTire"><option value="street">Yol</option><option value="sport">Spor</option><option value="offroad">Off-road</option><option value="slick">Slick</option></select></label>
-            <label class="field"><span>Teker boyu</span><select id="garageWheelSize"><option value="stock">Standart</option><option value="sport">Spor</option><option value="large">Büyük</option></select></label>
-            <label class="field"><span>Süspansiyon</span><select id="garageRideHeight"><option value="stock">Standart</option><option value="low">Alçaltılmış</option><option value="high">Yükseltilmiş</option></select></label>
-            <label class="field"><span>Gövde kiti</span><select id="garageKit"><option value="stock">Standart</option><option value="sport">Spor</option><option value="race">Yarış</option><option value="wide">Geniş gövde</option></select></label>
-            <label class="field"><span>Spoiler</span><select id="garageSpoiler"><option value="none">Yok</option><option value="lip">Dudak</option><option value="sport">Spor</option><option value="gt">GT kanat</option><option value="drift">Drift kanat</option></select></label>
-            <label class="field"><span>Far / stop stili</span><select id="garageLights"><option value="classic">Klasik</option><option value="led">LED</option><option value="neon">Neon</option><option value="xenon">Xenon</option></select></label>
-            <label class="field"><span>Alt neon</span><select id="garageUnderglow"><option value="off">Kapalı</option><option value="blue">Mavi</option><option value="purple">Mor</option><option value="green">Yeşil</option><option value="red">Kırmızı</option><option value="cyan">Camgöbeği</option><option value="pink">Pembe</option><option value="orange">Turuncu</option><option value="white">Beyaz</option></select></label>
-            <label class="field"><span>Etiket stili</span><select id="garageDecalStyle"><option value="plaka">Plaka</option><option value="numara">Yarış no</option><option value="yazi">Yazı</option><option value="takim">Takım etiketi</option></select></label>
-            <label class="field"><span>Etiket metni</span><input id="garageDecal" maxlength="10" placeholder="Örn: HIZLI / 07" autocomplete="off" /></label>
+          <div class="garage-group is-active" data-garage-group="paint">
+            <div class="garage-grid">
+              <label class="garage-color field"><span>Birincil renk</span><input type="color" id="garageColor" value="#33e3c4" aria-label="Birincil renk" /></label>
+              <label class="garage-color field"><span>İkincil renk (geçiş)</span><input type="color" id="garageAccent" value="#ffd166" aria-label="İkincil renk" /></label>
+              <label class="garage-color field"><span>Şerit / detay rengi</span><input type="color" id="garageStripeColor" value="#ffffff" aria-label="Şerit rengi" /></label>
+              <label class="field"><span>Kaplama</span><select id="garageFinish"><option value="gloss">Parlak</option><option value="metallic">Metalik</option><option value="pearl">Sedef</option><option value="satin">Saten</option><option value="matte">Mat</option></select></label>
+              <label class="field"><span>Şerit deseni</span><select id="garageStripe"><option value="none">Yok</option><option value="thin">İnce çizgi</option><option value="double">Çift çizgi</option><option value="sport">Spor şerit</option><option value="race">Yarış şeridi</option><option value="hood">Kaput şeridi</option></select></label>
+            </div>
           </div>
+
+          <div class="garage-group" data-garage-group="body">
+            <div class="garage-grid">
+              <label class="field"><span>Gövde modeli</span><select id="garageModel"><option value="sedan">Sedan</option><option value="suv">SUV</option><option value="hatchback">Hatchback</option><option value="wagon">Station Wagon</option><option value="coupe">Spor Coupe</option><option value="pickup">Pickup</option><option value="minivan">Minivan / MPV</option><option value="crossover">Crossover</option><option value="convertible">Kabriolet</option><option value="van">Van / Panelvan</option><option value="coupeSuv">Coupe SUV</option><option value="compact">Kompakt</option><option value="muscle">Muscle / Spor</option></select></label>
+              <label class="field"><span>Gövde kiti</span><select id="garageKit"><option value="stock">Standart</option><option value="sport">Spor</option><option value="race">Yarış</option><option value="wide">Geniş gövde</option></select></label>
+              <label class="field"><span>Ön tampon</span><select id="garageFrontBumper"><option value="stock">Standart</option><option value="sport">Spor</option><option value="race">Yarış</option><option value="offroad">Off-road</option></select></label>
+              <label class="field"><span>Arka tampon</span><select id="garageRearBumper"><option value="stock">Standart</option><option value="sport">Spor</option><option value="diffuser">Difüzör</option><option value="offroad">Off-road</option></select></label>
+              <label class="field"><span>Yan etek</span><select id="garageSideSkirt"><option value="stock">Standart</option><option value="sport">Spor</option><option value="wide">Geniş</option><option value="carbon">Karbon görünüm</option></select></label>
+              <label class="field"><span>Kaput</span><select id="garageHood"><option value="stock">Standart</option><option value="vent">Havalandırmalı</option><option value="scoop">Scoops</option><option value="carbon">Karbon görünüm</option></select></label>
+              <label class="field"><span>Spoiler</span><select id="garageSpoiler"><option value="none">Yok</option><option value="lip">Dudak</option><option value="sport">Spor</option><option value="gt">GT kanat</option><option value="drift">Drift kanat</option></select></label>
+              <label class="field"><span>Süspansiyon</span><select id="garageRideHeight"><option value="stock">Standart</option><option value="low">Alçaltılmış</option><option value="high">Yükseltilmiş</option></select></label>
+            </div>
+          </div>
+
+          <div class="garage-group" data-garage-group="wheels">
+            <div class="garage-grid">
+              <label class="field"><span>Jant rengi</span><select id="garageRim"><option value="silver">Gümüş</option><option value="black">Siyah</option><option value="gold">Altın</option><option value="red">Kırmızı</option><option value="white">Beyaz</option><option value="blue">Mavi</option><option value="purple">Mor</option><option value="orange">Turuncu</option></select></label>
+              <label class="field"><span>Jant stili</span><select id="garageRimStyle"><option value="classic">Klasik</option><option value="sport">Spor</option><option value="mesh">Mesh</option><option value="star">Yıldız</option><option value="turbine">Türbin</option></select></label>
+              <label class="field"><span>Lastik</span><select id="garageTire"><option value="street">Yol</option><option value="sport">Spor</option><option value="offroad">Off-road</option><option value="slick">Slick</option></select></label>
+              <label class="field"><span>Teker boyu</span><select id="garageWheelSize"><option value="stock">Standart</option><option value="sport">Spor</option><option value="large">Büyük</option></select></label>
+            </div>
+          </div>
+
+          <div class="garage-group" data-garage-group="lights">
+            <div class="garage-grid">
+              <label class="field"><span>Cam rengi</span><select id="garageGlass"><option value="blue">Mavi</option><option value="smoke">Dumanlı</option><option value="green">Yeşil</option><option value="amber">Amber</option><option value="red">Kırmızı</option><option value="purple">Mor</option><option value="cyan">Camgöbeği</option><option value="clear">Açık buzlu</option></select></label>
+              <label class="field"><span>Far / stop stili</span><select id="garageLights"><option value="classic">Klasik</option><option value="led">LED</option><option value="neon">Neon</option><option value="xenon">Xenon</option></select></label>
+              <label class="field"><span>Alt neon</span><select id="garageUnderglow"><option value="off">Kapalı</option><option value="blue">Mavi</option><option value="purple">Mor</option><option value="green">Yeşil</option><option value="red">Kırmızı</option><option value="cyan">Camgöbeği</option><option value="pink">Pembe</option><option value="orange">Turuncu</option><option value="white">Beyaz</option></select></label>
+            </div>
+          </div>
+
+          <div class="garage-group" data-garage-group="decal">
+            <div class="garage-grid">
+              <label class="field"><span>Etiket stili</span><select id="garageDecalStyle"><option value="plaka">Plaka</option><option value="numara">Yarış no</option><option value="yazi">Yazı</option><option value="takim">Takım etiketi</option></select></label>
+              <label class="field"><span>Etiket metni</span><input id="garageDecal" maxlength="10" placeholder="Örn: HIZLI / 07" autocomplete="off" /></label>
+              <label class="garage-color field"><span>Etiket rengi</span><input type="color" id="garageDecalColor" value="#ffffff" aria-label="Etiket rengi" /></label>
+            </div>
+          </div>
+
           <div class="garage-actions">
             <button type="button" class="btn btn-ghost btn-mini" id="garageReset">Sıfırla</button>
-            <span class="garage-note">Bütün modifiyeler ücretsizdir ve sadece görünümü etkiler. Birincil renk gövdeye yayılır, ikincil renk geçiş verir; şerit, jant, cam, neon, kit, spoiler ve etiket seçimlerin yarış pistinde anında görünür.</span>
+            <span class="garage-note">Tüm modifiyeler ücretsizdir ve sadece görünümü etkiler. Kategori butonlarıyla boya, tampon/gövde, tekerlek, aydınlatma ve etiket ayarlarını ayrı ayrı açabilirsin.</span>
           </div>
         </div>
       </section>
@@ -473,17 +520,13 @@
       var W = 480;
       var H = 300;
 
-      // Yatay pist ve 30° yan görünüm: pist doğrudan sağa bakar, şeritler
-      // ekranda üst üste dizilir. Arabalar yan profilden ama hafif üstten
-      // görünür. Pist ekrandan çok daha uzundur; kamera oyuncuyu takip eder
-      // ve finiş çizgisi yalnızca son düzlükte görünür.
+      // Yatay pist: kamera oyuncuyu takip eder.
       var ROAD_TOP = 86;
       var ROAD_BOTTOM = 240;
       var LANE_Y = [106, 142, 178, 214];
       var LANE_SCALE = [0.72, 0.8, 0.88, 0.96];
       var WORLD_START = 140;
-      var trackLengthM = DEFAULT_TRACK_LENGTH;
-      var WORLD_FINISH = WORLD_START + trackLengthM * 1.6;
+      var WORLD_FINISH = 1900;
       var WORLD_LEN = WORLD_FINISH - WORLD_START;
       var CAM_LEAD = 120;
       var CAM_DRIFT = 150;
@@ -590,7 +633,14 @@
         garageUnderglow: document.getElementById('garageUnderglow'),
         garageDecalStyle: document.getElementById('garageDecalStyle'),
         garageDecal: document.getElementById('garageDecal'),
-        garageReset: document.getElementById('garageReset')
+        garageDecalColor: document.getElementById('garageDecalColor'),
+        garageFrontBumper: document.getElementById('garageFrontBumper'),
+        garageRearBumper: document.getElementById('garageRearBumper'),
+        garageSideSkirt: document.getElementById('garageSideSkirt'),
+        garageHood: document.getElementById('garageHood'),
+        garageReset: document.getElementById('garageReset'),
+        garageTabs: Array.prototype.slice.call(document.querySelectorAll('[data-garage-tab]')),
+        garageGroups: Array.prototype.slice.call(document.querySelectorAll('[data-garage-group]'))
       };
       var modeButtons = Array.prototype.slice.call(document.querySelectorAll('.race-mode'));
 
@@ -677,6 +727,10 @@
         lights: ['classic', 'led', 'neon', 'xenon'],
         kit: ['stock', 'sport', 'race', 'wide'],
         spoiler: ['none', 'lip', 'sport', 'gt', 'drift'],
+        frontBumper: ['stock', 'sport', 'race', 'offroad'],
+        rearBumper: ['stock', 'sport', 'diffuser', 'offroad'],
+        sideSkirt: ['stock', 'sport', 'wide', 'carbon'],
+        hood: ['stock', 'vent', 'scoop', 'carbon'],
         finish: ['gloss', 'metallic', 'pearl', 'matte', 'satin'],
         stripe: ['none', 'thin', 'double', 'sport', 'race', 'hood'],
         underglow: ['off', 'blue', 'purple', 'green', 'red', 'cyan', 'pink', 'orange', 'white'],
@@ -702,7 +756,12 @@
         wheelSize: 'stock',
         rideHeight: 'stock',
         decal: '',
-        decalStyle: 'plaka'
+        decalStyle: 'plaka',
+        decalColor: '#ffffff',
+        frontBumper: 'stock',
+        rearBumper: 'stock',
+        sideSkirt: 'stock',
+        hood: 'stock'
       };
       var GARAGE_RIM_COLORS = { silver: '#d8e2f2', black: '#2a2f3a', gold: '#ffd166', red: '#ff4d5e', white: '#f4f7ff', blue: '#4aa8ff', purple: '#b388ff', orange: '#ff914d' };
       var GARAGE_TIRE_COLORS = { street: '#1e2534', sport: '#0a0c12', offroad: '#3d3522', slick: '#14161c' };
@@ -985,7 +1044,12 @@
           wheelSize: pick('wheelSize'),
           rideHeight: pick('rideHeight'),
           decal: decal,
-          decalStyle: pick('decalStyle')
+          decalStyle: pick('decalStyle'),
+          decalColor: typeof src.decalColor === 'string' && /^#[0-9a-fA-F]{6}$/.test(src.decalColor) ? src.decalColor.toLowerCase() : DEFAULT_GARAGE.decalColor,
+          frontBumper: pick('frontBumper'),
+          rearBumper: pick('rearBumper'),
+          sideSkirt: pick('sideSkirt'),
+          hood: pick('hood')
         };
       }
 
@@ -1040,6 +1104,11 @@
         if (els.garageUnderglow) els.garageUnderglow.value = garage.underglow;
         if (els.garageDecalStyle) els.garageDecalStyle.value = garage.decalStyle;
         if (els.garageDecal) els.garageDecal.value = garage.decal || '';
+        if (els.garageDecalColor) els.garageDecalColor.value = garage.decalColor;
+        if (els.garageFrontBumper) els.garageFrontBumper.value = garage.frontBumper;
+        if (els.garageRearBumper) els.garageRearBumper.value = garage.rearBumper;
+        if (els.garageSideSkirt) els.garageSideSkirt.value = garage.sideSkirt;
+        if (els.garageHood) els.garageHood.value = garage.hood;
       }
 
       function applyConfigToCar(car, cfg) {
@@ -1134,6 +1203,11 @@
         if (els.garageUnderglow) garage.underglow = els.garageUnderglow.value;
         if (els.garageDecalStyle) garage.decalStyle = els.garageDecalStyle.value;
         if (els.garageDecal) garage.decal = els.garageDecal.value;
+        if (els.garageDecalColor) garage.decalColor = els.garageDecalColor.value;
+        if (els.garageFrontBumper) garage.frontBumper = els.garageFrontBumper.value;
+        if (els.garageRearBumper) garage.rearBumper = els.garageRearBumper.value;
+        if (els.garageSideSkirt) garage.sideSkirt = els.garageSideSkirt.value;
+        if (els.garageHood) garage.hood = els.garageHood.value;
         commitGarage();
       }
 
@@ -1822,6 +1896,34 @@
         paint.addColorStop(0, accentColor);
         paint.addColorStop(1, car.body);
         polygon(profile.body, paint);
+
+        // Ek gövde seçenekleri (sadece görünüm)
+        var bumperColor = (cfg.sideSkirt === 'carbon' || cfg.hood === 'carbon') ? '#2a2f39' : shadeHex(car.body, -0.28);
+        var skirtColor = cfg.sideSkirt === 'carbon' ? '#242933' : shadeHex(car.body, -0.34);
+        if (cfg.frontBumper && cfg.frontBumper !== 'stock') {
+          ctx.fillStyle = bumperColor;
+          var fb = cfg.frontBumper === 'offroad' ? 4 : (cfg.frontBumper === 'race' ? 3 : 2);
+          ctx.fillRect(profile.front - 2, 3, fb, 4);
+          if (cfg.frontBumper === 'race') { ctx.fillStyle = shadeHex(accentColor, -0.1); ctx.fillRect(profile.front - 1, 6, 3, 1); }
+          if (cfg.frontBumper === 'sport') { ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fillRect(profile.front - 1, 4, 2, 1); }
+        }
+        if (cfg.rearBumper && cfg.rearBumper !== 'stock') {
+          ctx.fillStyle = bumperColor;
+          var rb = cfg.rearBumper === 'offroad' ? 4 : 3;
+          ctx.fillRect(profile.tail - rb + 2, 3, rb, 4);
+          if (cfg.rearBumper === 'diffuser') { ctx.fillStyle = '#1a1f2a'; ctx.fillRect(profile.tail - 2, 6, 4, 1); ctx.fillRect(profile.tail - 1, 5, 1, 2); ctx.fillRect(profile.tail + 1, 5, 1, 2); }
+        }
+        if (cfg.sideSkirt && cfg.sideSkirt !== 'stock') {
+          ctx.fillStyle = skirtColor;
+          ctx.fillRect(profile.tail + 5, 7, profile.front - profile.tail - 10, cfg.sideSkirt === 'wide' ? 2 : 1);
+          if (cfg.sideSkirt === 'sport') { ctx.fillStyle = accentColor; ctx.globalAlpha = 0.6; ctx.fillRect(profile.tail + 8, 7, profile.front - profile.tail - 16, 1); ctx.globalAlpha = 1; }
+        }
+        if (cfg.hood && cfg.hood !== 'stock') {
+          ctx.fillStyle = cfg.hood === 'carbon' ? 'rgba(20,24,32,0.55)' : 'rgba(0,0,0,0.18)';
+          if (cfg.hood === 'vent') { ctx.fillRect(profile.front - 12, -1, 5, 1); ctx.fillRect(profile.front - 12, 1, 5, 1); }
+          else if (cfg.hood === 'scoop') { ctx.fillRect(profile.front - 13, -3, 6, 2); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(profile.front - 12, -2, 4, 1); }
+          else if (cfg.hood === 'carbon') { ctx.fillRect(profile.front - 16, -3, 12, 4); }
+        }
 
         if (cfg.stripe && cfg.stripe !== 'none') {
           ctx.fillStyle = cfg.stripeColor || '#ffffff';
@@ -3059,18 +3161,42 @@
 
       els.leaveRoom.addEventListener('click', leaveRoom);
 
-      els.garageColor.addEventListener('input', function () { garage.body = els.garageColor.value; commitGarage(); });
-      els.garageAccent.addEventListener('input', function () { garage.accent = els.garageAccent.value; commitGarage(); });
-      if (els.garageStripeColor) els.garageStripeColor.addEventListener('input', function () { garage.stripeColor = els.garageStripeColor.value; commitGarage(); });
-      [els.garageModel, els.garageFinish, els.garageStripe, els.garageGlass, els.garageRim, els.garageRimStyle, els.garageTire, els.garageWheelSize, els.garageRideHeight, els.garageKit, els.garageSpoiler, els.garageLights, els.garageUnderglow, els.garageDecalStyle].forEach(function (control) {
-        if (control) control.addEventListener('change', readGarageControls);
+      function setGarageTab(tab) {
+        if (!els.garageTabs || !els.garageTabs.length) return;
+        var found = false;
+        els.garageTabs.forEach(function (btn) { if (btn.getAttribute('data-garage-tab') === tab) found = true; });
+        var active = found ? tab : (els.garageTabs[0].getAttribute('data-garage-tab') || 'paint');
+        els.garageTabs.forEach(function (btn) {
+          var on = btn.getAttribute('data-garage-tab') === active;
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+          btn.setAttribute('tabindex', on ? '0' : '-1');
+        });
+        (els.garageGroups || []).forEach(function (group) {
+          var on = group.getAttribute('data-garage-group') === active;
+          group.classList.toggle('is-active', on);
+          group.hidden = !on;
+        });
+      }
+
+      [els.garageColor, els.garageAccent, els.garageStripeColor, els.garageModel, els.garageFinish, els.garageStripe, els.garageGlass, els.garageRim, els.garageRimStyle, els.garageTire, els.garageWheelSize, els.garageRideHeight, els.garageKit, els.garageSpoiler, els.garageLights, els.garageUnderglow, els.garageDecalStyle, els.garageDecalColor, els.garageFrontBumper, els.garageRearBumper, els.garageSideSkirt, els.garageHood].forEach(function (control) {
+        if (!control) return;
+        control.addEventListener('change', readGarageControls);
+        control.addEventListener('input', readGarageControls);
       });
       if (els.garageDecal) els.garageDecal.addEventListener('input', readGarageControls);
 
-      els.garageReset.addEventListener('click', function () {
+      if (els.garageReset) els.garageReset.addEventListener('click', function () {
         garage = JSON.parse(JSON.stringify(DEFAULT_GARAGE));
         commitGarage();
       });
+
+      if (els.garageTabs && els.garageTabs.length) {
+        els.garageTabs.forEach(function (btn) {
+          btn.addEventListener('click', function () { setGarageTab(btn.getAttribute('data-garage-tab')); });
+        });
+        setGarageTab('paint');
+      }
 
       if (els.raceLength) {
         els.raceLength.addEventListener('change', function () {

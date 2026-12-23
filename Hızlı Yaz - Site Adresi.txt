@@ -1,0 +1,8 @@
+Hızlı Yaz - Kalıcı ve herkese açık site adresi
+
+https://merhaba1xy.github.io/hizliyaz/
+
+Bu bağlantı kalıcıdır, şifre gerektirmez ve herkes erişebilir.
+Girişte oyuncu adı istenir; rekorlar "En iyi sonuçlar" tablosunda isimle görünür.
+
+Yerel kullanım: masaüstündeki "Hızlı Yaz" kısayolu bu adresi uygulama penceresinde açar.

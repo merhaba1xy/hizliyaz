@@ -765,7 +765,7 @@ function changeSetting(key, value) {
     els.raceEmbed.hidden = !isRace;
     if (isRace) {
       const src = els.raceFrame.getAttribute('src') || '';
-      if (src.indexOf('embed=1') === -1) els.raceFrame.src = 'pixel-yaris.html?embed=1';
+      if (src.indexOf('embed=1') === -1) els.raceFrame.src = 'pixel-yaris.html?embed=1&v=' + Date.now();
     } else if (wasRace) {
       els.raceFrame.src = 'about:blank';
     }

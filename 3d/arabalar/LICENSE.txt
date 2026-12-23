@@ -1,0 +1,27 @@
+CC0 1.0 Universal (public domain)
+
+3D car models used by the Hızlı Yaz garage showroom, downloaded from Mint
+(https://mint.gg/free-3d-models/category/cars). Every model in that catalog is
+released under CC0 1.0 Universal: free for personal and commercial use,
+modification and redistribution, with no attribution required.
+
+Local files:
+  sedan.glb        blue-sedan-car
+  suv.glb          black-suv
+  hatchback.glb    blue-hatchback-car
+  wagon.glb        low-poly-station-wagon
+  coupe.glb        red-sports-car
+  pickup.glb       compact-pickup-truck
+  minivan.glb      low-poly-minivan
+  crossover.glb    black-crossover-suv
+  convertible.glb  low-poly-convertible
+  van.glb          low-poly-delivery-van
+  coupeSuv.glb     black-coupe-suv
+  compact.glb      black-city-car
+  muscle.glb       modern-muscle-car
+
+Source pages: https://mint.gg/free-3d-models/<slug>
+License deed: https://creativecommons.org/publicdomain/zero/1.0/
+
+The garage recolors the embedded base-color texture at runtime; the original
+files are kept unchanged.

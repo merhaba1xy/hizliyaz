@@ -71,8 +71,10 @@ Rekorlar tarayıcının yerel depolamasında saklanır.
 - Şapkalı harfler (`â`, `î`, `û`) düz harf olarak (`a`, `i`, `u`) yazıldığında da doğru sayılır.
 - Pist uzatıldı (`WORLD_FINISH = 1900`); mesafe tabelaları finişe göre konumlanır.
 - Araçların üstünde oyuncu adları görünür; alttaki yuvarlak hız göstergesi anlık hızı ve oda kodunu gösterir.
-- **Araç Modifiye (Garaj):** bot/online fark etmeksizin araç modeli (sedan, SUV, hatchback, station wagon, spor coupe, pickup), kasa rengi, jant, lastik, cam, far/stop, spoyler/body kit ve plaka/numara ayarları yapılabilir. Ayarlar `hizliyaz.raceGarage` anahtarında saklanır, yalnızca görünümü etkiler; online odada `car` alanıyla paylaşılır. Botlar her yarışta rastgele görünüm alır. Panel gizlenmez; yarış sayfasında her zaman açık görünür ve bütün parçalar ücretsizdir.
-- Üç bota karşı veya 4 karakterlik oda koduyla online yarışılabilir. Online mod, ücretsiz genel MQTT aktarıcıları (`broker.emqx.io`, `broker.hivemq.com`) üzerinden çalışır; yalnızca oda kodu, görünen ad, yarış konumu ve araba görünümü (model, kasa rengi, jant, cam, far/stop, spoyler, plaka) paylaşılır, kalıcı kayıt tutulmaz.
+- **Araç Modifiye (Garaj):** bol seçenekli ve ücretsiz kozmetik modifiye: gövde modeli (sedan, SUV, crossover, hatchback, station wagon, spor coupe, pickup, minivan/MPV, kabriolet, van, coupe SUV, kompakt, muscle), birincil/ikincil/şerit renkleri, kaplama, şerit deseni, cam rengi, jant rengi/stili, lastik, teker boyu, süspansiyon yüksekliği, gövde kiti, spoiler, far/stop stili, alt neon ve etiket (plaka/numara/yazı/takım). Değişiklikler yarış pistine anında yansır; sadece görünümü etkiler (hız/puan/bot temposu değişmez) ve online odada paylaşılır.
+- Yatay pistte kullanılan 2D araç spritesları **CC0 lisanslı Kenney Pixel Vehicle Pack** görüntülerinden alınır ve `arabalar/` klasöründe yerel olarak sunulur; modeller birbirinden farklı görünür. Gövde piksellerinde birincil renkten ikincil renge önden arkaya doğru doğrusal bir geçiş uygulanır; cam rengi cama, jant rengi jantlara birebir düz renk olarak uygulanır; lastik ve far/stop pikselleri değiştirilmez. Ek parça çizilmez. Kaynak: https://opengameart.org/content/pixel-vehicle-pack (CC0), lisans metni `arabalar/LICENSE.txt`.
+- 360° showroom ve yarış ekranını kaplayan "Hazır?" / "YARIŞ" yazıları kaldırıldı. Yarışı başlatmak için pistin üstündeki **Yarışı Başla** düğmesi kullanılır; geri sayım ve yarış sırasında bu düğme gizlenir, bitişte sonuç metni ve **Tekrar Yarış / Lobiye Dön** düğmesi aynı çubukta görünür.
+- Üç bota karşı veya 4 karakterlik oda koduyla online yarışılabilir. Online modda yalnızca **odayı oluşturan kişi** yarışı başlatabilir; diğer oyuncuların başlatma düğmesi gösterilmez ve yabancı başlatma mesajları yok sayılır. Online mod, ücretsiz genel MQTT aktarıcıları (`broker.emqx.io`, `broker.hivemq.com`) üzerinden çalışır; yalnızca oda kodu, görünen ad, yarış konumu ve araba görünümü (model, birincil/ikincil/cam/jant renkleri) paylaşılır, kalıcı kayıt tutulmaz.
 - En iyi süre, galibiyet (yalnızca 1. olunan yarışlar) ve kelime/hata toplamları `hizliyaz.pixelRace` anahtarında yalnızca bu tarayıcıda saklanır. Galibiyet kartındaki **Detay** düğmesi en iyi galibiyeti (tek sonuç) ve son 7 yarışın bitiş sırasını gösterir; daha hızlı bir galibiyet gelince en iyi sonuç güncellenir.
 - Ana oyun kartı, `araclar.html`, ana sayfa promosu, site menüsü ve sitemap üzerinden bağlantılıdır.
 
@@ -90,5 +92,6 @@ Rekorlar tarayıcının yerel depolamasında saklanır.
 - `styles.css` — tasarım, metin sarma ve mobil uyum
 - `script.js` — oyun mantığı, modlar, zorluk açıklamaları, isim ve yönetici logları
 - `server.vbs`, `launch.vbs` — eski yerel sunucu betikleri
-- `pixel-yaris.html` - akan metni yazdıran, bot ve online odalı yatay araba yarışı (dosya adı eski bağlantılar için korunur)
+- `pixel-yaris.html` - akan metni yazdıran, bot ve online odalı yatay araba yarışı; garaj ve pist üstündeki başlatma çubuğu (dosya adı eski bağlantılar için korunur)
+- `arabalar/` — pistte kullanılan 13 CC0 2D araç spritesı ve lisans metni
 - `robots.txt`, `sitemap.xml` — SEO dosyaları

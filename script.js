@@ -133,6 +133,17 @@ const els = {
   closePlayerModal: document.getElementById('closePlayerModal'),
   visitorsList: document.getElementById('visitorsList'),
   currentNameLabel: document.getElementById('currentNameLabel'),
+  profileAvatar: document.getElementById('profileAvatar'),
+  profileName: document.getElementById('profileName'),
+  profileTitle: document.getElementById('profileTitle'),
+  profileLevel: document.getElementById('profileLevel'),
+  profileProgressLabel: document.getElementById('profileProgressLabel'),
+  profileProgressCount: document.getElementById('profileProgressCount'),
+  profileProgressFill: document.getElementById('profileProgressFill'),
+  profileToday: document.getElementById('profileToday'),
+  profileGoal: document.getElementById('profileGoal'),
+  profileBadge: document.getElementById('profileBadge'),
+  profileMotto: document.getElementById('profileMotto'),
   nameModal: document.getElementById('nameModal'),
   nameModalTitle: document.getElementById('nameModalTitle'),
   nameForm: document.getElementById('nameForm'),
@@ -732,6 +743,7 @@ function updatePersonalBest() {
     : 'Henüz oyun oynamadın.';
 
   renderPersonalGames();
+  updateProfileCard();
 }
 
 function setupSegmented(element, onSelect) {
@@ -819,12 +831,77 @@ els.clearScores.addEventListener('click', () => {
   updatePersonalBest();
 });
 
+const AVATAR_KEY = 'hizliyaz.avatar';
+const AVATAR_CHOICES = ['??','?','??','??','??','??','??','??','??','??','??','??'];
+function readAvatarChoice() {
+  try { const v = parseInt(localStorage.getItem(AVATAR_KEY), 10); return Number.isFinite(v) ? ((v % AVATAR_CHOICES.length) + AVATAR_CHOICES.length) % AVATAR_CHOICES.length : -1; } catch (e) { return -1; }
+}
+function writeAvatarChoice(i) { try { localStorage.setItem(AVATAR_KEY, String(i)); } catch (e) {} }
+function nameHue(name) {
+  let h = 0; const s = String(name || 'H');
+  for (let i = 0; i < s.length; i += 1) h = (h * 31 + s.charCodeAt(i)) % 360;
+  return h;
+}
+function profileTitleFor(level) {
+  if (level >= 20) return 'Efsane Yaz?c?';
+  if (level >= 12) return 'Usta Yaz?c?';
+  if (level >= 7) return 'H?z Ustas?';
+  if (level >= 4) return 'Klavyeci';
+  if (level >= 2) return '??rak';
+  return 'Yeni Ba?layan';
+}
+function profileBadgeFor(games, bestWpm, bestZaman) {
+  if (bestWpm >= 80) return '80+ WPM';
+  if (bestZaman >= 20) return 'Zaman Ustas?';
+  if (games >= 25) return 'Maratoncu';
+  if (games >= 10) return 'Is?nan Klavye';
+  if (games >= 3) return '?lk Ad?mlar';
+  return 'Yeni';
+}
+function updateProfileCard() {
+  if (!els.profileName) return;
+  const name = playerName || 'Oyuncu';
+  const games = readStorage(GAMELOG_KEY, []).filter((g) => g.name === playerName);
+  const total = games.length;
+  const level = Math.floor(total / 5) + 1;
+  const inLevel = total % 5;
+  const nextNeed = 5;
+  const todayStr = new Date().toLocaleDateString('tr-TR');
+  const todayCount = games.filter((g) => g.date === todayStr).length;
+  const goal = 3;
+  const bestWpm = Math.max(0, ...games.map((g) => Number(g.wpm) || 0));
+  const bestZaman = Math.max(0, ...games.filter((g)=>g.mode==='zaman').map((g)=>Number(g.score||g.words||0)));
+  const hue = nameHue(name);
+  const avatarIdx = readAvatarChoice();
+  const avatarText = avatarIdx >= 0 ? AVATAR_CHOICES[avatarIdx] : (name.trim().charAt(0) || 'H').toLocaleUpperCase('tr-TR');
+
+  els.profileName.textContent = name;
+  els.profileTitle.textContent = profileTitleFor(level);
+  els.profileLevel.textContent = String(level);
+  els.profileProgressLabel.textContent = 'Sonraki seviye';
+  els.profileProgressCount.textContent = inLevel + ' / ' + nextNeed + ' oyun';
+  els.profileProgressFill.style.width = Math.round((inLevel / nextNeed) * 100) + '%';
+  els.profileToday.textContent = todayCount + ' oyun';
+  els.profileGoal.textContent = Math.min(todayCount, goal) + ' / ' + goal;
+  els.profileBadge.textContent = profileBadgeFor(total, bestWpm, bestZaman);
+  els.profileAvatar.textContent = avatarText;
+  els.profileAvatar.style.background = 'linear-gradient(135deg, hsl(' + hue + ' 70% 52%), hsl(' + ((hue+45)%360) + ' 75% 42%))';
+
+  let motto = 'Hedefin: bug?n 3 oyun oyna ve seriyi ba?lat.';
+  if (!playerName) motto = '?smini gir, profilin ve rekorlar?n burada g?r?ns?n.';
+  else if (todayCount >= goal) motto = 'G?nl?k hedef tamam! Bir oyun daha at?p rekor dene.';
+  else if (total === 0) motto = '?lk oyununu oyna, profilin canlans?n.';
+  else if (todayCount === 0) motto = 'Bug?n hen?z oynamad?n. K?sa bir turla ba?la?';
+  else motto = 'Harika gidiyorsun! G?nl?k hedefe ' + (goal - todayCount) + ' oyun kald?.';
+  els.profileMotto.textContent = motto;
+}
 function updateNameLabel() {
   els.currentNameLabel.replaceChildren();
   const strong = document.createElement('strong');
   strong.textContent = playerName || 'Oyuncu';
-  els.currentNameLabel.append('İsim: ', strong);
+  els.currentNameLabel.append('?sim: ', strong);
   if (els.deleteAccountTop) els.deleteAccountTop.hidden = !playerName;
+  updateProfileCard();
 }
 
 function renderVisitors() {
@@ -1136,6 +1213,17 @@ els.clearFeedback.addEventListener('click', () => {
   writeStorage(FEEDBACK_KEY, []);
   renderFeedback();
 });
+
+if (els.profileAvatar) {
+  els.profileAvatar.addEventListener('click', () => {
+    const next = (readAvatarChoice() + 2) % (AVATAR_CHOICES.length + 1) - 1; // -1 means initial
+    writeAvatarChoice(next);
+    updateProfileCard();
+  });
+  els.profileAvatar.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); els.profileAvatar.click(); } });
+  els.profileAvatar.tabIndex = 0;
+  els.profileAvatar.title = 'Avatar? de?i?tir';
+}
 
 els.changeName.addEventListener('click', () => {
   if (playerName) renameAccount(playerName);

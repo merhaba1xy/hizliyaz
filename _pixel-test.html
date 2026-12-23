@@ -297,7 +297,8 @@
           <strong id="raceWins">0</strong>
           <button type="button" class="btn btn-ghost btn-mini" id="raceDetailBtn">Detay</button>
         </div>
-        <div><span>Durum</span><strong id="raceState">—</strong></div>
+        <div><span>S?re</span><strong id="raceTime">0,0 sn</strong></div>
+        <div><span>Durum</span><strong id="raceState">-</strong></div>
       </div>
 
       <section class="garage" id="garagePanel" aria-labelledby="garageTitle">
@@ -331,6 +332,10 @@
       </section>
 
       <div class="race-action-bar" id="raceActionBar">
+        <label class="field" style="min-width:150px;max-width:190px;gap:4px;">
+          <span style="font-size:12px;color:#b8c4e3;">Pist uzunluğu (m)</span>
+          <input id="raceLength" type="number" min="400" max="5000" step="100" value="1200" inputmode="numeric" />
+        </label>
         <span class="race-result" id="raceResult" aria-live="polite"></span>
         <button type="button" class="btn btn-primary btn-small" id="raceStart">Yarışı Başla</button>
         <button type="button" class="btn btn-primary btn-small" id="raceAgain" hidden>Tekrar Yarış</button>
@@ -478,11 +483,32 @@
       var LANE_Y = [106, 142, 178, 214];
       var LANE_SCALE = [0.72, 0.8, 0.88, 0.96];
       var WORLD_START = 140;
-      var WORLD_FINISH = 1900;
+      var trackLengthM = DEFAULT_TRACK_LENGTH;
+      var WORLD_FINISH = WORLD_START + trackLengthM * 1.6;
       var WORLD_LEN = WORLD_FINISH - WORLD_START;
       var CAM_LEAD = 120;
       var CAM_DRIFT = 150;
       var cameraX = WORLD_START - CAM_LEAD;
+
+      function clampTrackLength(value) {
+        var n = Math.round(Number(value) || DEFAULT_TRACK_LENGTH);
+        if (n < MIN_TRACK_LENGTH) n = MIN_TRACK_LENGTH;
+        if (n > MAX_TRACK_LENGTH) n = MAX_TRACK_LENGTH;
+        return n;
+      }
+      function loadTrackLength() {
+        try { var saved = parseInt(localStorage.getItem(TRACK_LENGTH_KEY), 10); if (saved) return clampTrackLength(saved); } catch (error) {}
+        return DEFAULT_TRACK_LENGTH;
+      }
+      function applyTrackLength(value, persist) {
+        trackLengthM = clampTrackLength(value);
+        WORLD_FINISH = WORLD_START + trackLengthM * 1.6;
+        WORLD_LEN = WORLD_FINISH - WORLD_START;
+        RACE_LIMIT = Math.max(30, Math.ceil(trackLengthM / 1200 * 45));
+        if (persist) { try { localStorage.setItem(TRACK_LENGTH_KEY, String(trackLengthM)); } catch (error) {} }
+        if (els && els.raceLength) els.raceLength.value = String(trackLengthM);
+        return trackLengthM;
+      }
 
       var VIEW_CHARS = 34;
       var TEXT_LEAD = 8;
@@ -519,6 +545,8 @@
         winList: document.getElementById('raceWinList'),
         recentList: document.getElementById('raceRecentList'),
         state: document.getElementById('raceState'),
+        time: document.getElementById('raceTime'),
+        raceLength: document.getElementById('raceLength'),
         actionBar: document.getElementById('raceActionBar'),
         result: document.getElementById('raceResult'),
         start: document.getElementById('raceStart'),
@@ -1451,22 +1479,22 @@
         }
 
         // ?erit ay?r?c? ?izgiler ve yans?t?c? ?iviler.
-        [124, 160, 196].forEach(function (ly, li) {
-          var dashW = 26;
-          var dashGap = 18;
-          var total = dashW + dashGap;
-          var off = cameraX % total;
-          for (var dx = -total; dx < W + total; dx += total) {
-            ctx.fillStyle = 'rgba(236,243,255,0.28)';
-            ctx.fillRect(dx - off, ly - 1, dashW, 2);
-          }
-          var studSpace = 88;
-          var studOff = cameraX % studSpace;
-          for (var st = -studSpace; st < W + studSpace; st += studSpace) {
-            ctx.fillStyle = li === 1 ? 'rgba(255,214,140,0.6)' : 'rgba(200,230,255,0.45)';
-            ctx.fillRect(st - studOff, ly - 2, 3, 2);
-          }
-        });
+        // Tek pist görünümü: ortada tek kesikli çizgi (çoklu/çift pist hissi yok).
+        var centerY = Math.round((ROAD_TOP + ROAD_BOTTOM) / 2);
+        var dashW = 30;
+        var dashGap = 20;
+        var totalDash = dashW + dashGap;
+        var off = cameraX % totalDash;
+        for (var dx = -totalDash; dx < W + totalDash; dx += totalDash) {
+          ctx.fillStyle = 'rgba(236,243,255,0.34)';
+          ctx.fillRect(dx - off, centerY - 1, dashW, 2);
+        }
+        var studSpace = 96;
+        var studOff = cameraX % studSpace;
+        for (var st = -studSpace; st < W + studSpace; st += studSpace) {
+          ctx.fillStyle = 'rgba(255,214,140,0.5)';
+          ctx.fillRect(st - studOff, centerY - 2, 3, 2);
+        }
 
         // Uzak kenar korkuluklar?.
         ctx.fillStyle = '#39435c';
@@ -1525,8 +1553,10 @@
         }
 
         // Mesafe tabelalar?.
-        drawDistanceSign(WORLD_FINISH - 900, '600 M');
-        drawDistanceSign(WORLD_FINISH - 320, 'SON 250 M');
+        var signA = Math.max(260, Math.round(trackLengthM * 0.45));
+        var signB = Math.max(120, Math.round(trackLengthM * 0.18));
+        drawDistanceSign(WORLD_FINISH - signA * 1.6, signA + ' M');
+        drawDistanceSign(WORLD_FINISH - signB * 1.6, 'SON ' + signB + ' M');
 
         // Fini? ?izgisi ve tabelas? yaln?zca yakla??nca g?r?n?r.
         drawFinish();
@@ -2270,6 +2300,7 @@
         startFlash = 0;
         lastHud = -1;
         lastLiveWpm = 0;
+        if (els.time) els.time.textContent = '0,0 sn';
         buildRaceText(seedText);
         textPos = 0;
         correctChars = 0;
@@ -2306,6 +2337,7 @@
             state = 'racing';
             elapsed = 0;
             startFlash = 0.8;
+            if (els.time) els.time.textContent = '0,0 sn';
             if (mode === 'online') {
               // Geri sayım sırasında gelen oyuncular da pistte görünsün.
               cars = buildOnlineCars();
@@ -2374,7 +2406,8 @@
 
         if (elapsed - lastHud >= 0.1) {
           lastHud = elapsed;
-          els.state.textContent = elapsed.toFixed(1).replace('.', ',') + ' sn';
+          if (els.time) els.time.textContent = elapsed.toFixed(1).replace('.', ',') + ' sn';
+          els.state.textContent = 'Yarışıyor';
           updateLiveWpm();
           els.speedOut.textContent = Math.round((speed / MAX_SPEED) * KMH_MAX) + ' km/sa';
           if (mode === 'online') publishState(false);
@@ -2404,6 +2437,7 @@
         var rank = order.indexOf(player) + 1;
         var finished = player && player.progress >= 0.999;
         var seconds = finished ? player.finish : elapsed;
+        if (els.time) els.time.textContent = seconds.toFixed(1).replace('.', ',') + ' sn';
 
         var stats = readStats();
         var previousBest = stats.best;
@@ -3039,6 +3073,17 @@
         commitGarage();
       });
 
+      if (els.raceLength) {
+        els.raceLength.addEventListener('change', function () {
+          applyTrackLength(els.raceLength.value, true);
+          if (state !== 'racing' && state !== 'countdown') {
+            resetRaceCars();
+            cameraX = WORLD_START - CAM_LEAD;
+            drawScene();
+          }
+        });
+      }
+
       document.addEventListener('keydown', function (event) {
         if (event.defaultPrevented) return;
         var target = event.target;
@@ -3083,6 +3128,7 @@
         if (relay) relay.close();
       });
 
+      applyTrackLength(loadTrackLength(), false);
       // ---- Başlangıç ----
       els.onlineName.value = savedName;
       raceText = '';
@@ -3096,19 +3142,7 @@
       syncActionBar();
       drawScene();
       setOnlineStatus('Oda oluşturduğunda ücretsiz genel aktarıcıya bağlanılır. En az 2 oyuncu gerekir.', '');
-      window.__raceDebug = {
-        get state() { return state; },
-        get cars() { return cars; },
-        get player() { return player; },
-        get garage() { return garage; },
-        get models() { return GARAGE_OPTIONS.model.slice(); },
-        get isHost() { return isHost(); },
-        get sprites() { return Object.keys(CAR_SPRITE_IMAGES).map(function (m) { return { model: m, loaded: !!(CAR_SPRITE_IMAGES[m] && CAR_SPRITE_IMAGES[m].complete && CAR_SPRITE_IMAGES[m].naturalWidth), src: CAR_SPRITE_FILES[m] }; }); },
-        get room() { return currentRoom; },
-        get playerId() { return playerId; },
-        get creatorId() { return roomCreatorId; },
-        step: function (frames, dt) { frames = frames || 1; dt = dt || 0.016; lastFrame = performance.now(); for (var i = 0; i < frames; i += 1) loop(lastFrame + dt * 1000); }
-      };
+      window.__raceDebug = { get state(){return state;}, get garage(){return garage;}, get trackLengthM(){return trackLengthM;}, get WORLD_FINISH(){return WORLD_FINISH;}, get elapsed(){return elapsed;}, step:function(frames,dt){frames=frames||1;dt=dt||0.016;lastFrame=performance.now();for(var i=0;i<frames;i+=1) loop(lastFrame+dt*1000);} };
     })();
   </script>
   <script src="consent.js" defer></script>

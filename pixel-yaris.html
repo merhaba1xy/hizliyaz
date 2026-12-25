@@ -7,12 +7,20 @@
   <meta name="description" content="Yarış: 30 derece yan görünümlü, yatay araba yarışı. Akan metni doğru yazdıkça hızlan, hız göstergesini takip et; botlara karşı veya arkadaşlarınla online yarış." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://merhaba1xy.github.io/hizliyaz/pixel-yaris.html" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Hızlı Yaz" />
   <meta property="og:title" content="Yarış — Metin Yazdıran Online Araba Yarışı" />
   <meta property="og:description" content="Akan metni doğru yazdıkça araban hızlanır. 30 derece yan görünüm, hız göstergesi, bot modu ve oda kodlu online yarış." />
   <meta property="og:url" content="https://merhaba1xy.github.io/hizliyaz/pixel-yaris.html" />
   <meta property="og:locale" content="tr_TR" />
+  <meta property="og:image" content="https://merhaba1xy.github.io/hizliyaz/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Hızlı Yaz — Türkçe hızlı yazma oyunu" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://merhaba1xy.github.io/hizliyaz/og-image.png" />
   <meta name="google-adsense-account" content="ca-pub-2577478671380595" />
   <script type="application/ld+json">
     {
@@ -384,7 +392,6 @@
           <input id="raceLength" type="number" min="400" max="5000" step="100" value="1200" inputmode="numeric" />
         </label>
         <span class="race-result" id="raceResult" aria-live="polite"></span>
-        <button type="button" class="btn btn-primary btn-small" id="raceStart">Yarışı Başla</button>
         <button type="button" class="btn btn-primary btn-small" id="raceAgain" hidden>Tekrar Yarış</button>
       </div>
 
@@ -441,7 +448,7 @@
             <button type="button" class="btn btn-ghost btn-small" id="leaveRoom">Ayrıl</button>
           </div>
           <ul class="online-players" id="onlinePlayers"></ul>
-          <p class="online-hint" id="onlineHint">En az 2 oyuncu gerekir. Odayı oluşturan kişi yarışı başlatır.</p>
+          <p class="online-hint" id="onlineHint">En az 2 oyuncu gerekir. Odayı oluşturan kişi yazmaya başlayınca yarışı başlatır.</p>
         </div>
         <p class="online-note">Online mod, ücretsiz bir genel MQTT aktarıcısı üzerinden çalışır. Yalnızca oda kodu, görünen ad, yarış konumu ve araba görünümü (model, kasa rengi, jant, cam, far/stop, spoyler, plaka) paylaşılır; bu bilgiler sunucumuzda saklanmaz. Oda kodunu yalnızca yarışmak istediğin kişilerle paylaş. Genel aktarıcıdaki mesajlar uçtan uca şifrelenmez; oda kodunu bilen üçüncü kişiler görebilir.</p>
       </div>
@@ -450,7 +457,7 @@
 
       <h2>Nasıl oynanır?</h2>
       <ol>
-        <li>Yarış pistinin üstündeki <strong>Yarışı Başla</strong> düğmesine bas. 3 saniyelik geri sayım başlar.</li>
+        <li>Yazma alan?na t?kla ve yazmaya ba?la; yar?? 3 saniyelik geri say?mla otomatik ba?lar. ?lk tu?a bas?nca metin sa?dan akmaya ba?lar.</li>
         <li><strong>Araç Modifiye (Garaj)</strong> bölümünden arabanı kişiselleştir. Kasa rengi, jant, lastik, cam, far/stop, spoyler/kit ve plaka ayarları hızı veya puanı etkilemez.</li>
         <li>Geri sayım bitince ekrandaki metni yaz. Her doğru harf göstergede 4 km/sa artış sağlar; yanlış harf 3 km/sa düşürür.</li>
         <li>Yanlış harf hızını düşürür. Acele etmek yerine doğru ve düzenli yaz; hız göstergesi anlık durumunu gösterir.</li>
@@ -462,7 +469,7 @@
         <li><strong>Botlara Karşı:</strong> Tek başına çalışmak için idealdir. Üç bot ortalama bir insanın yazma hızında (yaklaşık 40 kelime/dk) ilerler; senden hızlı yazarsan öne geçersin, geride kalırsan seni geçerler.</li>
         <li><strong>Online Oda:</strong> Oda oluştur, 4 karakterlik kodu arkadaşlarına gönder. En az 2, en fazla 4 oyuncu aynı pistte yarışır.</li>
         <li>Garajdaki her modifiye (renk, jant, cam, neon, kit, spoiler, etiket vb.) anında arabanın görünümüne uygulanır; yarış hızını değiştirmez.</li>
-        <li>Online odada yalnızca odayı oluşturan kişi <strong>Yarışı Başla</strong> düğmesini kullanabilir; başlatınca herkeste geri sayım başlar. Kopan bağlantıda bot moduna dönüp çalışmaya devam edebilirsin.</li>
+        <li>Yazma alan?na t?kla ve yazmaya ba?la; yar?? 3 saniyelik geri say?mla otomatik ba?lar. ?lk tu?a bas?nca metin sa?dan akmaya ba?lar.</li>
         <li>Araçların üstündeki isimler yarıştığın kişileri gösterir; senin araban turkuazdır ve alt şerittedir.</li>
       </ul>
 
@@ -525,8 +532,13 @@
       var ROAD_BOTTOM = 240;
       var LANE_Y = [106, 142, 178, 214];
       var LANE_SCALE = [0.72, 0.8, 0.88, 0.96];
+      var TRACK_LENGTH_KEY = 'hizliyaz.raceTrackLength';
+      var DEFAULT_TRACK_LENGTH = 1200;
+      var MIN_TRACK_LENGTH = 400;
+      var MAX_TRACK_LENGTH = 5000;
       var WORLD_START = 140;
-      var WORLD_FINISH = 1900;
+      var trackLengthM = DEFAULT_TRACK_LENGTH;
+      var WORLD_FINISH = WORLD_START + trackLengthM * 1.6;
       var WORLD_LEN = WORLD_FINISH - WORLD_START;
       var CAM_LEAD = 120;
       var CAM_DRIFT = 150;
@@ -591,7 +603,6 @@
         raceLength: document.getElementById('raceLength'),
         actionBar: document.getElementById('raceActionBar'),
         result: document.getElementById('raceResult'),
-        start: document.getElementById('raceStart'),
         again: document.getElementById('raceAgain'),
         wordPanel: document.getElementById('wordPanel'),
         wordLine: document.getElementById('wordLine'),
@@ -1377,6 +1388,7 @@
         });
         player = findPlayerCar();
         syncPlayerGarage();
+        cameraX = WORLD_START - CAM_LEAD;
       }
 
       function worldXOf(progress) {
@@ -2139,7 +2151,16 @@
         ctx.save();
         ctx.translate(pos.x, pos.y);
         ctx.scale(scale, scale);
-        drawCarShape(car, spin);
+        try {
+          drawCarShape(car, spin);
+        } catch (err) {
+          // sprite/tint hatasında bile basit araç çiz
+          ctx.fillStyle = '#4f7cff';
+          ctx.fillRect(-18, -4, 36, 14);
+          ctx.fillStyle = '#1f2438';
+          ctx.fillRect(-14, 8, 8, 4);
+          ctx.fillRect(6, 8, 8, 4);
+        }
         ctx.restore();
       }
 
@@ -2596,9 +2617,8 @@
 
       function syncActionBar() {
         var active = state === 'countdown' || state === 'racing';
-        var canStart = mode === 'bots' || (!!currentRoom && isHost());
-        els.start.hidden = active || state === 'finished' || !canStart;
-        els.start.disabled = mode === 'online' && (!relay || !relay.connected || roster.size < 2);
+        // "Başla" butonu kaldırıldı. Bot modunda ilk yazma tuşuyla otomatik başlar.
+        if (els.start) { els.start.hidden = true; els.start.style.display = 'none'; }
         els.again.hidden = state !== 'finished';
         els.again.textContent = mode === 'online' ? 'Lobiye Dön' : 'Tekrar Yarış';
       }
@@ -2619,6 +2639,7 @@
         if (mode === 'online') updateOnlinePreview();
         syncPlayerGarage();
         syncActionBar();
+        cameraX = WORLD_START - CAM_LEAD;
         drawScene();
       }
 
@@ -2636,6 +2657,7 @@
           player.speed = 0;
           player.finish = null;
         }
+        cameraX = WORLD_START - CAM_LEAD;
       }
 
       // ---- Online oda (ücretsiz genel MQTT aktarıcısı) ----
@@ -3015,8 +3037,8 @@
         var host = isHost();
         var enough = list.length >= 2;
         els.onlineHint.textContent = host
-          ? (enough ? 'Oda kodunu paylaşan kişilerle yarışı başlatabilirsin; herkeste 3 saniyelik geri sayım başlar.' : 'En az 2 oyuncu gerekir. Oda kodunu paylaş.')
-          : 'Odayı oluşturan kişi yarışı başlatacak. Oda kodu: ' + (currentRoom || '----');
+          ? (enough ? 'Oda kodunu paylaş. Hazır olunca yazmaya başla; herkeste 3 saniyelik geri sayım başlar.' : 'En az 2 oyuncu gerekir. Oda kodunu paylaş.')
+          : 'Odayı oluşturan kişi yazmaya başlayınca başlatır. Oda kodu: ' + (currentRoom || '----');
         syncActionBar();
       }
 
@@ -3089,14 +3111,7 @@
       }
 
       // ---- Olaylar ----
-      els.start.addEventListener('click', function () {
-        if (mode === 'online') {
-          if (!isHost() || !currentRoom) return;
-          startOnlineRace();
-          return;
-        }
-        startRace('bots');
-      });
+
 
       els.again.addEventListener('click', function () {
         if (mode === 'online') backToLobby();
@@ -3210,6 +3225,21 @@
       }
 
       document.addEventListener('keydown', function (event) {
+
+        // Otomatik başlat: yarış bekliyorsa ilk yazma tuşuyla başla.
+        if (state !== 'racing' && state !== 'countdown') {
+          var isTypingKey = event.key && event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey;
+          if (isTypingKey && !['INPUT','TEXTAREA','SELECT'].includes((event.target && event.target.tagName) || '')) {
+            if (mode === 'online') {
+              if (isHost() && currentRoom && relay && relay.connected && roster.size >= 2 && state !== 'finished') {
+                startOnlineRace();
+              }
+            } else if (state !== 'finished') {
+              startRace('bots');
+            }
+          }
+        }
+
         if (event.defaultPrevented) return;
         var target = event.target;
         var tag = target && target.tagName ? target.tagName : '';
@@ -3235,10 +3265,29 @@
         }
       });
 
+      function maybeAutoStart() {
+        if (state === 'racing' || state === 'countdown' || state === 'finished') return false;
+        if (mode === 'online') {
+          if (isHost() && currentRoom && relay && relay.connected && roster.size >= 2) {
+            startOnlineRace();
+            return true;
+          }
+          return false;
+        }
+        startRace('bots');
+        return true;
+      }
+
       els.typeField.addEventListener('input', function () {
         var value = els.typeField.value;
         els.typeField.value = '';
-        if (state !== 'racing') return;
+        if (state !== 'racing') {
+          // mobil/klavye giri?inde otomatik ba?lat
+          if (value && maybeAutoStart()) {
+            // geri say?m ba?lad?; karakteri ilk yar?? an?nda de?il, geri say?m sonras? yazs?n
+          }
+          return;
+        }
         if (performance.now() - lastKeyAt < 40) return;
         if (value.length > 4) value = value.slice(-4);
         for (var i = 0; i < value.length; i += 1) handleChar(value.charAt(i));
@@ -3258,15 +3307,20 @@
       els.onlineName.value = savedName;
       raceText = '';
       textPos = 0;
+      // Varsayılan görünüm: bot yarışı modunda arabalar pistte görünsün.
+      if (mode === 'online') {
+        resetPreviewCars();
+      } else {
+        resetRaceCars();
+      }
+      syncPlayerGarage();
       renderWord();
       updateStatsUI();
       updateWordSide();
       syncGarageUI();
-      resetPreviewCars();
-      syncPlayerGarage();
       syncActionBar();
       drawScene();
-      setOnlineStatus('Oda oluşturduğunda ücretsiz genel aktarıcıya bağlanılır. En az 2 oyuncu gerekir.', '');
+      setOnlineStatus('Oda oluşturduğunda ücretsiz genel aktarıcıya bağlanılır. En az 2 oyuncu gerekir; kurucu yazmaya başlayınca yarış başlar.', '');
     })();
   </script>
   <script src="consent.js" defer></script>

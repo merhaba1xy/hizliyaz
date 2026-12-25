@@ -767,8 +767,9 @@ function changeSetting(key, value) {
     els.modeNote.textContent = getModeNote(value);
     els.durationGroup.style.display = (!isRace && (value === 'normal' || value === 'reflex')) ? '' : 'none';
     els.difficultyGroup.style.display = isRace ? 'none' : '';
+    // Yar?? modunda "Ba?la" gereksiz (yar?? kendi ekran?nda ba?l?yor); S?f?rla kals?n.
     els.startBtn.hidden = isRace;
-    els.resetBtn.hidden = isRace;
+    els.resetBtn.hidden = false;
     els.scoreboard.hidden = isRace;
     els.progressWrap.hidden = isRace;
     els.typingArea.hidden = isRace;
@@ -818,7 +819,15 @@ els.personalDiffTabs.addEventListener('click', (event) => {
 
 els.startBtn.addEventListener('click', startGame);
 els.againBtn.addEventListener('click', startGame);
-els.resetBtn.addEventListener('click', resetGame);
+els.resetBtn.addEventListener('click', () => {
+  if (mode === 'yaris') {
+    // Yar?? iframe'ini temiz ba?lang?ca al.
+    const src = 'pixel-yaris.html?embed=1&v=' + Date.now();
+    if (els.raceFrame) els.raceFrame.src = src;
+    return;
+  }
+  resetGame();
+});
 els.typingArea.addEventListener('click', focusInput);
 
 els.clearScores.addEventListener('click', () => {

@@ -223,6 +223,11 @@
     .garage-grid .field input, .garage-grid .field select { width: 100%; }
     .garage-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; padding-top:10px; border-top:1px dashed var(--card-border); }
     .garage-note { color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .garage-preview-wrap { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--card-border); }
+    .garage-preview-head { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:8px; }
+    .garage-preview-head span { font-size: 12px; font-weight: 700; color: #dce6ff; }
+    .garage-preview-head small { font-size: 11px; color: var(--muted); }
+    .garage-preview-canvas { display:block; width:100%; max-width:360px; height:auto; border-radius:12px; border:1px solid rgba(255,255,255,0.08); background:#0b1224; image-rendering: pixelated; }
     .race-action-bar {
       display: flex;
       flex-wrap: wrap;
@@ -314,7 +319,7 @@
           <strong id="raceWins">0</strong>
           <button type="button" class="btn btn-ghost btn-mini" id="raceDetailBtn">Detay</button>
         </div>
-        <div><span>S?re</span><strong id="raceTime">0,0 sn</strong></div>
+        <div><span>Süre</span><strong id="raceTime">0,0 sn</strong></div>
         <div><span>Durum</span><strong id="raceState">-</strong></div>
       </div>
 
@@ -382,6 +387,13 @@
           <div class="garage-actions">
             <button type="button" class="btn btn-ghost btn-mini" id="garageReset">Sıfırla</button>
             <span class="garage-note">Tüm modifiyeler ücretsizdir ve sadece görünümü etkiler. Kategori butonlarıyla boya, tampon/gövde, tekerlek, aydınlatma ve etiket ayarlarını ayrı ayrı açabilirsin.</span>
+          </div>
+          <div class="garage-preview-wrap">
+            <div class="garage-preview-head">
+              <span>Yarıştaki görünüm</span>
+              <small>Araban pistte böyle görünür</small>
+            </div>
+            <canvas id="garagePreview" class="garage-preview-canvas" width="320" height="110" aria-label="Aracın yarıştaki görünümü"></canvas>
           </div>
         </div>
       </section>
@@ -912,6 +924,7 @@
         var img = new Image();
         img.onload = function () {
           try { drawScene(); } catch (error) { /* sahne henüz hazır değil */ }
+          try { drawGaragePreview(); } catch (error) { /* önizleme henüz hazır değil */ }
         };
         img.src = CAR_SPRITE_FILES[model];
         CAR_SPRITE_IMAGES[model] = img;
@@ -1095,6 +1108,66 @@
 
       var garage = readGarage();
 
+      function drawGaragePreview() {
+        var c = document.getElementById('garagePreview');
+        if (!c) return;
+        var g = c.getContext('2d');
+        var w = c.width, h = c.height;
+        g.clearRect(0, 0, w, h);
+
+        var sky = g.createLinearGradient(0, 0, 0, 44);
+        sky.addColorStop(0, '#0a1328');
+        sky.addColorStop(1, '#223a5a');
+        g.fillStyle = sky;
+        g.fillRect(0, 0, w, 44);
+        g.fillStyle = '#6ea33a';
+        g.fillRect(0, 44, w, 10);
+        g.fillStyle = '#3f434d';
+        g.fillRect(0, 54, w, 56);
+        g.strokeStyle = '#8a8f99';
+        g.lineWidth = 2;
+        g.beginPath(); g.moveTo(0, 56); g.lineTo(w, 56); g.stroke();
+        g.beginPath(); g.moveTo(0, h - 2); g.lineTo(w, h - 2); g.stroke();
+        g.setLineDash([14, 10]);
+        g.strokeStyle = 'rgba(255,255,255,0.35)';
+        g.lineWidth = 2;
+        g.beginPath(); g.moveTo(0, 82); g.lineTo(w, 82); g.stroke();
+        g.setLineDash([]);
+
+        var previewCar = {
+          config: Object.assign({}, garage),
+          body: garage.body,
+          accent: garage.accent,
+          isPlayer: true,
+          lane: 3,
+          name: 'Sen',
+          disp: 0
+        };
+        var savedCtx = ctx;
+        ctx = g;
+        g.save();
+        g.translate(w / 2, 84);
+        g.scale(1.9, 1.9);
+        var shade = g.createRadialGradient(1, 12, 1, 1, 12, 24);
+        shade.addColorStop(0, 'rgba(0,0,0,0.42)');
+        shade.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = shade;
+        g.beginPath();
+        g.ellipse(1, 12, 24, 4.5, 0, 0, Math.PI * 2);
+        g.fill();
+        try {
+          drawCarShape(previewCar, 0);
+        } catch (err) {
+          g.fillStyle = garage.body || '#33e3c4';
+          g.fillRect(-18, -4, 36, 14);
+          g.fillStyle = '#1f2438';
+          g.fillRect(-14, 8, 8, 4);
+          g.fillRect(6, 8, 8, 4);
+        }
+        g.restore();
+        ctx = savedCtx;
+      }
+
       function syncGarageUI() {
         if (!els.garagePanel) return;
         els.garageColor.value = garage.body;
@@ -1120,6 +1193,7 @@
         if (els.garageRearBumper) els.garageRearBumper.value = garage.rearBumper;
         if (els.garageSideSkirt) els.garageSideSkirt.value = garage.sideSkirt;
         if (els.garageHood) els.garageHood.value = garage.hood;
+        drawGaragePreview();
       }
 
       function applyConfigToCar(car, cfg) {
@@ -2239,6 +2313,30 @@
         }
       }
 
+      function drawRaceTimer() {
+        if (state !== 'racing' && state !== 'countdown') return;
+        var label = state === 'countdown'
+          ? String(Math.max(1, Math.ceil(countdown)))
+          : elapsed.toFixed(1).replace('.', ',') + ' sn';
+        ctx.save();
+        ctx.font = 'bold 16px "Lucida Console", "Courier New", monospace';
+        var tw = ctx.measureText(label).width;
+        var bw = Math.max(72, tw + 26), bh = 30;
+        var bx = W - bw - 12, by = 10;
+        ctx.fillStyle = 'rgba(6,9,20,0.92)';
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 8); else ctx.rect(bx, by, bw, bh);
+        ctx.fill();
+        ctx.strokeStyle = '#33e3c4';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#eef4ff';
+        ctx.fillText(label, bx + bw / 2, by + bh / 2 + 1);
+        ctx.restore();
+      }
+
       function drawScene() {
         updateCamera();
         drawTrack();
@@ -2247,6 +2345,7 @@
         ordered.forEach(drawCar);
         ordered.forEach(drawCarTag);
         drawSpeedometer();
+        drawRaceTimer();
       }
 
       function buildRaceText(seedText) {
@@ -2465,7 +2564,7 @@
               cars = buildOnlineCars();
               player = findPlayerCar();
             }
-            els.state.textContent = '0,0 sn';
+            els.state.textContent = 'Yarışıyor';
             syncActionBar();
             focusTypeField();
             if (mode === 'online') {
@@ -2487,6 +2586,7 @@
 
       function updateRace(dt) {
         elapsed += dt;
+        if (els.time) els.time.textContent = elapsed.toFixed(1).replace('.', ',') + ' sn';
         if (startFlash > 0) startFlash = Math.max(0, startFlash - dt);
         if (wordFlash > 0) wordFlash = Math.max(0, wordFlash - dt);
 

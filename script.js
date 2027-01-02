@@ -299,7 +299,7 @@ function focusInput() {
 
 function startGame() {
   if (state.mode === 'yaris') {
-    try { els.raceFrame.focus(); } catch (error) { /* iframe odaklanamadı */ }
+    try { els.raceFrame.focus({ preventScroll: true }); } catch (error) { /* iframe odaklanamadı */ }
     return;
   }
   clearInterval(state.ticker);
@@ -767,7 +767,7 @@ function changeSetting(key, value) {
     els.modeNote.textContent = getModeNote(value);
     els.durationGroup.style.display = (!isRace && (value === 'normal' || value === 'reflex')) ? '' : 'none';
     els.difficultyGroup.style.display = isRace ? 'none' : '';
-    // Yar?? modunda "Ba?la" gereksiz (yar?? kendi ekran?nda ba?l?yor); S?f?rla kals?n.
+    // Yarış modunda "Başla" gereksiz (yarış kendi ekranında başlıyor); Sıfırla kalsın.
     els.startBtn.hidden = isRace;
     els.resetBtn.hidden = false;
     els.scoreboard.hidden = isRace;
@@ -821,7 +821,7 @@ els.startBtn.addEventListener('click', startGame);
 els.againBtn.addEventListener('click', startGame);
 els.resetBtn.addEventListener('click', () => {
   if (mode === 'yaris') {
-    // Yar?? iframe'ini temiz ba?lang?ca al.
+    // Yarış iframe'ini temiz başlangıca al.
     const src = 'pixel-yaris.html?embed=1&v=' + Date.now();
     if (els.raceFrame) els.raceFrame.src = src;
     return;
@@ -841,7 +841,7 @@ els.clearScores.addEventListener('click', () => {
 });
 
 const AVATAR_KEY = 'hizliyaz.avatar';
-const AVATAR_CHOICES = ['??','?','??','??','??','??','??','??','??','??','??','??'];
+const AVATAR_CHOICES = ['🦊','🐼','🦁','🐯','🐸','🐵','🦄','🐙','🦖','🚀','🏎️','⚡'];
 function readAvatarChoice() {
   try { const v = parseInt(localStorage.getItem(AVATAR_KEY), 10); return Number.isFinite(v) ? ((v % AVATAR_CHOICES.length) + AVATAR_CHOICES.length) % AVATAR_CHOICES.length : -1; } catch (e) { return -1; }
 }
@@ -852,19 +852,19 @@ function nameHue(name) {
   return h;
 }
 function profileTitleFor(level) {
-  if (level >= 20) return 'Efsane Yaz?c?';
-  if (level >= 12) return 'Usta Yaz?c?';
-  if (level >= 7) return 'H?z Ustas?';
+  if (level >= 20) return 'Efsane Yazıcı';
+  if (level >= 12) return 'Usta Yazıcı';
+  if (level >= 7) return 'Hız Ustası';
   if (level >= 4) return 'Klavyeci';
-  if (level >= 2) return '??rak';
-  return 'Yeni Ba?layan';
+  if (level >= 2) return 'Çırak';
+  return 'Yeni Başlayan';
 }
 function profileBadgeFor(games, bestWpm, bestZaman) {
   if (bestWpm >= 80) return '80+ WPM';
-  if (bestZaman >= 20) return 'Zaman Ustas?';
+  if (bestZaman >= 20) return 'Zaman Ustası';
   if (games >= 25) return 'Maratoncu';
-  if (games >= 10) return 'Is?nan Klavye';
-  if (games >= 3) return '?lk Ad?mlar';
+  if (games >= 10) return 'Isınan Klavye';
+  if (games >= 3) return 'İlk Adımlar';
   return 'Yeni';
 }
 function updateProfileCard() {
@@ -896,19 +896,19 @@ function updateProfileCard() {
   els.profileAvatar.textContent = avatarText;
   els.profileAvatar.style.background = 'linear-gradient(135deg, hsl(' + hue + ' 70% 52%), hsl(' + ((hue+45)%360) + ' 75% 42%))';
 
-  let motto = 'Hedefin: bug?n 3 oyun oyna ve seriyi ba?lat.';
-  if (!playerName) motto = '?smini gir, profilin ve rekorlar?n burada g?r?ns?n.';
-  else if (todayCount >= goal) motto = 'G?nl?k hedef tamam! Bir oyun daha at?p rekor dene.';
-  else if (total === 0) motto = '?lk oyununu oyna, profilin canlans?n.';
-  else if (todayCount === 0) motto = 'Bug?n hen?z oynamad?n. K?sa bir turla ba?la?';
-  else motto = 'Harika gidiyorsun! G?nl?k hedefe ' + (goal - todayCount) + ' oyun kald?.';
+  let motto = 'Hedefin: bugün 3 oyun oyna ve seriyi başlat.';
+  if (!playerName) motto = 'İsmini gir, profilin ve rekorların burada görünsün.';
+  else if (todayCount >= goal) motto = 'Günlük hedef tamam! Bir oyun daha atıp rekor dene.';
+  else if (total === 0) motto = 'İlk oyununu oyna, profilin canlansın.';
+  else if (todayCount === 0) motto = 'Bugün henüz oynamadın. Kısa bir turla başla!';
+  else motto = 'Harika gidiyorsun! Günlük hedefe ' + (goal - todayCount) + ' oyun kaldı.';
   els.profileMotto.textContent = motto;
 }
 function updateNameLabel() {
   els.currentNameLabel.replaceChildren();
   const strong = document.createElement('strong');
   strong.textContent = playerName || 'Oyuncu';
-  els.currentNameLabel.append('?sim: ', strong);
+  els.currentNameLabel.append('İsim: ', strong);
   if (els.deleteAccountTop) els.deleteAccountTop.hidden = !playerName;
   updateProfileCard();
 }
@@ -1231,7 +1231,7 @@ if (els.profileAvatar) {
   });
   els.profileAvatar.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); els.profileAvatar.click(); } });
   els.profileAvatar.tabIndex = 0;
-  els.profileAvatar.title = 'Avatar? de?i?tir';
+  els.profileAvatar.title = 'Avatarı değiştir';
 }
 
 els.changeName.addEventListener('click', () => {
